@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UGCP1002 國家憲制秩序與香港｜300題高難度細節互動刷題系統</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #040712;
+      --bg-mid: #0b1936;
+      --bg-glow: #102a54;
+      --glass-bg: rgba(15, 23, 42, 0.84);
+      --glass-border: rgba(148, 163, 184, 0.22);
+    }
+
+    html, body {
+      min-height: 100%;
+      background: linear-gradient(155deg, var(--bg-deep) 0%, var(--bg-mid) 52%, var(--bg-glow) 100%);
+      background-attachment: fixed;
+      color: #f1f5f9;
+      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    /* Animated Starry Sky Layer */
+    .starfield {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      border-radius: 9999px;
+      background: #ffffff;
+      opacity: 0.2;
+      animation: twinkle var(--dur, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.9); }
+      50% { opacity: 0.9; transform: scale(1.25); }
+    }
+
+    /* Dark Glass Card */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.55);
+    }
+
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(245, 194, 107, 0.65); }
+
+    .opt-btn { transition: all 0.18s ease; }
+    .opt-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: rgba(245, 194, 107, 0.65);
+      background: rgba(30, 41, 59, 0.92);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-100">
+  <!-- Starry Sky Background -->
+  <div id="starfield" class="starfield" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-semibold text-sm shadow-xl transition"></div>
+
+  <!-- Sticky Top Stats Bar -->
+  <header class="sticky top-0 z-30 border-b border-slate-700/50 bg-[#050b1c]/88 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400/25 to-blue-500/25 border border-amber-300/40 flex items-center justify-center text-amber-300 font-serif-tc font-bold text-lg shadow">
+            憲
+          </div>
+          <div>
+            <h1 class="font-serif-tc font-bold text-base sm:text-lg text-white tracking-wide leading-tight">
+              UGCP1002 國家憲制秩序與香港 <span class="text-amber-300">300題</span>刷題系統
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-400">高難度微觀細節版｜全四單元＋史料Credits・答案均分</p>
+          </div>
+        </div>
+
+        <!-- Live Stats & Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 ml-auto">
+          <div class="flex items-center gap-3 text-xs sm:text-sm bg-slate-900/75 border border-slate-700/60 rounded-xl px-3 py-1.5">
+            <div><span class="text-slate-400">已答</span> <strong id="stat-answered" class="text-white ml-1">0/300</strong></div>
+            <div class="h-3.5 w-px bg-slate-700"></div>
+            <div><span class="text-slate-400">答對</span> <strong id="stat-correct" class="text-emerald-400 ml-1">0</strong></div>
+            <div class="h-3.5 w-px bg-slate-700"></div>
+            <div><span class="text-slate-400">正確率</span> <strong id="stat-acc" class="text-amber-300 ml-1">0%</strong></div>
+          </div>
+
+          <button id="btn-shuffle-opts" type="button" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/35 transition">
+            洗牌選項
+          </button>
+          <button id="btn-analytics" type="button" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-300/35 transition">
+            成績與分佈
+          </button>
+          <button id="btn-reset-open" type="button" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/35 transition">
+            重設
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-2.5 h-1.5 w-full bg-slate-800/90 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-400 via-amber-300 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-5">
+    <!-- Filter & Mode Control Panel -->
+    <section class="glass-card rounded-2xl p-3.5 sm:p-4 space-y-3">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Module / Mode Filter Pills -->
+        <div id="filter-bar" class="flex flex-wrap gap-1.5 sm:gap-2"></div>
+
+        <!-- Grading Mode Toggle -->
+        <div class="flex items-center gap-2 shrink-0 self-start lg:self-auto bg-slate-900/80 p-1 rounded-xl border border-slate-700/70">
+          <button id="mode-instant" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition">
+            即時對答案模式
+          </button>
+          <button id="mode-exam" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition">
+            交卷統一批改模式
+          </button>
+        </div>
+      </div>
+
+      <!-- Mock 60 Timer Banner -->
+      <div id="timer-banner" class="hidden flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-700/50 text-xs sm:text-sm">
+        <div class="flex items-center gap-2.5 text-amber-200">
+          <span>⏱ 隨機 60 題模擬考倒數：</span>
+          <strong id="timer-display" class="font-mono text-base sm:text-lg text-white bg-slate-900/90 px-2.5 py-0.5 rounded-lg border border-amber-400/40">45:00</strong>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-timer-toggle" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">暫停</button>
+          <button id="btn-timer-reset" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">重設計時</button>
+          <button id="btn-new-mock" type="button" class="px-3 py-1 rounded-lg bg-blue-500/25 hover:bg-blue-500/35 text-blue-200 border border-blue-400/40 transition">重抽 60 題</button>
+        </div>
+      </div>
+
+      <!-- Exam Mode Status Banner -->
+      <div id="exam-banner" class="hidden flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-700/50 text-xs sm:text-sm">
+        <span class="text-blue-200">
+          目前為<strong>交卷統一批改模式</strong>：可自由作答並跳題，完成後點擊右側按鈕一次過批改。
+        </span>
+        <div class="flex items-center gap-2">
+          <button id="btn-submit-all" type="button" class="px-4 py-1.5 rounded-xl font-semibold bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 hover:brightness-110 transition shadow">
+            交卷對答案
+          </button>
+          <button id="btn-retry-exam" type="button" class="hidden px-3.5 py-1.5 rounded-xl font-medium bg-slate-700/80 hover:bg-slate-600 text-white transition">
+            重新作答本組
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left: Question Card -->
+      <section class="lg:col-span-8 glass-card rounded-2xl p-4 sm:p-6 md:p-7">
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden py-14 text-center space-y-3">
+          <div class="text-4xl">✨</div>
+          <h2 class="font-serif-tc text-xl font-bold text-amber-200">目前沒有錯題記錄！</h2>
+          <p class="text-sm text-slate-300">你在已批改的題目中表現優秀，可切換至其他單元或「隨機 60 題模擬考」繼續練習。</p>
+          <button id="btn-back-all" type="button" class="mt-2 px-4 py-2 rounded-xl bg-blue-500/25 hover:bg-blue-500/35 border border-blue-400/40 text-blue-100 text-sm font-medium transition">
+            返回全部 300 題
+          </button>
+        </div>
+
+        <!-- Active Question -->
+        <div id="question-container" class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="q-module-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-200 border border-blue-400/30">
+              M1 基本概念與憲制秩序
+            </span>
+            <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-400">
+              <span>題號 <strong id="q-index-display" class="text-amber-300">1 / 300</strong></span>
+              <span class="hidden sm:inline text-slate-600">|</span>
+              <span class="hidden sm:inline">快捷鍵：A-D / 1-4 選答，← → 換題</span>
+            </div>
+          </div>
+
+          <h2 id="q-text" class="font-serif-tc text-lg sm:text-xl md:text-2xl font-bold text-white leading-relaxed">
+            載入題目中...
+          </h2>
+
+          <div id="options-list" class="space-y-3"></div>
+
+          <div id="explanation-box" class="hidden rounded-xl p-4 border text-sm leading-relaxed">
+            <div class="flex items-center gap-2 font-bold mb-1" id="exp-title"></div>
+            <p id="exp-text" class="text-slate-200"></p>
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-slate-700/50 gap-3">
+            <button id="btn-prev" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-600/60 disabled:opacity-40 disabled:cursor-not-allowed transition">
+              ← 上一題
+            </button>
+            <span id="q-global-id" class="text-xs text-slate-400">題庫編號 #1</span>
+            <button id="btn-next" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow disabled:opacity-40 disabled:cursor-not-allowed transition">
+              下一題 →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Question Navigator Grid -->
+      <aside class="lg:col-span-4 glass-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif-tc font-bold text-base text-white">題號導覽</h3>
+          <button id="btn-toggle-nav" type="button" class="lg:hidden text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">
+            收合 / 展開
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-400">
+          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-slate-700 inline-block"></i>未答</span>
+          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-blue-500/80 inline-block"></i>已選</span>
+          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></i>答對</span>
+          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></i>答錯</span>
+          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm border border-amber-300 inline-block"></i>目前</span>
+        </div>
+
+        <div id="nav-grid-wrapper" class="max-h-72 lg:max-h-[470px] overflow-y-auto custom-scroll pr-1">
+          <div id="nav-grid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-6 xl:grid-cols-8 gap-1.5"></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Footer Verification Bar -->
+    <footer class="glass-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+      <span>UGCP1002 國家憲制秩序與香港 300 題微觀細節題庫（全四單元完整覆蓋）</span>
+      <span id="footer-dist" class="text-amber-200/90 font-medium">正在計算答案分佈...</span>
+    </footer>
+  </main>
+
+  <!-- Analytics & Distribution Modal -->
+  <div id="analytics-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl max-w-xl w-full p-5 sm:p-6 space-y-5 border border-amber-300/30 max-h-[90vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between border-b border-slate-700/60 pb-3">
+        <h3 class="font-serif-tc text-xl font-bold text-amber-200">五板塊成績分析與答案分佈驗證</h3>
+        <button id="btn-close-analytics" type="button" class="text-slate-400 hover:text-white text-xl leading-none px-2">✕</button>
+      </div>
+
+      <div id="analytics-summary" class="grid grid-cols-3 gap-3 text-center"></div>
+      <div id="analytics-modules" class="space-y-3"></div>
+
+      <!-- A/B/C/D Distribution Verification -->
+      <div class="rounded-xl bg-slate-900/80 border border-slate-700/70 p-4 space-y-2">
+        <div class="text-xs font-semibold text-amber-200">目前 300 題正確答案分佈驗證（均分檢核）</div>
+        <div id="dist-bars" class="grid grid-cols-4 gap-2 text-center text-xs"></div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-700/60">
+        <button id="btn-go-wrong" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/40 transition">
+          立刻重練錯題
+        </button>
+        <button id="btn-close-analytics-2" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-amber-400 text-slate-950 hover:bg-amber-300 transition">
+          繼續刷題
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl max-w-sm w-full p-5 space-y-4 border border-rose-400/35">
+      <h3 class="font-serif-tc text-lg font-bold text-rose-200">重設所有作答記錄？</h3>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        此操作會清空你目前已保存的 300 題作答進度與錯題記錄，並恢復預設選項順序。
+      </p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="btn-reset-cancel" type="button" class="px-4 py-2 rounded-xl text-sm bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">
+          取消
+        </button>
+        <button id="btn-reset-confirm" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-500 hover:bg-rose-400 text-white transition">
+          確定重設
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 300-QUESTION BANK (UGCP1002)
+    //    - m1: 45 | m2a: 65 | m2b: 40 | m3: 80 | m4: 70 (Total = 300)
+    //    - Balanced Answer Distribution: 75 A, 75 B, 75 C, 75 D (25.0% each)
+    // =========================================================================
+    const MODULE_NAMES = {
+      m1: "M1 基本概念與憲制秩序",
+      m2a: "M2.1–2.3 國家能力與近現代史",
+      m2b: "M2.4 國歌誕生與藝術史料",
+      m3: "M3.1–3.3 憲法、基本法與一國兩制",
+      m4: "M4.1–4.2 金融、資訊與國家安全"
+    };
+
+    const MODULE_KEYS = ["m1", "m2a", "m2b", "m3", "m4"];
+
+    const BASE_QUESTIONS = [
+      // ===================== M1: 基本概念與憲制秩序 (1-45) =====================
+      { id:1, m:"m1", q:"國務院2021年12月發表的《「一國兩制」下香港的民主發展》白皮書中，總共出現了多少次「憲制秩序」一詞？", o:["10處","5處","18處","25處"], a:0, e:"M1講義指出，2021年國務院白皮書文中共有10處提及「憲制秩序」，並在第六節第三項強調鞏固憲制秩序與維護國家安全的關係。" },
+      { id:2, m:"m1", q:"哈佛大學憲法學教授馬克·圖什內特（Mark Tushnet, 2003）將「憲制秩序」界定為哪兩個基本層面的結合？", o:["成文憲法與習慣法","機構與制度加上基本原則","中央政府與地方議會","軍隊武力與稅收制度"], a:1, e:"Tushnet (2003: 1)指出，憲制秩序由「機構與制度（institution）」加上指導作出基本決定的「基本原則」構成。" },
+      { id:3, m:"m1", q:"按照馬克·圖什內特的界定，以下哪一項屬於美國憲制秩序在「機構層面」的組成部分？", o:["《美國憲法》序言","聯邦制分權原則","高等法院、國會、總統及全國性政黨","人權與法治的抽象原則"], a:2, e:"M1講義指美國憲制秩序在機構層面包括高等法院、國會、總統及全國性政黨；原則層面則是美國憲法及各種法律法令。" },
+      { id:4, m:"m1", q:"M1講義指出，在香港實行一國兩制下，理解「國家憲制秩序」須從五個層面切入，其中《基本法》哪兩條被列為根本性條款？", o:["第5條和第11條","第22條和第24條","第45條和第68條","第1條和第12條"], a:3, e:"M1講義1.2節明確列出：《憲法》第31條、《香港基本法》第1條和第12條、《香港國安法》第1至第6條屬一般憲法原則層面。" },
+      { id:5, m:"m1", q:"美國法律學者威格摩爾（John H. Wigmore, 1928）曾將世界古代各國的法律制度劃分為多少個法系？", o:["16個法系","8個法系","12個法系","24個法系"], a:0, e:"Wigmore (1928)將世界古代法律制度分為16個法系，包括埃及、美索不達米亞、中華、羅馬、大陸、英美等法系。" },
+      { id:6, m:"m1", q:"法制史學者張晉藩（2010）將「中華法系」的特點歸納為六個方面，其中「不孝、不友」在古代哪一時期已被視為罪大惡極的犯罪？", o:["夏商時期","西周時期","漢武帝時期","唐太宗時期"], a:1, e:"張晉藩指出「出禮入刑、禮刑結合」是中華法系特點，不孝（不敬父母）與不友（不敬兄長）在西周法律中已是罪大惡極。" },
+      { id:7, m:"m1", q:"以下哪一部法規是清朝獨創、專門用來管治外藩蒙古的法律文獻，體現中華法系融合各民族法律智慧？", o:["《大清律例》","《北齊律》","《理藩院則例》","《唐律疏議》"], a:2, e:"M1講義指出，清朝管治外藩蒙古的《理藩院則例》是清朝獨創法規，既顧及少數民族習慣又兼顧法律適用原則。" },
+      { id:8, m:"m1", q:"隋唐法律在發展過程中融合了魏晉南北朝時期哪一個少數民族政權的《北齊律》？", o:["匈奴族","契丹族","女真族","拓跋鮮卑族"], a:3, e:"M1講義明確提到，隋唐法律融合了魏晉南北朝時期拓跋鮮卑族的《北齊律》，顯示中華法系的多民族融合特質。" },
+      { id:9, m:"m1", q:"中國古代歷朝法律制度若按「形式」分類，除了「律、令、典、敕、格」之外，還包括以下哪一組？", o:["式、科、比、例","憲、法、規、章","禮、樂、射、御","刑、民、商、訴"], a:0, e:"M1講義引陳顧遠(1934)指出，歷朝法律按形式分類包括「律、令、典、敕、格、式、科、比、例」。" },
+      { id:10, m:"m1", q:"在古代中國邊疆治理的憲制智慧中，元代在少數民族地區實行「土司制」，而清代在蒙古部落實行的是：", o:["郡縣制","盟旗制度","分封制","行省制"], a:1, e:"清代將蒙古部落改組為八旗制度並組旗為盟，建立「盟旗制度」，官職多由本民族貴族出任。" },
+      { id:11, m:"m1", q:"近代中國（如國民政府時代）在傳統中華法系解體後，選擇了哪一個西方法系作為法制現代化藍本？", o:["英美普通法系","伊斯蘭法系","大陸法系（羅馬法系）","印度法系"], a:2, e:"近代中國選擇大陸法系（民法法系/羅馬法系），其特點是法典化、立法與司法明確分工，一般不承認法官造法。" },
+      { id:12, m:"m1", q:"學者郝鐵川（1997）認為近代中國之所以選擇大陸法系，主要是因為該法系偏重甚麼觀念，與中國大一統傳統相近？", o:["個人主義與判例法","聯邦分權與地方自治","宗教神權與自然法","國家主義與立法一元化"], a:3, e:"郝鐵川指出大陸法系偏重國家主義，立法一元化與中華法系要求統一價值觀的法典編纂觀念相近。" },
+      { id:13, m:"m1", q:"學者李林等（2014）將當代新中國的法律體制定性為哪一種類型？", o:["混合體系（mixed legal system）","純粹社會主義法系","純粹英美普通法系","純粹傳統中華法系"], a:0, e:"當代中國法制兼具前蘇聯社會主義法系與大陸法系特點，並在公司法、商標法等領域借鑒英美法系，屬混合體系。" },
+      { id:14, m:"m1", q:"北京大學法學院蘇力教授（2018）指出，英文「constitution」除了指規範性的法律條文外，另一層關鍵含義是：", o:["主權分割（separation）","構成（constituting）","司法覆核（review）","權力制衡（checking）"], a:1, e:"蘇力指出多數國家是先有政治共同體再有憲制，故應重視 constitution 作為「構成（constituting）」的歷史過程，其動力即國家能力。" },
+      { id:15, m:"m1", q:"M1講義指出，中國共產黨於1921年成立後，領導各族人民經歷了多少年艱難曲折的鬥爭，最終於1949年建立新中國？", o:["18年","24年","28年","35年"], a:2, e:"1921年至1949年共經歷28年鬥爭（農村包圍城市、武裝奪取政權），標誌國民意志轉化為現實國家能力。" },
+      { id:16, m:"m1", q:"關於《憲法》與《基本法》的關係，M1講義列出香港社會四種常見誤解，以下哪項「不屬於」講義所批評的誤解？", o:["有了《基本法》，《憲法》在香港全部不適用","《憲法》只有第31條在港適用，其餘不適用","《憲法》條文須經人大常委會逐條解釋才適用","《憲法》與《基本法》共同構成香港特區憲制基礎"], a:3, e:"《憲法》與《基本法》共同構成香港特區憲制基礎是正確理解，並非誤解。" },
+      { id:17, m:"m1", q:"全國人大在1990年通過《基本法》的同時，特別作出了哪一項文件，明確確認《基本法》是符合《憲法》的？", o:["《關於香港基本法的決定》","《中英聯合聲明附件三》","《中華人民共和國國家安全法》","《關於香港政制發展的解釋》"], a:0, e:"全國人大《關於香港基本法的決定》明文確認《基本法》根據《憲法》按香港具體情況制定，是合憲的。" },
+      { id:18, m:"m1", q:"《憲法》哪一條哪一款明確賦予全國人大常委會「解釋憲法」與「解釋法律」的最終職權？", o:["第31條第1款","第67條第(一)及第(四)項","第62條第(十四)項","第57條第2款"], a:1, e:"《憲法》第67條第(一)項規定解釋憲法，第(四)項規定解釋法律，均屬全國人大常委會職權。" },
+      { id:19, m:"m1", q:"1999年「吳嘉玲案」在終審法院的案件編號是甚麼？", o:["FACV 1/1997","HCAL 14/1999","FACV 14/1998","FACC 22/1999"], a:2, e:"M1講義明確標註吳嘉玲案（港人內地子女居港權案）的終審法院編號為 FACV14/1998。" },
+      { id:20, m:"m1", q:"在1999年吳嘉玲案中，香港終審法院最初的判詞之所以被指違憲，是因為終審法院聲稱自己有權：", o:["直接修改《中華人民共和國憲法》","免除香港永久居民的納稅義務","委任香港特別行政區行政長官","審核全國人大及常委會立法行為並宣佈無效"], a:3, e:"終院初判聲稱有管轄權審核全國人大及常委會立法是否符合基本法並宣佈無效，直接挑戰中央最高權力機關。" },
+      { id:21, m:"m1", q:"1999年2月24日，香港哪個政府部門向終審法院提交動議通知書，要求澄清吳嘉玲案判詞中有關全國人大的部分？", o:["入境事務處","警務處","律政司民事科","政制事務局"], a:0, e:"1999年2月24日入境處提交動議通知書，終審法院遂於2月26日發表澄清聲明，承認人大及常委會權力不能質疑。" },
+      { id:22, m:"m1", q:"全國人大常委會於1999年6月26日就吳嘉玲案作出首次釋法，具體解釋了《基本法》哪兩條條文？", o:["第11條和第12條","第22條第4款和第24條第2款第3項","第45條和第68條","第104條和第158條"], a:1, e:"1999年6月26日人大常委會解釋《基本法》第22條第4款及第24條第2款第3項，釐清內地子女居港須申領單程證。" },
+      { id:23, m:"m1", q:"M1講義批評香港不少人將《基本法》稱為「小憲法」或「實際憲法」，並指出在聯邦制國家中真正稱作「小憲法」的是：", o:["英國的《大憲章》","法國的《拿破崙法典》","美國各州的州憲","歐盟的《羅馬條約》"], a:2, e:"美國各州州憲才叫「小憲法」（對他州無效），而《基本法》是全國性法律，全國均須遵守，地位低於中國《憲法》。" },
+      { id:24, m:"m1", q:"2020年5月28日全國人大通過授權制定《香港國安法》的決定，其憲法與基本法依據包括《憲法》第31條、第62條哪三項，以及《基本法》第幾條？", o:["第62條第1、3、5項；基本法第23條","第62條第4、8、12項；基本法第11條","第62條第7、9、15項；基本法第158條","第62條第2、14、16項；基本法第18條"], a:3, e:"依據為《憲法》第31條、第62條第2項（監督憲法實施）、14項（決定特區設立及制度）、16項（其他職權）及《基本法》第18條（附件三）。" },
+      { id:25, m:"m1", q:"《香港國安法》共有多少條條文，將憲法、行政法、刑法、訴訟法、人權法等揉合為一部「綜合性法律」？", o:["66條","84條","106條","160條"], a:0, e:"《香港國安法》共66條，屬綜合性法律，將原則性與靈活性、懲治與教育相結合。" },
+      { id:26, m:"m1", q:"《香港國安法》懲治的四類危害國家安全罪行中，哪兩類原本已在《基本法》第23條有規定、原應由香港自行立法？", o:["恐怖活動罪與勾結外國勢力罪","分裂國家罪與顛覆國家政權罪","竊取國家機密罪與叛國罪","煽動叛亂罪與外國政治團體活動罪"], a:1, e:"M1講義指出，「分裂國家罪」與「顛覆國家政權罪」原已在《基本法》第23條列明，因港長期未立法而由全國人大轉授常委會制定。" },
+      { id:27, m:"m1", q:"英國第一本國家安全法教科書《國家安全：法律、程序和實踐》是由哪間出版社於哪一年出版發行？", o:["劍橋大學出版社，2018年","哈佛大學出版社，1990年","牛津大學出版社，2021年","耶魯大學出版社，2001年"], a:2, e:"M1講義4.3節指，英國首本國安法教科書於2021年由牛津大學出版社出版，顯示全球學界對國安法日益重視。" },
+      { id:28, m:"m1", q:"以下哪一本「牛津研究手冊（Oxford Handbook Series）」是在2019年出版的？", o:["《美國國家安全牛津研究手冊》","《牛津國際安全研究手冊》","《牛津網絡安全研究手冊》","《牛津恐怖主義研究手冊》"], a:3, e:"2018年為美國國安與國際安全手冊；2019年為《牛津恐怖主義研究手冊》；2021年為全球安全國際法及網絡安全手冊。" },
+      { id:29, m:"m1", q:"M1講義引用《現代漢語詞典》及法理分析指出，《基本法》第三章規定了「居民的基本權利和義務」，卻沒有規定「公民的基本權利和義務」，這意味著：", o:["在港中國公民仍須遵守《憲法》相關權利與義務","在港中國公民不享有任何國家公民權利","《憲法》所有條文在港自動失效","香港特區政府無權就公民義務進行本地立法"], a:0, e:"《基本法》不能排斥《憲法》的效力和正確適用，基本法未規定的事項，特區可以《憲法》為依據。" },
+      { id:30, m:"m1", q:"在《中英聯合聲明》第三條列出中國對香港的12點基本方針政策中，第(四)點明確規定香港主要官員的產生方式為：", o:["由香港立法會全體議員互選產生","由行政長官提名，報中央人民政府任命","由中央人民政府直接從內地委派","由香港終審法院首席法官委任"], a:1, e:"《聯合聲明》第三條第(四)點規定行政長官由當地選舉或協商產生並由中央任命，主要官員由特首提名報中央任命。" },
+      { id:31, m:"m1", q:"根據M1講義，2001年哪一宗國際事件引起全球對國土安全及預防恐怖主義的廣泛關注？", o:["亞洲金融風暴","伊拉克戰爭","美國911恐怖主義襲擊","倫敦地鐵爆炸案"], a:2, e:"M1講義4.1節以2001年911恐襲、2019冠狀病毒大流行及氣候變化為例，說明安全已成全人類共同利益。" },
+      { id:32, m:"m1", q:"《香港國安法》於2020年6月30日由全國人大常委會通過並列入《基本法》哪一個附件在香港實施？", o:["附件一","附件二","序言附錄","附件三"], a:3, e:"根據《基本法》第18條，全國性法律須列入《基本法》附件三，由香港特區在當地公佈或立法實施。" },
+      { id:33, m:"m1", q:"M1講義指出，傳統中華法系隨著哪一歷史事件結束了君主帝制而基本解體？", o:["1911年辛亥革命","1840年鴉片戰爭","1898年戊戌變法","1949年新中國成立"], a:0, e:"引郝鐵川(1997)，傳統中華法系是古代君主帝制產物，隨19世紀中葉外敵入侵及辛亥革命推翻帝制而基本解體。" },
+      { id:34, m:"m1", q:"以下哪一項是英美法系（普通法系）與大陸法系（民法法系）最核心的區別？", o:["英美法系完全沒有成文法典","英美法系以判例法為主，法官在法律發展中具重要作用","大陸法系容許法官自由造法","大陸法系源自英國中世紀王室法庭"], a:1, e:"大陸法系重法典化、一般不承認法官造法；英美法系源自英國中世紀，以判例法為主要表現形式，法官具重要作用。" },
+      { id:35, m:"m1", q:"在中國古代「民刑不分，諸法合體」的法律體系中，哪一個法律部門被M1講義特別指出「非常發達」？", o:["現代商事法","海洋海事法","古代行政法","知識產權法"], a:2, e:"張晉藩指出古代法典雖以刑法為主、諸法合體，但實際由刑、民、訴、行政、經濟法構成，且「中國古代的行政法非常發達」。" },
+      { id:36, m:"m1", q:"秦始皇於公元前221年統一中國後，以「郡縣制」取代了西周以來的哪一種國家結構形式？", o:["聯邦制","土司制","盟旗制","分封制"], a:3, e:"西周施行分封制（世襲諸侯），秦始皇改行中央派官治理的郡縣制（即現代所稱的單一制）。" },
+      { id:37, m:"m1", q:"M1講義指出，當代世界上大多數國家實行單一制，講義並列舉了哪四個歐洲國家作為單一制例子？", o:["法國、德國、西班牙、意大利","英國、瑞士、奧地利、比利時","俄羅斯、波蘭、荷蘭、瑞典","希臘、挪威、丹麥、芬蘭"], a:0, e:"M1講義第4頁原文列舉：法國、德國、西班牙、意大利（註：講義文本如此列舉以說明單一制之普遍性）。" },
+      { id:38, m:"m1", q:"在1999年吳嘉玲案爭議中，終審法院否認了香港臨時立法會制定的哪兩項條例的法律效力？", o:["《1997年公安(修訂)條例》與《社團條例》","《1997年人民入境(修訂)(第2號)》及《(第3號)條例》","《1997年國旗及國徽條例》與《區旗條例》","《1997年終審法院條例》與《釋義條例》"], a:1, e:"終審法院初判否認了臨時立法會制定的《1997年人民入境(修訂)(第2號)》和《(第3號)條例》的法律效力。" },
+      { id:39, m:"m1", q:"M1講義提到，哪一位清華大學法律學者在其2014年著作（第273-279頁）中深入論述了吳嘉玲案對香港憲制秩序的意義？", o:["張晉藩教授","蘇力教授","王振民教授","張千帆教授"], a:2, e:"M1講義第8頁特別推薦參考清華大學王振民教授(2014)的論述，了解吳嘉玲案及1999年首次釋法的意義。" },
+      { id:40, m:"m1", q:"M1講義指出，國家安全的根本是國家主權不容侵犯，並且把哪兩項安全放在首位？", o:["生態安全與太空安全","金融安全與網絡安全","資源安全與生物安全","制度安全與政權安全"], a:3, e:"M1講義4.1節明確指出：「國家安全的根本，就是國家主權不容侵犯，把制度和政權安全放在首位。」" },
+      { id:41, m:"m1", q:"美國自1947年頒布《國家安全法》至今，《美國法典》第50編已包含多少種與國家安全相關的法律？", o:["50多種","12種","25種","100多種"], a:0, e:"M1講義4.3節指美國法典第50編包含50多種國安相關法律（M4.2進一步細數達62類）。" },
+      { id:42, m:"m1", q:"M1講義指出，美國第一本法學院《國家安全法》教科書是在哪一年出版的？", o:["1947年","1990年","2001年","2015年"], a:1, e:"1990年美國出版第一本法學院《國家安全法》教科書，標誌國家安全法成為獨立的法學學科。" },
+      { id:43, m:"m1", q:"以下哪一項「不屬於」《中華人民共和國憲法》總綱第一條對新中國國家性質的界定？", o:["工人階級領導","以工農聯盟為基礎","實行多黨輪流執政的聯邦共和國","人民民主專政的社會主義國家"], a:2, e:"《憲法》第一條明確規定我國是工人階級領導的、以工農聯盟為基礎的人民民主專政的社會主義國家。" },
+      { id:44, m:"m1", q:"M1講義強調，對《基本法》沒有規定的事項，香港特區可以哪部法律為依據，來制定當地的制度、政策和法律？", o:["《中英聯合聲明》","英國《普通法判例彙編》","《聯合國憲章》","《中華人民共和國憲法》"], a:3, e:"M1講義3.2節第(6)點明確指出：對基本法沒有規定的事項，香港特區可以《憲法》為依據。" },
+      { id:45, m:"m1", q:"根據M1講義，中華法系在歷史上曾對東亞及東南亞多國法制產生深遠影響，講義列舉了哪五個地區？", o:["日本、朝鮮、安南、暹羅、緬甸","印度、波斯、阿拉伯、埃及、希臘","菲律賓、印尼、馬來西亞、文萊、新加坡","俄羅斯、蒙古、哈薩克、土耳其、伊朗"], a:0, e:"M1講義第3頁列舉中華法系對日本、朝鮮、安南（越南）、暹羅（泰國）、緬甸等地的法律制度均產生過影響。" },
+
+      // ===================== M2a: 國家能力與近現代史 M2.1-M2.3 (46-110) =====================
+      { id:46, m:"m2a", q:"王紹光教授指出，在人類約300萬年歷史的絕大多數時間裡，人類處於低收入陷阱，當時的人均預期壽命大約是：", o:["20歲左右","35歲左右","50歲左右","60歲左右"], a:1, e:"M2.1指出，直到約300年前經濟才開始增長，在此之前人類人均預期壽命長期維持在35歲左右。" },
+      { id:47, m:"m2a", q:"學者稱1750年至1840年前後西歐與世界其他地區拉開巨大經濟差距的現象為「大分流」，從西元1年至1950年，中國的人均收入變化是：", o:["持續穩定增長了五倍","1500年後大幅領先西歐","1950年甚至低於1500年的水平","1820年後因洋務運動反超北美"], a:2, e:"M2.1指出，中國從西元1年至1950年生活水準無甚變化，1950年中國人均收入甚至比1500年還要低。" },
+      { id:48, m:"m2a", q:"十九世紀末期在歐美流行、將非白人描繪為需要白人「抬進文明世界」的種族主義漫畫與詞彙稱為：", o:["文明的衝突（Clash of Civilizations）","自然的詛咒（Resource Curse）","殺手鐧（Killer Apps）","白人的負擔（White Man's Burden）"], a:3, e:"「白人的負擔」是19世紀末流行的種族主義說法，直至二戰德國納粹敗亡後才在理論上破產。" },
+      { id:49, m:"m2a", q:"戴蒙德（Jared Diamond）在《為什麼有的國家富裕，有的國家貧窮》中以地理緯度解釋富裕，王紹光舉出哪兩個反例加以駁斥？", o:["新加坡（南半球）與中國珠三角（南部最富）","日本與韓國","英國與愛爾蘭","美國新英格蘭與意大利北部"], a:0, e:"新加坡在南半球卻發達，中國珠三角在南部反而比東北富裕，證明緯度論只反映歐洲人視角，邏輯不通。" },
+      { id:50, m:"m2a", q:"王紹光教授指出，戴蒙德以地理因素解釋「大分流」在科學邏輯上最致命的漏洞是：", o:["誤把歐洲寫成大一統帝國","用不變的「常量（constant variable）」去解釋劇烈變化的「變量」","忽略了羅馬帝國曾經存在的事實","沒有統計非洲的海岸線長度"], a:1, e:"地理幾乎不變（常量），而各國經濟興衰在幾十、幾百年間發生根本逆轉（變量），用常量解釋變量在邏輯上不通。" },
+      { id:51, m:"m2a", q:"英國學者 Niall Ferguson 在《文明》（Civilization）中提出西方崛起的六個「殺手鐧（killer apps）」，王紹光將其歸納為哪三類？", o:["種族、地理、氣候","軍事、財政、殖民","制度、文化、科技","農業、工業、服務業"], a:2, e:"競爭與法治屬「制度」，工作倫理與消費主義屬「文化」，科學與醫學屬「科技」；王紹光批其混淆因果。" },
+      { id:52, m:"m2a", q:"兩位經濟學家合著的《為什麼有些國家失敗》（Why Nations Fail）一書，將國家成敗歸因於哪兩種制度的對立？", o:["社會主義制度與資本主義制度","單一制與聯邦制","君主專制與共和民主制","包容性制度與榨取性制度"], a:3, e:"該書稱歐美有「包容性制度」故發展，落後國家屬「榨取性制度」故停滯；王紹光指其同樣無法解釋為何16-18世紀才分流。" },
+      { id:53, m:"m2a", q:"王紹光教授將國家能力劃分為七大類，其中哪四類屬於「現代國家的基本能力」？", o:["認證、規管、統領、再分配","強制、汲取、濡化、軍事","立法、行政、司法、監察","外交、國防、金融、科技"], a:0, e:"前三類（強制、汲取、濡化）為近代國家基本能力；後四類（認證、規管、統領、再分配）為現代國家基本能力。" },
+      { id:54, m:"m2a", q:"王紹光教授以人體作比喻，將「強制能力」、「汲取能力」和「濡化能力」分別比作人體的甚麼？", o:["心臟、大腦、肌肉","骨骼、血液（血管）、中樞","眼睛、雙手、雙腳","皮膚、神經、呼吸系統"], a:1, e:"強制能力是骨骼（維護內外安寧），汲取能力是血液（稅收造血機制），濡化能力是中樞（國家認同與核心價值）。" },
+      { id:55, m:"m2a", q:"在汲取能力方面，王紹光指出北歐國家（挪威、丹麥、瑞典）從社會經濟產出中汲取的比例高達：", o:["10%至15%","20%至30%","50%至60%","80%至90%"], a:2, e:"北歐國家汲取社會經濟產出的50%至60%，遠高於一般發展中國家，支撐龐大國家職能與福利。" },
+      { id:56, m:"m2a", q:"1763年（寫作《國富論》前三年），亞當·斯密發表了一套講演，其標題包含哪四個關鍵詞，證明他也重視強制與汲取能力？", o:["市場、自由、貿易、分工","土地、勞動、資本、利潤","憲法、議會、選舉、人權","法律、警察、稅收、軍備"], a:3, e:"《關於法律、警察、稅收及軍備的講演》以及《國富論》卷三、卷五均顯示亞當·斯密重視國家的強制與汲取能力。" },
+      { id:57, m:"m2a", q:"「軍事革命」（Military Revolution）這概念最早由一位專家在哪一年提出，指16至18世紀歐洲武器、軍隊規模與組織的巨變？", o:["1956年","1840年","1914年","1990年"], a:0, e:"軍事革命概念最早於1956年提出，指16-18世紀歐洲由冷兵器轉向熱兵器、建立龐大陸海軍與嚴密軍事組織。" },
+      { id:58, m:"m2a", q:"在16世紀和17世紀這200年間，歐洲國家每一年發生戰爭的可能性高達多少？", o:["約30%","超過90%","約50%","不足10%"], a:1, e:"M2.1指出，16、17世紀歐洲每一年發生戰爭的可能性超過90%，頻繁戰爭直接引發軍事革命與財政革命。" },
+      { id:59, m:"m2a", q:"學者 Ian Morris 在《文明的尺度》第五章中以「戰爭能力」對比東西方，發現西方在哪一個年份開始正式超過東方？", o:["西元600年","1000年","1500年","1840年"], a:2, e:"從600年至1400年東方戰爭能力強於西方，1500年西方開始超過東方，1700年更超過一倍以上。" },
+      { id:60, m:"m2a", q:"王紹光指出，今天兩個常見商業詞彙「company（公司）」與「entrepreneur（企業家）」，其歷史起源其實與甚麼密切相關？", o:["古代農業耕作","中世紀修道院","文藝復興藝術行會","軍事組織與戰爭"], a:3, e:"company原為軍事組織名稱，如英國、荷蘭東印度公司均擁有軍隊和海軍，將打仗掠奪與做生意連在一起。" },
+      { id:61, m:"m2a", q:"據估計1491年西半球（美洲大陸）約有1.45億原住民；西方殖民後，到1900年美洲原住民只剩下不到多少人？", o:["不到30萬人","不到500萬人","不到1500萬人","不到5000萬人"], a:0, e:"西方殖民導致美洲原住民人口銳減90%至95%（消失1.3億），到1900年僅剩不到30萬人。" },
+      { id:62, m:"m2a", q:"持續300年的跨大西洋奴隸貿易，估計約有多少萬名非洲人（主要是青壯年男性）被運往美洲當奴隸？", o:["約200萬人","約1200萬人","約5000萬人","約1億人"], a:1, e:"估計約1200萬人被運抵美洲，沿途死亡人數亦不相上下，令非洲損失數千萬青壯年勞動力。" },
+      { id:63, m:"m2a", q:"受殖民主義與奴隸貿易摧殘，非洲人口佔世界人口的比重從1700年的21%，到1913年大幅下降至：", o:["18%","13%","8%","2%"], a:2, e:"非洲人口佔全球比重從1700年21%→1820年13%→1913年8%；同期歐洲則從18%升至25%。" },
+      { id:64, m:"m2a", q:"十九世紀比利時佔領剛果（面積為本土80倍），在當地造成多少人死亡（相當於剛果當時一半人口）？", o:["100萬至200萬人","300萬至500萬人","600萬至800萬人","1000萬至1300萬人"], a:3, e:"比利時在剛果造成1000萬至1300萬人死亡，不服從者遭砍手跺腳；德國亦在納米比亞殺害80-90%當地人。" },
+      { id:65, m:"m2a", q:"1838年出版《基督教和殖民主義》、痛斥西方殖民暴行「世界歷史上任何野蠻人種都無法比擬」的英國作家是：", o:["威·豪伊特（William Howitt）","亞當·斯密（Adam Smith）","湯瑪斯·霍布斯（Thomas Hobbes）","查爾斯·達爾文（Charles Darwin）"], a:0, e:"威·豪伊特於1838年撰寫《基督教和殖民主義》，客觀揭露了西方殖民與奴隸制的極端殘酷。" },
+      { id:66, m:"m2a", q:"在國際索賠議題中，非洲國家於1999年要求發達國家賠償777萬億美元；而一位印度學者認為英國應向印度賠償多少？", o:["17.5萬億美元","45萬億美元","100萬億美元","5萬億美元"], a:1, e:"印度學者估算英國應賠45萬億美元（遠超2021年中國GDP總量17.5萬億美元）。" },
+      { id:67, m:"m2a", q:"西方學者 Samuel Huntington 在暢銷書《文明的衝突》中指出，西方贏得世界並非因為思想或宗教優越，而是因為：", o:["自由市場的優越性","基督教倫理的優越性","應用有組織的暴力方面的優越性","民主議會制度的優越性"], a:2, e:"Huntington 直言西方靠「應用有組織的暴力（即軍隊）」贏得世界，「西方人經常忘記，而非西方人從未忘記」。" },
+      { id:68, m:"m2a", q:"華人學者孫隆基指出，中國未能成為近代世界經濟的帶頭羊，根本原因是它沒能變成一個：", o:["聯邦共和國家","自由貿易國家","商業海權國家","戰爭財政國家（fiscal-military state）"], a:3, e:"戰爭財政國家即同時具備強大強制能力與財政汲取能力的國家，孫隆基以此解釋近代中國的落後。" },
+      { id:69, m:"m2a", q:"在「中日分流」中，若將中國宋代的人均稅收（汲取能力）算作100，到了清代中期則下降至多少？", o:["15（下降了85%）","50（下降了50%）","80（下降了20%）","120（上升了20%）"], a:0, e:"M2.2指出，中國人均稅收從宋代至明清一路下降，清中期僅剩宋代的15%，反觀日本維持在高位。" },
+      { id:70, m:"m2a", q:"1850年以前（鴉片戰爭前後），中國政府財政收入僅佔國民收入的約2%，而同期日本政府可以汲取多少？", o:["5%","15%","30%","50%"], a:1, e:"鴉片戰爭前後清廷財政收入僅佔國民收入約2%，日本則高達15%，顯示明治維新前日本汲取能力已遠超中國。" },
+      { id:71, m:"m2a", q:"1851年太平天國起義爆發，清朝正規軍「八旗」與「綠營」無力應付，朝廷遂允許湖南籍的曾國藩組建哪支私人軍隊？", o:["淮軍","北洋新軍","湘軍","十九路軍"], a:2, e:"清朝首次允許漢人曾國藩組建私人軍隊「湘軍」，標誌1850年後中國軍權從中央集權走向地方分權。" },
+      { id:72, m:"m2a", q:"晚清由袁世凱負責訓練的「新軍」，其部下流傳一句什麼話，反映軍隊已被私人掌控？", o:["「驅除韃虜，恢復中華」","「師夷長技以制夷」","「中學為體，西學為用」","「只知有袁宮保，不知有大清朝」"], a:3, e:"袁世凱將新軍視為私軍，清廷想削其權時已為時已晚，1911年辛亥革命亦與湖北新軍有關。" },
+      { id:73, m:"m2a", q:"日本明治維新後走向中央集權，於1871年推行「廢藩置縣」，並於哪一年頒布《徵兵法》以平民取代武士建立統一常備軍？", o:["1873年","1868年","1872年","1894年"], a:0, e:"1871廢藩置縣、1872建陸海軍、1873頒布《徵兵法》，完成對暴力的壟斷；中國直到1949年才統一軍權，晚了75年。" },
+      { id:74, m:"m2a", q:"芝加哥大學教授鄒讜（其父為國民黨元老鄒魯）與哪位學者合編了《危機中的中國》（China in Crisis），提出舊中國處於「全面危機」？", o:["費正清","何炳棣","余英時","王紹光"], a:1, e:"鄒讜與芝加哥大學教授何炳棣於1950年代合編兩卷本《危機中的中國》，提出 Total Crisis 概念。" },
+      { id:75, m:"m2a", q:"王紹光將1840–1949年「失敗國家」分為兩階段：1840–1905年的關鍵詞是「外侮與內亂」，而1905–1949年的關鍵詞是：", o:["改革與開放","洋務與維新","革命、戰亂、國破","統一與和平"], a:2, e:"1905年後 revolution 被廣泛譯為「革命」並獲接受，加上辛亥後內戰、軍閥割據與抗戰，關鍵詞為革命、戰亂、國破。" },
+      { id:76, m:"m2a", q:"1860年（咸豐十年）英法聯軍攻陷北京並火燒圓明園，咸豐皇帝倉皇逃往何處並於翌年病逝當地？", o:["陝西西安","江蘇南京","四川重慶","河北承德"], a:3, e:"1860年咸豐逃往河北承德並死於當地；1900年八國聯軍入侵時，慈禧太后與光緒皇帝則逃往西安（1902年才返京）。" },
+      { id:77, m:"m2a", q:"1840年至1905年間，清朝對外實付賠款近14億兩白銀，相當於清朝當時平均年稅收（7000萬兩）的多少年總和？", o:["整整20年","整整5年","整整10年","整整50年"], a:0, e:"14億兩除以每年7000萬兩稅收，等於清朝不吃不喝整整20年的全部稅收，令汲取能力進一步崩潰。" },
+      { id:78, m:"m2a", q:"在列強劃分勢力範圍時期，以下哪一個配對符合M2.2講義的描述？", o:["山東半島—法國；雲南—德國","山東半島—德國；長江三角洲與西藏—英國","東北—英國；長江三角洲—日本","雲南—日本；東北—法國"], a:1, e:"山東半島（德）、東北（日）、長江三角洲與西藏（英）、雲南（法）均被列強劃為勢力範圍。" },
+      { id:79, m:"m2a", q:"1851年前後中國人口原已達4.3至4.4億，經太平天國與回民起義等內亂，到1870年前後人口驟降至約：", o:["3.8億人","3.2億人","2.5億人","1.5億人"], a:2, e:"內亂導致損失逾億人口（降至約2.5億），加上1880年代「丁戊奇荒」，直至1901年左右人口才恢復至4.2-4.3億。" },
+      { id:80, m:"m2a", q:"1891年（近代史中相對太平的一年），美國哪份報紙仍兩次以《中國處於叛亂的邊緣》為題作出報道？", o:["《華盛頓郵報》","《泰晤士報》","《基督教先驅報》","《紐約時報》"], a:3, e:"M2.2講義引用1891年《紐約時報》兩篇標題為《中國處於叛亂的邊緣》的報道，印證晚清長期動盪。" },
+      { id:81, m:"m2a", q:"1916年袁世凱去世後至1927年軍閥時代，據統計中國出現了約1300個大小軍閥，期間爆發的大戰約有多少次？", o:["約140次","約20次","約50次","約500次"], a:0, e:"十餘年間爆發大戰約140次、小戰不計其數，連四川二流軍閥（川系）軍隊也高達40萬人。" },
+      { id:82, m:"m2a", q:"一直到1949年都是中國重要大稅種的「鹽稅」，在1918年至1928年間中央政府分得的比例出現了甚麼變化？", o:["由20%上升至80%","由初期可觀急劇降至1928年近乎零","始終維持在50%左右","完全由英國海關代收並全數歸還中央"], a:1, e:"地方勢力不承認中央權威，到1928年中央從鹽稅所得近乎零（almost zero），汲取能力崩潰。" },
+      { id:83, m:"m2a", q:"國民黨政府在所謂「黃金十年」中財政汲取能力最好的一年是1936年，其財政收入佔國民收入比重僅為：", o:["2.0%","4.5%","8.8%","25.0%"], a:2, e:"國民黨最好的一年1936年僅佔8.8%，且絕大部分用於軍費，無力推動全面建設。" },
+      { id:84, m:"m2a", q:"1924年孫中山在一場講話中慨嘆「雖有四萬萬人結合成一個中國，實在是一片散沙」，這反映了舊中國缺乏哪項國家能力？", o:["強制能力","汲取能力","規管能力","濡化能力"], a:3, e:"個人只認同宗族與地方而不認同國家，反映國家認同（濡化能力）極弱，故孫中山三民主義首重民族主義。" },
+      { id:85, m:"m2a", q:"1931年保守估計全中國土匪人數高達多少萬人（在約1.5億壯年男性中佔比驚人）？", o:["2000萬人","200萬人","500萬人","5000萬人"], a:0, e:"1931年中國人口不到5億，保守估計土匪竟達2000萬人；當時英文動詞 shanghai 甚至意指綁架、誘騙。" },
+      { id:86, m:"m2a", q:"舊中國教育極度落後，文盲率高達87%；在民國的頭38年裡，全中國累計獲得大學畢業文憑的人數僅為：", o:["5.2萬人","21.8萬人（年均約6000人）","120萬人","400萬人"], a:1, e:"民國38年間僅21.8萬大學畢業生（年均約6000人）；香港科大李中青《無聲的革命》指其多出身地主富商官僚家庭。" },
+      { id:87, m:"m2a", q:"1949年以前舊中國的健康水準極低，當時的平均人口死亡率與嬰兒死亡率分別高達：", o:["千分之5；千分之20","千分之10；千分之50","千分之25；千分之200","千分之50；千分之500"], a:2, e:"舊中國平均每年死亡率高達千分之25，嬰兒死亡率高達千分之200，人均預期壽命僅35歲。" },
+      { id:88, m:"m2a", q:"1949年前舊中國的現代經濟部門（製造業、採礦業、公用事業）僅佔整個中國經濟的百分之多少？", o:["15.6%","28.0%","0.8%","3.4%"], a:3, e:"現代經濟部門僅佔3.4%，5億多人中僅約200萬人從事工業，90%人口居於農村。" },
+      { id:89, m:"m2a", q:"將1950年與2021年中國與非洲國家人均收入對比，2021年全非洲僅有哪一個國家的人均收入略高於中國？", o:["模里西斯","南非","埃及","尼日利亞"], a:0, e:"1950年中國人均收入低於絕大多數撒哈拉以南非洲國家及印度；到2021年全非洲僅模里西斯略高於中國。" },
+      { id:90, m:"m2a", q:"即使在軍閥時代，各派軍閥亦渴望統一：直系軍閥馮國璋主張「和平統一」，而主張「武力統一」的皖系軍閥是：", o:["張作霖","段祺瑞","吳佩孚","袁世凱"], a:1, e:"直系馮國璋主張「和平統一」，皖系段祺瑞主張「武力統一」，反映全國上下對統一與強有力政府的迫切願望。" },
+      { id:91, m:"m2a", q:"鄒讜指出要解決舊中國的「全面危機（Total Crisis）」，需要一個「全面解決方案（totalistic solution）」，他認為這個方案由誰提供？", o:["南京國民政府","北洋軍閥政府","1949年以後的共產黨","英國殖民政府"], a:2, e:"鄒讜雖出身國民黨官宦家庭，卻客觀指出唯有1949年後的共產黨提供了全面解決方案。" },
+      { id:92, m:"m2a", q:"M2.3指出，1949年「解放」具有三重含義，分別是民族含義、政治含義以及：", o:["宗教與文化含義","軍事與外交含義","地理與環境含義","經濟和社會含義"], a:3, e:"三重含義：民族（擺脫外國侵略）、政治（擺脫國民黨壓迫）、經濟和社會（勞動人民擺脫剝削壓迫）。" },
+      { id:93, m:"m2a", q:"1949年10月中旬解放軍已抵達深圳，但最終決定暫不過河收回香港，這是誰作出的戰略決策？", o:["毛澤東、周恩來","蔣介石、宋美齡","鄧小平、葉劍英","朱德、彭德懷"], a:0, e:"M2.3首頁指出，解放軍到深圳後過香港原本很容易，但因毛澤東、周恩來的戰略決策決定不過來。" },
+      { id:94, m:"m2a", q:"民國時期中國技術極為落後，全中國平均每年的專利申請量僅為多少件？", o:["110件","11件（平均每月不到1件）","1100件","50件"], a:1, e:"整個民國時期全中國年均僅11件專利申請，且1949年手工業佔全部工業高達73%。" },
+      { id:95, m:"m2a", q:"1949年建國之初與同為窮國的印度相比，印度當時的人均GDP比中國高出多少？", o:["高出10%","低於中國20%","高出三分之一","兩國完全相同"], a:2, e:"1949年印度人均GDP高中國三分之一，鋼鐵、水泥、原油等主要工業品產量更是中國的好幾倍。" },
+      { id:96, m:"m2a", q:"朝鮮戰爭因結果令美方難堪，在美國史學界常被稱為什麼戰爭？", o:["The Glorious War","The Cold War","The Asian War","The Forgotten War（被遺忘的戰爭）"], a:3, e:"美國稱其為 The Forgotten War、Unknown War 或 The War before Vietnam，並有書名為 Korea, The First War We Lost。" },
+      { id:97, m:"m2a", q:"1950年至1953年間，新中國動用上百萬解放軍兵力，徹底消滅了約多少萬名土匪，根除了千年匪患？", o:["250萬名左右","50萬名左右","1000萬名左右","2000萬名左右"], a:0, e:"1950-1953年解放軍打垮並改造了約250萬土匪，1953年後中國千年匪患徹底消除。" },
+      { id:98, m:"m2a", q:"1950年代至1980年代，新中國的犯罪率維持在每10萬人約50宗的極低水平，同期美國的犯罪率約為每10萬人：", o:["100至200宗","2000至6000宗","500至800宗","10至20宗"], a:1, e:"同期美國為2000-6000/10萬人，英國為1000-2000/10萬人，中國僅約50/10萬人，體現極強內部治安。" },
+      { id:99, m:"m2a", q:"新中國建立後汲取能力迅速躍升，政府財政收入佔國民收入的比重由1950年約15%，到1953年提高至：", o:["20%左右","25%左右","30%左右","50%左右"], a:2, e:"1953年即提高至30%左右，遠超滿清(約2-4%)與國民黨最高點(8.8%)，為基建與工業化提供財力。" },
+      { id:100, m:"m2a", q:"1949年建國時中國人均糧食佔有量僅210公斤，當時哪位美國國務卿曾預言中國政府無法解決人民的吃飯問題？", o:["馬歇爾","基辛格","杜勒斯","艾奇遜"], a:3, e:"美國國務卿艾奇遜稱歷史上沒有一個中國政府能解決吃飯問題；新中國大興水利建逾8萬座水庫徹底打破此預言。" },
+      { id:101, m:"m2a", q:"從1950年到1978年（改革開放前30年），中國經濟的年均增長速度大約達到多少？", o:["7%多（將近8%）","約2%","負增長1%","約12%"], a:0, e:"M2.3反駁「改開前經濟不增長」的迷思，1950-1978年均增長達7%多、近8%，且預期壽命從35歲升至68歲。" },
+      { id:102, m:"m2a", q:"1980年哪一個國際機構首次派考察團到中國內地進行全面經濟考察，並肯定中國已建立獨立自主、相對完備的現代工業體系？", o:["國際貨幣基金組織","世界銀行","世界貿易組織","聯合國教科文組織"], a:1, e:"1980年世界銀行考察團肯定中國已建成其他發展中國家罕見的獨立完整工業體系，重工業達發達國家70年代水平。" },
+      { id:103, m:"m2a", q:"從1950年一直計算到2021年（長達70多年），中國經濟保持了人類歷史上罕見的年均高增長率，該數字為：", o:["5.20%","6.80%","8.65%","11.50%"], a:2, e:"改開後40多年年均逾9%，若由1950算至2021年長達70多年年均高達8.65%，人類歷史上前所未見。" },
+      { id:104, m:"m2a", q:"2020年中國宣佈徹底消除絕對貧困（每日1.9美元標準）；對比之下，2018年美國仍有百分之多少人口生活在該貧困線下？", o:["0%","0.2%","0.7%","1.2%"], a:3, e:"2018年美國仍有1.2%人口在1.9美元/天貧困線下，高於同期中國的0.7%，中國至2020年更徹底歸零。" },
+      { id:105, m:"m2a", q:"按世界銀行2020年數據，中國製造業佔全球製造業的比重為30%，而到2021年估計中國製造業已超過哪個集團的總和？", o:["七大工業國（G7）","歐盟27國","東盟十國","金磚五國"], a:0, e:"2020年中國佔30%，G7合共佔36%；2021年估計中國單獨已超過G7總和，穩居世界第一製造大國。" },
+      { id:106, m:"m2a", q:"根據M2.3數據，目前全球範圍內大約有多少比例的筆記本電腦和手機是在中國生產的？", o:["50%筆電、40%手機","90%筆電、近70%手機","70%筆電、90%手機","30%筆電、50%手機"], a:1, e:"全球90%的筆記本電腦與近70%的手機均為中國製造，各類家電亦佔全球絕大多數。" },
+      { id:107, m:"m2a", q:"在2022年全球50大港口排名中，超過一半是中國港口，其中位居「世界第一大港口」的是：", o:["上海港","香港港","寧波港","深圳港"], a:2, e:"M2.3第8頁明確指出，2022年全球50大港口中超過一半在中國，而寧波港是世界第一大港口。" },
+      { id:108, m:"m2a", q:"中國在環保與綠色發展上取得巨變，其中「單位GDP能耗」指標從2000年的1.47下降至2021年的多少？", o:["1.10","0.95","0.78","0.53"], a:3, e:"單位GDP能耗從1.47降至0.53（降幅近三分之二），黃土高原變綠，每年黃河入海泥沙亦下降約三分之二。" },
+      { id:109, m:"m2a", q:"按國際匯率計算，2021年中國人均GDP已達12,556美元，距離世界銀行設定的高收入國家門檻（13,205美元）僅差約：", o:["約5%","約20%","約35%","約50%"], a:0, e:"中國從低收入→中低收入→中高收入國家，2021年人均GDP距高收入門檻僅差約5%，正跨越中等收入陷阱。" },
+      { id:110, m:"m2a", q:"王紹光反駁西方對中國貼上的「威權主義」標籤，引述他在耶魯大學的前同事、民主理論大師 Robert Dahl 的名言，指出民主最關鍵特徵是：", o:["多黨定期輪替執政","政府對公民偏好的持續回應性（continuing responsiveness）","完全不受干預的自由市場","聯邦制下的地方高度分權"], a:1, e:"Robert Dahl 強調民主核心在於政府對民眾需求的持續回應性，若中國政府具參與性、回應性、負責任，定性為民主更恰當。" },
+
+      // ===================== M2b: 國歌誕生與藝術史料 M2.4 + Credits (111-150) =====================
+      { id:111, m:"m2b", q:"比較多國國歌歷史：美國國歌《星條旗》最初是一首詩，寫成於哪一年，又於哪一年正式由美國國會定為國歌？", o:["1776年寫成，1814年定為國歌","1792年寫成，1879年定為國歌","1814年寫成，1931年定為國歌","1865年寫成，1949年定為國歌"], a:2, e:"美國《星條旗》1814年寫成詩，歷時逾百年至1931年才定為國歌；中國《義勇軍進行曲》從誕生到定國歌不到15年。" },
+      { id:112, m:"m2b", q:"法國國歌《馬賽曲》寫於1792年法國大革命期間，首次宣佈為國歌及後來重新確定為國歌延續至今的年份分別是：", o:["1789年首次，1815年重定","1792年首次，1848年重定","1804年首次，1918年重定","1795年首次，1879年重定"], a:3, e:"《馬賽曲》1795年首定為國歌，拿破崙上台後取消，1879年重新確定為法國國歌並延續至今。" },
+      { id:113, m:"m2b", q:"1935年創作木刻版畫《作曲家聶耳》（Nie Er the Songwriter，尺幅約12x9厘米）的年輕版畫家是誰？", o:["黃新波（1916-1980）","李樺（1907-1994）","胡一川（1910-2000）","徐濂"], a:0, e:"黃新波在20歲出頭時創作此黑白木刻版畫紀念聶耳，畫中聶耳懷抱吉他、穿西式夾克打領帶，展現現代風格。" },
+      { id:114, m:"m2b", q:"根據課程 Credits 史料，聶耳的照片曾刊登於1935年9月25日出版的哪一份刊物（第8卷第7期）？", o:["《電通畫報》（The Denton Gazette）","《消息》（Tidings）","《新少年》（New Youth）","《中華畫報》（The China Pictorial）"], a:1, e:"Credits 第1頁顯示：Photo of Nie Er 刊於《消息》1935年9月25日8卷7期（Tidings, Vol. 8, no. 7）。" },
+      { id:115, m:"m2b", q:"聶耳來自中國西南哪一個省份，並於1930年18歲時前往上海投入音樂與有聲電影圈？", o:["四川省","廣西省","雲南省","貴州省"], a:2, e:"聶耳來自雲南省，能演奏傳統樂器及小提琴、鋼琴，1934-35年短短兩年爆發驚人創造力，譽為「一個時代的歌手」。" },
+      { id:116, m:"m2b", q:"1932年初上海爆發「一·二八事變」，日軍出動戰機轟炸華界閘北民用目標，當時英勇抗擊日軍的中國軍隊是：", o:["第八路軍","國民革命軍新四軍","北洋新軍","國民革命軍第十九路軍"], a:3, e:"十九路軍在上海保衛戰中英勇抗擊裝備遠勝於己的日軍，大大加強了中國人堅決反擊的決心。" },
+      { id:117, m:"m2b", q:"1932年1月日軍轟炸上海華界閘北時，專門針對了哪三座新式公共建築進行摧毀？", o:["上海北站、商務印書館印刷廠、東方圖書館","上海外灘海關、匯豐銀行、和平飯店","城南公共體育場、滬江大學、基督教青年會","上海南站、申報館、大光明戲院"], a:0, e:"日軍轟炸造成20多萬人流離失所，並專門針對上海北站、商務印書館印刷廠及東方圖書館。" },
+      { id:118, m:"m2b", q:"唐小兵教授在講座中播放了1990年代紐約傳媒公司製作的哪部PBS紀錄片片段（第一部分涵蓋1911–1949年，可聽到孫中山演講）？", o:["《四萬萬》（The 400 Million）","《革命中的中國》（China: A Century of Revolution）","《黃河大合唱》","《中國的怒吼》"], a:1, e:"PBS紀錄片 China: A Century of Revolution（《革命中的中國》）第49:00-52:00片段介紹了1932年上海事變與偽滿洲國成立。" },
+      { id:119, m:"m2b", q:"紀錄片片段指出，日本在滿洲成立傀儡政府「滿洲國」並任命溥儀為國家元首的確切日期是：", o:["1931年9月18日","1932年1月28日","1932年3月1日","1937年7月7日"], a:2, e:"M2.4紀錄片旁白明確指出：1932年3月1日，日本在滿洲成立傀儡政府滿洲國，任命前少年皇帝溥儀為國家元首。" },
+      { id:120, m:"m2b", q:"1935年拍攝電影《風雲兒女》的「電通影片公司」（Denton Film Studio）成立於何時，並且共製作了幾部電影便停辦？", o:["1930年5月成立，製作12部","1932年1月成立，製作8部","1935年6月成立，製作2部","1934年12月成立，僅製作4部"], a:3, e:"電通影片公司成立於1934年12月，以堅持使用國產錄音設備為傲，惜只製作了4部電影便停辦。" },
+      { id:121, m:"m2b", q:"根據 Credits 史料，1935年由電通影片公司出品的電影《風雲兒女》（A Poem of the Great Wall），是由誰執導的？", o:["許幸之（Xu Xingzhi）","田漢（Tian Han）","聶耳（Nie Er）","愛森斯坦（Eisenstein）"], a:0, e:"Credits 第1頁明確記載：《風雲兒女》由許幸之（Xu Xingzhi）導演，1935年電通影片公司出品。" },
+      { id:122, m:"m2b", q:"1935年6月出版、專門推出《風雲兒女》特刊的電通公司刊物（第2期）英文名稱是：", o:["Tidings","The Denton Gazette","New Youth","The China Pictorial"], a:1, e:"Credits 第1頁記載：The Denton Gazette, No. 2 (June 1935), special issue on A Poem of the Great Wall。" },
+      { id:123, m:"m2b", q:"《風雲兒女》結尾村民齊唱《義勇軍進行曲》奔赴前線的仰拍特寫鏡頭，明顯受到1925年哪部蘇俄經典默片的影響？", o:["《十月》","《母親》","愛森斯坦《戰艦波將金號》","《持攝影機的人》"], a:2, e:"唐小兵指出該幕近距離特寫、仰視角度與燈光設計深受1925年愛森斯坦《戰艦波將金號》影響。" },
+      { id:124, m:"m2b", q:"創辦「民眾歌詠會」的劉良模，於1932年畢業於哪一所有浸信會背景的大學？", o:["聖約翰大學","燕京大學","嶺南大學","上海滬江大學"], a:3, e:"劉良模1932年畢業於浸信會背景的上海滬江大學，隨後擔任上海基督教青年會（YMCA）學生部幹事。" },
+      { id:125, m:"m2b", q:"基督教青年會（YMCA）最早於哪個年代進入中國，並在大學校園推廣西方的合唱與集體歌詠活動？", o:["1870年代","1840年代","1910年代","1930年代"], a:0, e:"齊聲合唱由19世紀初傳教士引入中國，YMCA則於1870年代進入中國並在校園推廣合唱。" },
+      { id:126, m:"m2b", q:"劉良模是在哪一年哪一月正式創辦「民眾歌詠會」，並於短短四個月後在上海YMCA禮堂進行首次公演？", o:["1934年9月","1935年2月","1935年9月","1936年6月"], a:1, e:"1934年秋劉良模與夜校300青年合唱深受鼓舞，遂於1935年2月創辦民眾歌詠會。" },
+      { id:127, m:"m2b", q:"1935年9月，劉良模參加上海一個廣播節目教聽眾唱當代歌曲，他首先教唱的兩首聶耳作品是：", o:["《賣報歌》與《畢業歌》","《救中國》與《鐵蹄下的歌女》","《義勇軍進行曲》與《大路歌》","《碼頭工人歌》與《開路先鋒》"], a:2, e:"1935年9月劉良模在廣播中首先教唱《義勇軍進行曲》與《大路歌》，藉收音機令聶耳作品迅速普及全國。" },
+      { id:128, m:"m2b", q:"聶耳逝世後，上海一家最受歡迎的廣播電台不間斷播放其所有作品以示悼念，這活動在當時被稱為：", o:["「歌詠追悼」","「銀幕追悼」","「全城默哀」","「空氣追悼」"], a:3, e:"M2.4第5頁記載，上海電台舉行了「空氣追悼」，不間斷播放聶耳全部音樂作品。" },
+      { id:129, m:"m2b", q:"1930年代民眾歌詠運動讓中國人成為更能發聲的民族，不再是哪位現代中國作家曾哀嘆的「無聲的中國」？", o:["魯迅","胡適","巴金","老舍"], a:0, e:"唐小兵引用魯迅的「無聲的中國」，指出歌詠運動結合現代聲音技術使中國轉變為歌聲飄揚的國家。" },
+      { id:130, m:"m2b", q:"1936年6月7日上海城南公共體育場露天演唱會（民眾歌詠會第三次也是最後一次演出），參與演出及伴奏的規模約為：", o:["100名歌手、50人弦樂隊","700名男女成員、150人兒童銅管樂隊","400名成員、100人軍樂隊","1000名學生、無伴奏合唱"], a:1, e:"上海YMCA與YWCA兩個歌詠會約700名成員，在150人兒童銅管樂隊伴奏下，面向3000-5000名市民演出。" },
+      { id:131, m:"m2b", q:"根據 Credits 史料，1936年上海民眾歌詠會的報道曾刊登於哪一份刊物的1936年第1卷第12期？", o:["《消息》","《中華畫報》","《新少年》（New Youth）","《電通畫報》"], a:2, e:"Credits 第2頁列出：《新少年》1936年1卷12期（New Youth, Vol. 1, No. 12, 1936）報道劉良模歌詠會。" },
+      { id:132, m:"m2b", q:"1936年6月20日晚香港基督教男女青年會舉辦3000人演唱會（400名歌手唱18首歌），翌日哪份香港報紙作了報道？", o:["《華僑日報》","《大公報》","《南華早報》","《香港工商日報》（The Kung Sheung Daily News）"], a:3, e:"Credits 第2頁顯示：《香港工商日報》1936年6月21日報道了香港民眾歌詠會演出。" },
+      { id:133, m:"m2b", q:"在1936年6月20日香港民眾歌詠會上發言的港大中文系教授馬鑑，其12歲兒子馬臨後來在哪段時期出任香港中文大學第二任校長？", o:["1978年至1987年","1963年至1978年","1987年至1996年","1996年至2002年"], a:0, e:"馬臨後來成為傑出生物化學家，並於1978年至1987年出任香港中文大學第二任校長。" },
+      { id:134, m:"m2b", q:"1938年在中國拍攝紀錄片《四萬萬》（The 400 Million，1939年上映）的荷蘭導演與著名戰地攝影師分別是：", o:["愛森斯坦與許幸之","尤里斯·伊文思（Joris Ivens）與羅伯特·卡帕（Robert Capa）","保羅·羅伯遜與劉良模","斯諾與費正清"], a:1, e:"荷蘭導演 Joris Ivens 與戰地攝影師 Robert Capa 合作拍攝《四萬萬》，見證《義勇軍進行曲》已成事實上國歌。" },
+      { id:135, m:"m2b", q:"1938年抗戰時期，中華民國當時的「法定國歌」（同時也是國民黨黨歌）是哪一首歌？", o:["《國旗歌》","《大路歌》","《三民主義歌》","《救中國》"], a:2, e:"當時法定國歌為《三民主義歌》，但不如《義勇軍進行曲》易唱與振奮人心，公眾集會極少演唱。" },
+      { id:136, m:"m2b", q:"根據 Credits 史料，1932年創作木刻版畫《到前線去》（To the Front!）的版畫家是：", o:["黃新波","李樺","徐濂","胡一川（1910-2000）"], a:3, e:"Credits 第2頁列出：胡一川（1910-2000）《到前線去》（To the Front!, 1932, woodcut）。" },
+      { id:137, m:"m2b", q:"根據 Credits 史料，1936年創作木刻版畫《吶喊》（Outcry）的版畫家是：", o:["徐濂（Xu Lian）","魯迅","黃新波","李樺"], a:0, e:"Credits 第2頁列出：徐濂《吶喊》（Xu Lian, Outcry, woodcut, 1936）。" },
+      { id:138, m:"m2b", q:"李樺（1907-1994）於1935年創作的經典木刻版畫《怒吼吧，中國！》（Roar, China!），畫中人物的關鍵視覺特徵是：", o:["穿著西裝懷抱吉他","全身赤裸、雙眼被蒙上，正張口絕望怒吼","手持步槍穿著軍裝","坐在鋼琴前獨自彈奏"], a:1, e:"該人物全身赤裸且雙眼被蒙，無法透過服裝或對視識別，嗓音成為證明存在與人性唯一的媒介。" },
+      { id:139, m:"m2b", q:"唐小兵教授於2007年由加州大學出版社（UC Press）出版、專門研究中國現代木刻運動的英文專著書名是：", o:["The Birth of the National Anthem","China: A Century of Revolution","Origins of the Chinese Avant-Garde: The Modern Woodcut Movement","Roar, China! Modern Chinese Printmaking"], a:2, e:"Credits 第2頁顯示書名為 Origins of the Chinese Avant-Garde: The Modern Woodcut Movement (2007, UC Press)。" },
+      { id:140, m:"m2b", q:"黃新波在創作1935年《聶耳像》之前，曾於1934年創作過哪一幅構圖與邊緣波浪線極相似、試圖視覺化行軍節奏的木刻習作？", o:["《到前線去》","《吶喊》","《怒吼吧，中國！》","《進行曲》（A March）"], a:3, e:"黃新波1934年創作《進行曲》（A March），邊緣波浪線示意聲波震盪，與其1935年《聶耳像》構圖幾乎一致。" },
+      { id:141, m:"m2b", q:"《義勇軍進行曲》作詞人田漢（1898-1968），早於1933年便曾寫過哪一部與兩年後李樺版畫直接呼應的電影劇本？", o:["《中國的怒吼》","《風雲兒女》","《四萬萬》","《大路歌》"], a:0, e:"田漢於1933年寫了電影劇本《中國的怒吼》，與1935年李樺《怒吼吧，中國！》及聶耳歌曲相呼應。" },
+      { id:142, m:"m2b", q:"唐小兵教授指出，《義勇軍進行曲》前五行歌詞中，最核心且直接呼應民眾歌詠與《怒吼吧，中國！》的一句是：", o:["「起來，不願做奴隸的人們」","「每個人被迫著發出最後的吼聲」","「把我們的血肉，築成我們新的長城」","「冒著敵人的炮火前進」"], a:1, e:"第四句「每個人被迫著發出最後的吼聲」直接體現了在民族危機中喚醒集體發聲的新聲音想像。" },
+      { id:143, m:"m2b", q:"根據 Credits 史料，1941年3月26日劉良模帶領合唱團在紐約哪一間著名酒店舉行籌款活動並演唱《義勇軍進行曲》？", o:["廣場酒店（The Plaza）","麗思卡爾頓酒店（Ritz-Carlton）","華爾道夫酒店（Waldorf-Astoria Hotel）","希爾頓酒店（Hilton）"], a:2, e:"Credits 第3頁明確記載：Liu Liangmo and the choir in the Waldorf-Astoria Hotel, March 26, 1941。" },
+      { id:144, m:"m2b", q:"1941年劉良模與保羅·羅伯遜亦曾一同出席在美國哪座城市舉行的「Stars for China」戰時救濟義演活動？", o:["華盛頓","波士頓","洛杉磯","費城（Philadelphia）"], a:3, e:"Credits 第3頁記載：Liu Liangmo, Paul Robeson, and others in attendance at the 'Stars for China' war relief benefit in Philadelphia, 1941。" },
+      { id:145, m:"m2b", q:"1941年保羅·羅伯遜、劉良模與中國人民合唱團（Chinese People's Chorus）灌錄《起來》（Chee Lai!）唱片是由哪家唱片公司發行？", o:["Keynote Records","Columbia Records","RCA Victor","Decca Records"], a:0, e:"Credits 第3頁記載該歷史性唱片由 Keynote Records 於1941年發行，羅伯遜以中英雙語演唱。" },
+      { id:146, m:"m2b", q:"1942年（珍珠港事件美國對日宣戰後），美國哪份主要報紙介紹了劉良模並稱他為「教會中國唱歌的人」？", o:["《紐約時報》","《基督教先驅報》","《華爾街日報》","《時代週刊》"], a:1, e:"M2.4第9頁記載，1942年美國主要報紙《基督教先驅報》稱劉良模為「教會中國唱歌的人」。" },
+      { id:147, m:"m2b", q:"唐小兵教授指出，清朝被推翻後，中國在哪一年成為當時亞洲第一個共和國？", o:["1911年","1919年","1912年","1949年"], a:2, e:"M2.4第1頁指清朝被推翻後，中國於1912年成為當時亞洲第一個共和國，有了總統而非皇帝。" },
+      { id:148, m:"m2b", q:"在《風雲兒女》電影的開頭與結尾，場景發生了怎樣的空間轉變，象徵故事從個人走向集體命運？", o:["從北京故宮轉移至香港維港","從廣州碼頭轉移至重慶山城","從延安窯洞轉移至南京總統府","從上海現代公寓（女子獨奏鋼琴）轉移至中國北方小村莊"], a:3, e:"影片始於上海公寓女子獨奏鋼琴，結尾則在北方小村莊由詩人與女藝人帶領村民齊唱奔赴前線。" },
+      { id:149, m:"m2b", q:"1936年6月7日上海露天演唱會現場，一位詩人將歌聲形容為像火山噴發一樣，寫下了哪句名句？", o:["「這鐵的韻律，鋼的韻律／像電流般的跳躍」","「怒吼吧，沉睡的東方雄獅」","「四萬萬人齊下淚，天涯何處是神州」","「把我們的血肉，築成新的長城」"], a:0, e:"M2.4第6頁引用現場詩人驚嘆：「這鐵的韻律，鋼的韻律／像電流般的跳躍」。" },
+      { id:150, m:"m2b", q:"劉良模與聶耳同時活躍於1935年的上海，但兩人從未謀面，兩人在背景上的主要差異是：", o:["劉良模是外國傳教士，聶耳是上海本地人","劉良模是無政治背景的虔誠基督徒，聶耳積極參與左翼文化運動","劉良模專攻古典交響樂，聶耳專攻傳統京劇","劉良模支持國民黨黨歌，聶耳反對合唱"], a:1, e:"兩人背景迥異卻惺惺相惜，聶耳去世後劉良模撰寫悼詞並立志完成其未竟之業。" },
+
+      // ===================== M3: 憲法、基本法與一國兩制 M3.1-M3.3 (151-230) =====================
+      { id:151, m:"m3", q:"1949年9月29日由全國政協通過、作為新中國初期「臨時憲法」的《共同綱領》共有幾章幾條？", o:["5章106條","4章143條","7章60條","9章160條"], a:2, e:"《中國人民政治協商會議共同綱領》除序言外分七章，共60條，為新中國建國藍圖。" },
+      { id:152, m:"m3", q:"1954年9月通過的新中國第一部社會主義類型憲法（共106條），確認當時中國生產資料所有制共有哪四種形式？", o:["國有、民營、外資、合資","公有、私有、共有、混合","官僚資本、買辦資本、民族資本、農民私有","國家所有制、勞動群眾集體所有制、個體勞動者所有制、資本家所有制"], a:3, e:"1954年憲法處於向社會主義過渡時期，故確認上述四種所有制，並實施了21年（1954-1975）。" },
+      { id:153, m:"m3", q:"1980年9月五屆人大決定修改憲法，成立了由106人組成的憲法修改委員會，擔任主任委員及兩位副主任委員的分別是：", o:["主任：葉劍英；副主任：宋慶齡、彭真","主任：鄧小平；副主任：胡耀邦、趙紫陽","主任：毛澤東；副主任：周恩來、劉少奇","主任：姬鵬飛；副主任：魯平、譚惠珠"], a:0, e:"1980年成立的106人憲法修改委員會以葉劍英為主任委員，宋慶齡和彭真為副主任委員，制定了1982年現行憲法。" },
+      { id:154, m:"m3", q:"現行1982年《中華人民共和國憲法》（共143條）生效至今共經歷了5次修正案，這五個年份依次是：", o:["1984、1990、1997、2008、2020","1988、1993、1999、2004、2018","1985、1992、1998、2005、2015","1986、1994、2000、2010、2022"], a:1, e:"1982年憲法經1988、1993、1999、2004、2018五次修正；其中「國歌」是在2004年第31條修正案才加入第四章。" },
+      { id:155, m:"m3", q:"比較中美憲法演變：美國1787年憲法正文僅有7條，1791年加上10條「權利法案」，至今共經歷了多少條修正案？", o:["10條","17條","27條","50條"], a:2, e:"1791年加10條權利法案，之後再加17條，共27條修正案；美國最高法院200多年來釋憲多達數千次。" },
+      { id:156, m:"m3", q:"現行1982年《憲法》與之前三部憲法在結構上有一項顯著區別，體現了對基本權利保障的重視，這區別是：", o:["取消了序言部分","將國旗國歌放在第一章","將國家機構分為三權分立","將「公民的基本權利和義務」置於「國家機構」之前"], a:3, e:"1982年憲法將「公民的基本權利和義務」放在第二章，置於第三章「國家機構」之前。" },
+      { id:157, m:"m3", q:"《憲法》哪一條規定「國家機構實行民主集中制的原則」（決策充分民主、執行體現集中）？", o:["第3條","第1條","第5條","第31條"], a:0, e:"《憲法》第3條規定民主集中制，包括少數服從多數、下級服從上級、地方服從中央。" },
+      { id:158, m:"m3", q:"《憲法》哪一條明確規定，由於國家機關和國家工作人員侵犯公民權利而受損失的人，有依法取得賠償的權利？", o:["第33條第2款","第41條第3款","第52條","第64條"], a:1, e:"《憲法》第41條第3款規定國家賠償權，體現第5條「依法治國」與權力依法制約。" },
+      { id:159, m:"m3", q:"1993年及1999年兩次《憲法》修正案對序言作出了重要微調，將「我國正處於社會主義初級階段」修改為：", o:["「我國已完成社會主義初級階段」","「我國即將進入共產主義高級階段」","「我國將長期處於社會主義初級階段」","「我國實行資本主義與社會主義並行」"], a:2, e:"1999年第12條修正案改為「將長期處於社會主義初級階段」，表明須繼續深化改革開放，同時證明序言具法律效力。" },
+      { id:160, m:"m3", q:"《憲法》序言第12段中，「堅持和平發展的道路，堅持互利共贏開放戰略」和「推動構建人類命運共同體」是哪一年修正案加入的？", o:["1993年","1999年","2004年","2018年"], a:3, e:"2018年憲法修正案加入該外交目標，同時2004與2018年修正案加入了五大文明協調發展與中華民族偉大復興。" },
+      { id:161, m:"m3", q:"根據《牛津比較憲法研究手冊》（Bartole 2012），在英國這類單一制國家中，蘇格蘭、威爾士等地方政府的權力來源被稱為：", o:["權力下放（devolution）","剩餘權力（residual power）","聯邦分權（federalism）","民族自決（self-determination）"], a:0, e:"英國採單一制與「議會主權」，地方自治權來自中央的「權力下放（devolution）」，理論上中央可保留事項或推翻下放。" },
+      { id:162, m:"m3", q:"目前中國共有34個省級行政區，按《憲法》第30條及最新統計，其具體構成為：", o:["22省、6自治區、4直轄市、2特區","23省、5自治區、4直轄市、2特區","24省、4自治區、4直轄市、2特區","23省、4自治區、5直轄市、2特區"], a:1, e:"中國現有34個省級行政區：23個省、5個自治區、4個直轄市、2個特別行政區（港澳）。" },
+      { id:163, m:"m3", q:"劉兆佳教授指出，1949年新中國成立後沒有立即收回香港，以下哪項說法被他斥為「絕對錯誤的看法」？", o:["不想因香港問題與英美發生軍事衝突","希望利用英國牽制美國的對華政策","最初不收回是考慮到日後香港對中國會有經濟貢獻","英國承諾不讓香港成為反共顛覆基地"], a:2, e:"1949年香港經濟百廢待興（繁榮度甚至不如當時上海），最初不收回純因政治、外交、軍事考量，而非經濟貢獻。" },
+      { id:164, m:"m3", q:"當香港戰後經濟騰飛並協助中國突破美蘇封鎖與賺取外匯後，中國政府將對港政策定調為哪八字方針？", o:["「高度自治，港人治港」","「愛國愛港，循序漸進」","「一國兩制，五十年不變」","「長期打算，充分利用」"], a:3, e:"「長期打算，充分利用」指不急於收回香港，充分利用香港為國家現代化與經濟發展服務。" },
+      { id:165, m:"m3", q:"「一國兩制」構想最早於1979年提出時，原本是針對哪一個地區的統一問題而設計的？", o:["台灣","香港","澳門","西藏"], a:0, e:"「一國兩制」1979年原為台灣提出，但台灣不接受；1980年代因新界租約到期，遂調整應用於香港。" },
+      { id:166, m:"m3", q:"劉兆佳教授強調「一國兩制」的首要戰略目標是一個「國家優先」政策，其核心意涵是：", o:["優先照顧香港市民的移民與生活顧慮","以和平方式達成國家統一並對台灣發揮示範作用","優先在香港推行西方普選制度","優先將內地社會主義制度引入香港"], a:1, e:"「國家優先」而非「香港優先」，首要為和平統一香港並示範予台灣，其次才是保存香港經濟價值與維護國安。" },
+      { id:167, m:"m3", q:"國家主席習近平在哪一天的重要講話中，明確宣佈「一國兩制」是一個好制度、必須「長期堅持」，令「五十年不變」不再成為期限困擾？", o:["2020年6月30日","2021年1月27日","2022年7月1日","2017年7月1日"], a:2, e:"2022年7月1日香港回歸25週年講話中，習近平明確指出「一國兩制」必須長期堅持，沒有期限地實施下去。" },
+      { id:168, m:"m3", q:"鄧小平早在回歸前已界定「愛國者治港」的標準，以下哪一項「不屬於」鄧小平對愛國者的要求？", o:["尊重自己的民族","誠心誠意擁護祖國恢復行使對香港的主權","不損害香港的繁榮和穩定","必須贊成並信奉社會主義制度"], a:3, e:"鄧小平明言「我們不要求他們都贊成社會主義制度，只要求他們愛香港、愛祖國」。" },
+      { id:169, m:"m3", q:"2021年2月港澳辦主任夏寶龍提出對治理香港愛國者的四項更高要求，其中要求從全國家全局觀思考問題、不局限香港狹隘利益稱為：", o:["胸懷「國之大者」","「長期打算，充分利用」","「法無禁止即可為」","「積極不干預」"], a:0, e:"夏寶龍四項要求：全面準確貫徹一國兩制、堅持原則敢於擔當、胸懷「國之大者」、精誠團結。" },
+      { id:170, m:"m3", q:"關於香港回歸的正確法理表述，劉兆佳與譚惠珠均強調絕不能說英國「移交主權」，而必須說中國：", o:["從英國手中購回香港主權","對香港恢復行使主權","與英國共同分享香港主權","接受香港居民公投移交主權"], a:1, e:"中國從不承認三條不平等條約，從未喪失香港主權，只是1997年「恢復行使主權」，主權與管治權重新統一。" },
+      { id:171, m:"m3", q:"劉兆佳教授指出，在香港的「行政主導」制度下，行政長官的權力與昔日港英總督相比有何不同？", o:["特首權力比昔日港督更大，可隨意撤銷議員職務","特首兼任駐港解放軍三軍總司令","特首權力較港督小，非中央代表、無軍權、法案預算可被否決且可被彈劾","特首由中央直接委任而無須任何選舉程序"], a:2, e:"特首非中央駐港代表、非三軍總司令、須選舉產生、面對獨立立法會且可被彈劾，權力較港督小但仍屬行政主導。" },
+      { id:172, m:"m3", q:"清政府被迫簽訂的涉港三條不平等條約中，1898年強行租借新界（界限街以北至深圳河及大嶼山等島嶼）99年的條約全稱是：", o:["《南京條約》","《北京條約》","《中英聯合聲明》","《展拓香港界址專條》"], a:3, e:"1842《南京條約》割港島、1860《北京條約》割九龍界限街以南、1898《展拓香港界址專條》租新界99年。" },
+      { id:173, m:"m3", q:"中英兩國政府經過多少輪會談，於1984年12月19日在北京正式簽署《中英聯合聲明》？", o:["22輪會談","12輪會談","10輪會談","36輪會談"], a:0, e:"M3.3歷史回顧短片指出，1982年9月展開討論，經22輪會談後於1984年12月19日簽署《中英聯合聲明》。" },
+      { id:174, m:"m3", q:"1985年成立的香港特別行政區基本法起草委員會共有59名委員，其中來自香港各界的人士有多少名？", o:["12名","23名","36名","50名"], a:1, e:"草委會59名委員中有23名港人，並委託香港委員於1985年12月18日成立180人的基本法諮詢委員會，歷時4年8個月起草。" },
+      { id:175, m:"m3", q:"《香港特別行政區基本法》共有160條，是在哪一年哪一天由第七屆全國人大第三次會議正式通過？", o:["1984年12月19日","1989年6月4日","1990年4月4日","1997年7月1日"], a:2, e:"1990年4月4日第七屆全國人大第三次會議通過《基本法》，1997年7月1日正式實施。" },
+      { id:176, m:"m3", q:"譚惠珠博士以生動比喻形容《憲法》與《基本法》的關係，將兩者稱為：", o:["「主法」與「附法」","「聯邦法」與「州法」","「普通法」與「衡平法」","「母法」與「子法」"], a:3, e:"《憲法》是母法，1982年第31條是「胚胎」，由此生出「小孩子」《基本法》（子法）。" },
+      { id:177, m:"m3", q:"在中國的法律階梯中，《香港國安法》與香港立法會制定的本地法律發生抵觸時，應以何者為準？", o:["以《香港國安法》為準，因它屬全國性法律層級高於本地法律","以香港本地法律為準，因實行普通法","由香港終審法院投票決定","兩者同時失效"], a:0, e:"中國法律階梯：《憲法》＞全國性法律（含《基本法》、《香港國安法》）＞香港特區本地法律。" },
+      { id:178, m:"m3", q:"譚惠珠博士強調，《基本法》是中央授權的法律，其原理不同於普通刑事法的「法無禁止即可為」，因此香港不可以自行實行：", o:["獨立關稅區","公民提名","自行發行貨幣","邀請海外非常任法官"], a:1, e:"授權原則是「授予你的權你就有，沒授予的權你就沒有」；《基本法》第45條未提公民提名，故不可自行實行。" },
+      { id:179, m:"m3", q:"當香港需要《基本法》原本未授予的新權力時，全國人大常委會可按《基本法》哪一條額外授權（如2006年深圳灣口岸）？", o:["第11條","第17條","第20條","第23條"], a:2, e:"《基本法》第20條規定香港可享有全國人大、常委會和中央政府授予的其他權力，2006年10月31日深圳灣口岸即屬直接授權。" },
+      { id:180, m:"m3", q:"與深圳灣口岸的直接授權不同，西九龍高鐵站「一地兩檢」須先由港粵協商再由人大常委會決定不違背《基本法》，主要因為：", o:["西九龍站屬於英國租界","中央政府無權管轄高鐵","《基本法》禁止興建跨境鐵路","香港土地等天然資源在《基本法》下歸香港管轄，並援引第118、119條發展責任"], a:3, e:"香港天然資源歸特區管轄，中央不可直接劃地，故先由港粵達成安排，再由人大常委會援引第118、119條確認不違背基本法。" },
+      { id:181, m:"m3", q:"《基本法》第17條規定香港立法須報全國人大常委會備案；若常委會認為涉中央事權的法律抵觸《基本法》，會如何處理？", o:["諮詢基本法委員會後發回使之失效，但不代為修改","直接修改條文後發還香港生效","移交香港終審法院重審","直接宣佈香港進入緊急狀態"], a:0, e:"發回即失效但不會代為修改（免以「走後門」替特區立法），且回歸至今沒有一條香港法律備不到案。" },
+      { id:182, m:"m3", q:"起草《基本法》第158條解釋權時，為協調大陸法「立法解釋」與普通法「司法解釋」衝突（110V對220V），起草委員借鑒了哪個「變壓器」模式？", o:["美國最高法院違憲審查制","歐盟《羅馬條約》交由盧森堡歐盟法庭解釋的機制","加拿大魁北克省地方法院機制","英國樞密院司法委員會上訴制"], a:1, e:"當時英國在歐盟，遇《羅馬條約》爭議須在終審前送盧森堡歐盟法庭解釋，既統一解釋又不損英國審判獨立。" },
+      { id:183, m:"m3", q:"1999年吳嘉玲案審訊時，香港終審法院援引普通法的哪一項原則，單看第24條字面而不理會第22條的單程證配額？", o:["相稱原則（Proportionality）","司法謙抑原則（Judicial Deference）","四角規則（Four Corner Rule）","無罪推定原則"], a:2, e:"終院以普通法「四角規則」認為第24條第2款字面清晰無須看他條，遂引發董建華提請人大常委會首次釋法。" },
+      { id:184, m:"m3", q:"全國人大常委會2005年第三次釋法（曾蔭權補選任期案）明確裁定，補選產生的行政長官任期應如何計算？", o:["重新起計完整五年任期","任期縮短為兩年","由立法會投票決定任期","完成上一任行政長官餘下的任期"], a:3, e:"因選舉委員會為五年一任，新特首須完成上一任（董建華）餘下任期；缺位期間由政務、財政、律政司長依次代理。" },
+      { id:185, m:"m3", q:"2011年全國人大常委會第四次釋法（剛果金案），美國禿鷹公司追討中鐵付予剛果(金)款項，釋法確立香港須跟從中國外交政策實行：", o:["絕對豁免（absolute immunity）","有限豁免（qualified immunity）","商業豁免（commercial immunity）","外交不豁免"], a:0, e:"港英年代對國家商業行為採「有限豁免」，但中國外交政策採「絕對豁免」，故香港法院對該案無司法管轄權。" },
+      { id:186, m:"m3", q:"2016年第五次釋法針對游蕙禎、梁頌恆宣誓風波，解釋的是《基本法》哪一條，要求公職人員必須真誠嚴肅宣誓？", o:["第23條","第104條","第158條","第45條"], a:1, e:"《基本法》第104條規定公職人員就職須宣誓擁護基本法及效忠特區，不真誠嚴肅宣誓即喪失資格。" },
+      { id:187, m:"m3", q:"2022年12月30日，全國人大常委會就海外律師能否參與國安案作出釋法，解釋的是《香港國安法》哪兩條條文？", o:["第1條和第6條","第20條和第29條","第14條和第47條","第55條和第65條"], a:2, e:"釋法明確法院審理國安案遇相關認定問題應按第47條向特首取證明書，未取則由國安委按第14條處理，且不受司法覆核。" },
+      { id:188, m:"m3", q:"《基本法》第64條「行政機關對立法機關負責」後面用了一個「冒號」並列明施政報告、預算、立法三項，這是當年哪位中英談判中方領隊向英方查證後定下的？", o:["魯平","姬鵬飛","鄧小平","周南"], a:3, e:"周南當年向英國駐港政治顧問查證，英方確認「負責」僅指冒號後那三件事，故不能擅加「接受立法機關監督」。" },
+      { id:189, m:"m3", q:"《基本法》第74條嚴格限制議員私人提案權，其中「凡涉及政策方面的提案須先獲特首書面同意」是哪位基本法起草委員提出的？", o:["譚惠珠","廖瑤珠","羅德丞","王叔文"], a:0, e:"公共開支不得提私人案本無異議；廖瑤珠提出政制與政府運作不得提私人案；譚惠珠提出涉政策須獲特首書面同意。" },
+      { id:190, m:"m3", q:"《基本法》附件二規定「政府提案只需簡單多數決，議員私人提案須分組計票」，這項彰顯行政主導的方案最初由哪位諮詢委員提出？", o:["羅德丞","羅康瑞","李飛","梁振英"], a:1, e:"羅德丞原倡所有提案皆分組計票，羅康瑞則建議政府提案採簡單多數、私人提案採分組計票，最終獲採納。" },
+      { id:191, m:"m3", q:"譚惠珠指出，香港法院在司法覆核判詞中提及「三權分立（separation of powers）」，在普通法理上其實是指：", o:["香港憲制架構與美國完全相同","法院有權推翻中央的國防外交決定","司法謙抑（judicial deference），即尊重行政政策判斷與立法會內部運作","行政長官地位低於立法會主席"], a:2, e:"如吳亮星財委會主席案及英國 Hoffmann 大法官判詞，法院提及三權分立實指「司法謙抑」，不干預行政政策或立法內部事務。" },
+      { id:192, m:"m3", q:"「剩餘權力（residual power）」的概念源於聯邦制國家，譚惠珠在講座中舉了哪場歷史戰爭來解釋各州交權予聯邦後剩下的權力？", o:["英國光榮革命","法國大革命","鴉片戰爭","美國南北戰爭（1861-1865）"], a:3, e:"美國南方州份戰敗後交出多項權力予聯邦，口袋剩餘的稱「剩餘權力」；香港屬單一制特區，沒有剩餘權力。" },
+      { id:193, m:"m3", q:"1996年5月15日，全國人大常委會就《國籍法》第9條對香港作出彈性解釋，容許具中國血統港人持外國護照作旅遊證件而不失中國籍，譚惠珠形容香港人為：", o:["「城市遊牧民族」（護照就是他們的馬）","「國際金融專才」","「雙重國籍特權階級」","「海外華僑群體」"], a:0, e:"此彈性安排讓港人維持家庭及國際經貿網絡，只要不向入境處申報國籍變更即保留中國籍與香港永居權。" },
+      { id:194, m:"m3", q:"《基本法》第159條對修改《基本法》的提案權作出嚴格限制，只允許哪三個主體提出修改議案？", o:["香港終審法院、立法會、行政會議","全國人大常委會、國務院、香港特別行政區","中聯辦、港澳辦、外交部駐港公署","全國政協、國務院、行政長官"], a:1, e:"香港特區提案更須經「三合一」：香港人大代表2/3、立法會議員2/3及行政長官同意，再由港區人大代表團提出。" },
+      { id:195, m:"m3", q:"若香港發生特區政府無法控制的危及國家統一或安全動亂而需動用駐港解放軍，正確的請求與指揮鏈起點是行政長官向哪個機構請求？", o:["直接向駐港部隊司令員請求","向香港立法會請求","向國務院（中央人民政府）請求","向廣州軍區直接請求"], a:2, e:"香港直轄國務院，須由特首向國務院請求→國務院問中央軍委→軍委通知廣州軍區→指揮香港軍區配合。" },
+      { id:196, m:"m3", q:"2021年3月11日全國人大通過《關於完善香港特別行政區選舉制度的決定》，設立了由多少人組成的選舉委員會？", o:["800人","1200人","2000人","1500人"], a:3, e:"選委會增至1500人，負責提名及選舉行政長官並選出40名選委會界別立法會議員，同時設立「資格審查委員會」。" },
+      { id:197, m:"m3", q:"譚惠珠將香港的高度自治權與哪一個加拿大省份作比較，指出該省不能自發貨幣、設海關、發護照且須交聯邦稅，自治權遠低於香港？", o:["卑詩省（British Columbia）","安大略省（Ontario）","魁北克省（Quebec）","阿爾伯塔省（Alberta）"], a:0, e:"香港自發貨幣、免上繳中央稅、獨立關稅區、簽署206條國際協議、特區護照獲170多國承認，自治權舉世無雙。" },
+      { id:198, m:"m3", q:"譚惠珠指出，《基本法》第5條規定保留資本主義制度，但沒有規定保留某種經濟「政策」，因此政府不應再固守哪一舊政策？", o:["聯繫匯率政策","「積極不干預」政策","低稅率政策","免費義務教育政策"], a:1, e:"「積極不干預」只是政策而非制度，李家超與陳茂波已表明政府要「有為」以解決深層次矛盾。" },
+      { id:199, m:"m3", q:"《中英聯合聲明》與回歸前適用於香港的《公民權利和政治權利國際公約》均未賦予香港普選；普選目標是由《基本法》哪兩條賦予的？", o:["第5條和第12條","第22條和第24條","第45條和第68條","第104條和第107條"], a:2, e:"英國當年簽署公民權利國際公約時明文保留香港不實行普選；普選目標是《基本法》第45條（特首）與第68條（立法會）賦予的。" },
+      { id:200, m:"m3", q:"譚惠珠以1970年代英國反核示威者衝入軍營的「Chandler v DPP」案，說明刑事法中哪一項反對「違法達義」的基本原則？", o:["無罪推定原則","疑點利益歸於被告","司法獨立原則","「動機不是自辯」（具犯罪意識與行為即構成犯罪）"], a:3, e:"只要存在犯罪意識（mens rea）與犯罪行為（actus reus）即屬犯罪，動機多高貴都不可作為自辯理由。" },
+      { id:201, m:"m3", q:"香港法院用以審查限制人權是否合理的「相稱原則（Proportionality）」，最早起源於哪個國家的行政法？", o:["德國","英國","美國","法國"], a:0, e:"相稱原則最早源於德國行政法，後為歐洲人權法庭與加拿大發揚光大，英國 Bank Mellat 案大法官 Reed 確立四項標準。" },
+      { id:202, m:"m3", q:"1998年香港「吳恭劭和利建潤焚燒國旗案」中，哪位終審法院首席法官裁定禁止侮辱國旗是對言論自由合法且相稱的極有限度限制？", o:["馬道立","李國能","張舉能","包致金"], a:1, e:"李國能法官裁定保護國旗區旗作為國家獨有象徵的尊嚴通過了必要性驗證，限制與目標相稱。" },
+      { id:203, m:"m3", q:"《香港特別行政區基本法導論》記錄了起草《基本法》時的各種爭拗與解決方法，該書第一版於1990年10月出版，作者是哪位草委？", o:["魯平","姬鵬飛","王叔文","譚惠珠"], a:2, e:"王叔文先生於1990年10月出版第一版（1996年出至第三版），明確記載香港沿用行政主導體制。" },
+      { id:204, m:"m3", q:"在《基本法》第23條立法歷史中，2003年董建華政府推動立法時因在立法會欠缺多少票而最終被擱置？", o:["差1票","差3票","差15票","差6票"], a:3, e:"譚惠珠憶述2003年立法時因差6票無法通過而被擱置，直至2019年反修例風波暴露「不設防」狀態才由中央制定國安法。" },
+      { id:205, m:"m3", q:"譚惠珠在講座結尾談及文化認同時，將中華民族五千年來守住自己土地、不侵犯他人土地的特質比喻為甚麼基因？", o:["「農民（農夫）的基因」","「海盜的基因」","「牛仔的基因」","「商人的基因」"], a:0, e:"譚惠珠說中國人是「農夫的基因」，非海盜或牛仔基因，守土興建、順應自然且不侵略他國。" },
+      { id:206, m:"m3", q:"M3.1提到，全國人民代表大會每年約於3月5日召開一次大會（維持12至14天），而在休會期間行使最高權力的是：", o:["國務院","全國人大常務委員會","國家監察委員會","最高人民法院"], a:1, e:"因全國人大近3000名代表無法每週開會，休會期間由常委會行使職權，與香港接觸的80%中央權力屬常委會權力。" },
+      { id:207, m:"m3", q:"M3.1指出，中國憲法規定公民年滿幾周歲即享有選舉權和被選舉權（《憲法》第34條）？", o:["16周歲","20周歲","18周歲","21周歲"], a:2, e:"《憲法》第34條規定年滿18周歲的公民（依法被剝奪政治權利者除外）不分民族、性別等均享選舉權與被選舉權。" },
+      { id:208, m:"m3", q:"M3.1引用《憲法》第6條與第7條，指出中國國民經濟的主導力量是：", o:["私營經濟","外資經濟","個體經濟","國有經濟"], a:3, e:"《憲法》第7條規定：「國有經濟，即社會主義全民所有制經濟，是國民經濟中的主導力量。」" },
+      { id:209, m:"m3", q:"根據M3.1，中國憲法序言第12段列明處理國際關係的「和平共處五項原則」，以下哪項「不屬於」該五項原則？", o:["軍事同盟、共同防衛","互相尊重領土完整、互不侵犯","互不干涉內政","平等互利、和平共處"], a:0, e:"五項原則為：互相尊重領土完整、互不侵犯、互不干涉內政、平等互利、和平共處。" },
+      { id:210, m:"m3", q:"M3.1指出，全國人大常委會雖有釋憲權，但沒有修改憲法的職權，因此常委會只能作：", o:["修改性釋憲","解釋性釋憲","聯邦性釋憲","司法性釋憲"], a:1, e:"修憲權專屬全國人大，常委會只能作解釋性釋憲，不可作修改性釋憲。" },
+      { id:211, m:"m3", q:"清華大學王振民教授（2014）概括「單一制國家」的七項特徵，其中指出地方自治權的性質是：", o:["天生的、原始的","可單方面脫離中央獨立的","中央授予的、派生的而非原始的，沒有自決權","與聯邦制州權完全相同的"], a:2, e:"單一制下自治地方權力由中央授予，屬派生而非原始，沒有自決權（self-determination）。" },
+      { id:212, m:"m3", q:"北京大學張千帆教授對憲法的演繹是：「憲法是為每一個生活在這片土地的人制訂的，立憲的目的是為了」：", o:["限制經濟自由","擴大軍隊規模","取代所有普通法律","保護每個人的基本利益"], a:3, e:"M3.1第2頁引用張千帆（2014, 2016）名言，說明憲法與公民基本權利的緊密關係。" },
+      { id:213, m:"m3", q:"2020年因新冠肺炎疫情嚴峻，香港特區政府擬將第七屆立法會選舉推遲一年，但《基本法》未賦予特首此權力，最終如何解決？", o:["由全國人大常委會作出決定，第六屆立法會繼續履職不少於一年","由香港終審法院頒布緊急法令","由行政長官動用剩餘權力自行決定","由立法會主席單方面宣佈延期"], a:0, e:"此事正是香港沒有「剩餘權力」的鮮明例證，須由全國人大常委會於2020年作出決定處理。" },
+      { id:214, m:"m3", q:"2020年11月11日，全國人大常委會就香港立法會議員資格問題作出決定，結果導致多少名第六屆立法會議員即時喪失資格？", o:["2名","4名","6名","12名"], a:1, e:"凡宣揚港獨、拒認主權、尋求外國干預或危害國安者即不符擁護基本法要求，4名議員因此喪失資格。" },
+      { id:215, m:"m3", q:"《基本法》第9條規定，香港特別行政區的行政、立法和司法機關，除使用中文外，還可使用哪種正式語文？", o:["普通話","法文","英文","葡萄牙文"], a:2, e:"《基本法》第9條訂明英文也是正式語文，體現香港保持原有制度與國際聯通。" },
+      { id:216, m:"m3", q:"譚惠珠在介紹中央架構時提到，大約五、六年前成為獨立委員會、職能類似香港廉政公署（ICAC）的國家機關是：", o:["最高人民檢察院","國務院審計署","中央軍事委員會","國家監察委員會"], a:3, e:"國家監察委員會由全國人大產生並受其監督，職能類似香港ICAC，獨立行使監察權。" },
+      { id:217, m:"m3", q:"在《人權法案條例》第16、17、18條及「梁國雄訴律政司」案判詞中，法庭明確指出集會、遊行和示威自由：", o:["並非絕對，可為公共安全、公共秩序及保護他人權利而依法受限制","是絕對權利，在任何情況下不可限制","僅適用於香港永久居民","高於國家安全利益"], a:0, e:"梁國雄案判詞清楚指出權利自由非絕對，可依法為了公共安全、秩序及他人權利作出合法限制。" },
+      { id:218, m:"m3", q:"全國人大常委會於2007年作出決定，香港最早可於哪一年開始普選行政長官；其後又於2014年哪一天作出「831決定」？", o:["2012年；2014年7月1日","2017年；2014年8月31日","2020年；2014年9月28日","2022年；2014年10月1日"], a:1, e:"2007年決定最早2017年普選特首；2014年8月31日決定由提名委員會提名2至3人普選，惜2015年方案未獲立法會通過。" },
+      { id:219, m:"m3", q:"回歸前香港已受三條國際公約保障，回歸後予以保留，這三條公約包括《公民權利和政治權利國際公約》、《經濟、社會與文化權利國際公約》以及：", o:["《聯合國海洋法公約》","《日內瓦公約》","《國際勞工公約》","《巴黎氣候協定》"], a:2, e:"M3.3第19頁指出上述三條公約在回歸後均予保留，但英方當年保留不適用香港普選。" },
+      { id:220, m:"m3", q:"鄧小平於1987年4月16日會見香港基本法起草委員會委員時指出，香港的制度不可以完全西化，明確表示不適宜照搬：", o:["普通法制度與陪審團","低稅率與自由港","終審法院與外籍法官","三權分立與英美政黨制度"], a:3, e:"鄧小平1987年講話指中國大陸不搞三權分立、兩院制，香港亦不適宜照搬三權分立與英美政黨制度。" },
+      { id:221, m:"m3", q:"國務院下設直接負責港澳事務的機構，譚惠珠形容國務院「一隻手放在北京，一隻手放在香港」，分別指：", o:["國務院港澳辦 與 中央駐港聯絡辦公室（中聯辦）","外交部 與 商務部","全國人大常委會 與 最高人民法院","國家發改委 與 財政部"], a:0, e:"國務院在北京設港澳事務辦公室，在香港設中央駐港聯絡辦公室，直接與香港互動。" },
+      { id:222, m:"m3", q:"劉兆佳教授指出，回歸後有部分港人不斷要求在《基本法》下盡快推行無篩選普選，其實是將「一國兩制」的首要目標誤認為：", o:["維持資本主義繁榮","推動西方民主發展","維護國家安全","保持行政主導"], a:1, e:"劉兆佳指「一國兩制」核心目標是國家統一、國安、繁榮穩定與行政主導，民主發展只是工具而非首要目標。" },
+      { id:223, m:"m3", q:"根據M3.2，回歸25年來全國人大常委會一共對《基本法》作出了多少次解釋？", o:["2次","3次","5次","10次"], a:2, e:"香港法院幾乎天天解釋基本法，而全國人大常委會25年間僅對《基本法》釋法5次（1999、2004、2005、2011、2016）。" },
+      { id:224, m:"m3", q:"譚惠珠指出，香港特區政府得以以「中國香港」名義獨立參與多少個國際組織、團體或協議，成為「背靠祖國、聯通世界」的獨特優勢？", o:["約30個","約80個","約120個","200多個（206條國際協議）"], a:3, e:"香港以正式成員（而非觀察者）身份參與200多個國際組織及協議，是內地其他城市一時難以取代的優勢。" },
+      { id:225, m:"m3", q:"在《基本法》第72條第2款中，立法會主席決定議程時必須給予優先權的是：", o:["政府（行政機關）提出的議案","立法會議員私人提出的議案","外國領事館提交的意見書","區議會轉交的動議"], a:0, e:"第72條第2款規定立法會主席決定議程時須將政府議案列為優先，彰顯「行政主導」。" },
+      { id:226, m:"m3", q:"M3.1指出，中國憲法序言第7段列明六大指導思想，包括馬列主義、毛澤東思想、鄧小平理論、「三個代表」、科學發展觀，以及：", o:["「一國兩制」方針","習近平新時代中國特色社會主義思想","和平共處五項原則","民主集中制原則"], a:1, e:"2018年憲法修正案將「習近平新時代中國特色社會主義思想」寫入憲法序言第7段指導思想。" },
+      { id:227, m:"m3", q:"M3.1指出，1975年通過的新中國第二部憲法是在哪一歷史時期制定的，一般被認為是社會主義憲法的一個倒退？", o:["抗美援朝時期","大躍進時期","文化大革命後期","改革開放初期"], a:2, e:"1975年1月四屆人大通過的第二部憲法反映文革中法治遭受嚴重破壞的現實，屬憲法倒退。" },
+      { id:228, m:"m3", q:"根據M3.3，香港特別行政區行政長官具有「雙重身份」，既代表特區政府，又是整個香港特別行政區的首長，這規定見於《基本法》第幾條？", o:["第12條","第23條","第64條","第43條"], a:3, e:"《基本法》第43條規定特首是特區首長，代表特區，並同時向中央人民政府和香港特別行政區負責。" },
+      { id:229, m:"m3", q:"M3.3提到，在英國「Bank Mellat」案件中，大法官 Reed 為「相稱原則」確立了四項標準，以下哪項「不屬於」這四項標準？", o:["措施必須獲得全體市民公投一致通過","措施的目標是否足夠重要以證明限制權利合理","措施與目標之間是否存在合理聯繫","是否可採用更少干涉性的措施及利益是否相稱"], a:0, e:"四標準為：目標重要性、合理聯繫、最少干涉性、對個人權利影響與目標重要性之平衡。" },
+      { id:230, m:"m3", q:"根據M3.3，中國《十四五》規劃明確賦予香港的多項中心定位包括創科中心、金融中心及：", o:["軍事指揮中心","航運中心","重工業製造中心","農業種植中心"], a:1, e:"《十四五》規劃明確支持香港鞏固和提升國際金融、航運、貿易中心及發展國際創新科技中心。" },
+
+      // ===================== M4: 金融、資訊與國家安全 M4.1A-M4.2 (231-300) =====================
+      { id:231, m:"m4", q:"陳家樂教授以2022年斯里蘭卡經濟危機為例：該國人口約2200萬（香港3倍），當年通貨膨脹率飆升超過多少，最終迫使總統逃往新加坡？", o:["超過10%","超過25%","超過50%","超過100%"], a:2, e:"斯里蘭卡長期貿易逆差加上2019年大幅減稅耗盡外匯儲備，2022年通脹逾50%，燃料電力短缺，總統逃亡新加坡。" },
+      { id:232, m:"m4", q:"2022年9月英國時任首相卓慧思（Liz Truss）推出借貸減稅及450億英鎊支出的「迷你預算案」，引發英鎊由1.4美元跌至近1美元，她上任僅多少天便辭職？", o:["15天","30天","90天","45天"], a:3, e:"卓慧思上任僅45天便引咎辭職，2022年10月下旬由辛偉誠（Rishi Sunak）接任首相。" },
+      { id:233, m:"m4", q:"《香港基本法》中規定「港元繼續流通、港幣必須有100%儲備基金支持」以及「資本自由流動、不受貨幣管制」的條文分別是：", o:["第111條 與 第112條","第104條 與 第107條","第118條 與 第119條","第5條 與 第11條"], a:0, e:"第111條保障港元100%儲備支持，第112條保障資金自由流動，第107條規定財政量入為出。" },
+      { id:234, m:"m4", q:"作為高度開放的國際金融中心，香港的跨境資本規模遠超本地經濟：根據M4.1A最新測算，香港股票市值與銀行資產分別佔本地GDP的：", o:["股票市值200%、銀行資產150%","股票市值1700%、銀行資產920%","股票市值520%、銀行資產1300%","股票市值800%、銀行資產400%"], a:1, e:"最新測算：國際投資總資產佔GDP 520%、銀行資產920%、理財總資產1300%、股票市值高達1700%。" },
+      { id:235, m:"m4", q:"1983年中英談判引發香港信心危機，港元匯率從年初1美元兌6.5港元急跌至9月下旬的9.6港元，港府遂於哪一天宣佈建立聯繫匯率制度？", o:["1983年9月24日","1984年12月19日","1983年10月17日","1982年9月22日"], a:2, e:"1983年10月17日港府宣佈實施聯繫匯率制度（貨幣發行局制度），以7.8港元兌1美元固定掛鉤。" },
+      { id:236, m:"m4", q:"在香港的貨幣發行局制度下，完全由外匯儲備支持的「基礎貨幣（貨幣基礎）」由哪三個部分組成？", o:["黃金儲備、樓市按揭、股票市值","外匯儲備、財政儲備、退休基金","商業銀行貸款、企業債券、信用卡結餘","流通貨幣、銀行體系總結餘、外匯基金票據及債券"], a:3, e:"基礎貨幣由流通貨幣、總結餘（同業結算賬戶結餘）及外匯基金票據及債券三部分組成。" },
+      { id:237, m:"m4", q:"著名經濟學家 Jeffrey Frankel 指出，僅將固定匯率寫入法律並不能保證其可靠，真正確保貨幣發行局信譽的關鍵是：", o:["法治受到重視及持有足夠的外匯儲備","禁止市民兌換外幣","由商業銀行自由印鈔","每年調高掛鉤匯率"], a:0, e:"若公眾對政府外匯儲備失去信心，貨幣發行局極易受衝擊；金管局現維持約為貨幣基礎兩倍的外匯儲備。" },
+      { id:238, m:"m4", q:"1997–98年亞洲金融危機始於泰銖崩盤；1997年10月末因投機者狙擊港元，香港銀行同業拆息（HIBOR）曾飆升至近：", o:["30%","300%","80%","1000%"], a:1, e:"恆生指數從16,000點腰斬至8,000點，HIBOR一度飆升近300%。" },
+      { id:239, m:"m4", q:"為擊退採取「雙邊操控（Double Play）」的炒家，香港特區政府於1998年8月14日至28日共斥資多少億港元買入33隻恆指成份股？", o:["450億港元","800億港元","1,180億港元（佔成份股7.3%）","2,500億港元"], a:2, e:"港府透過三家大證券經紀斥資1,180億港元入市成功擊退炒家，並於1999年11月推出「盈富基金」有序減持。" },
+      { id:240, m:"m4", q:"亞洲金融危機後，香港金管局為優化聯繫匯率制度，圍繞7.80引入了強弱方兌換保證，其強方與弱方水平分別設於：", o:["7.50（強方）與 8.00（弱方）","7.70（強方）與 7.90（弱方）","7.78（強方）與 7.82（弱方）","7.75（強方）與 7.85（弱方）"], a:3, e:"金管局承諾於7.75賣出港元（強方）、於7.85買入港元（弱方），為市場提供清晰緩衝與信心。" },
+      { id:241, m:"m4", q:"根據M4.1A數據，2021年底香港金管局管理的外匯基金總資產達4.6萬億港元，其中「貨幣基礎」約佔多少？", o:["2.1萬億港元（約佔一半）","0.5萬億港元","3.8萬億港元","4.5萬億港元"], a:0, e:"2021年底外匯基金總資產4.6萬億港元，負債端貨幣基礎為2.1萬億港元，外匯儲備約為貨幣基礎的兩倍。" },
+      { id:242, m:"m4", q:"香港金管局對三級制存款機構進行監管時，遵循國際公認的「CAMEL框架」，當中五個英文字母分別代表：", o:["現金、資產、按揭、股權、負債","資本充足、資產質素、管理、盈利、流動資金","信用、審計、市場、外匯、槓桿","合規、會計、監控、效率、法律"], a:1, e:"CAMEL：Capital adequacy（資本充足）、Asset quality（資產質素）、Management（管理）、Earnings（盈利）、Liquidity（流動資金）。" },
+      { id:243, m:"m4", q:"陳家樂教授引用財政司司長陳茂波2022年11月3日在「全球金融領袖投資峰會」的講話，強調哪兩個主題相互依存？", o:["高息與低通脹","樓市與股市","安全與發展","監管與自由化"], a:2, e:"陳茂波指出金融穩定是安全的重要組成部分及經濟發展前提，而經濟發展則是安全的最佳保障。" },
+      { id:244, m:"m4", q:"在M4.1B中，黃錦輝教授以國際欖球比賽播錯國歌事件為例，指出這雖然沒造成身體傷害，但攸關國家聲譽，屬於哪一種安全範疇？", o:["軍事安全","核安全","環境安全","信息安全"], a:3, e:"虛假信息及國際場合播錯國歌嚴重損害國家聲譽，屬於信息安全的一種形式。" },
+      { id:245, m:"m4", q:"在信息安全CIA三要素中，美國大選期間「Cambridge Analytica」蒐集社交媒體數據並針對性推送負面謠言影響選民，主要破壞了：", o:["完整性（Integrity）","可用性（Availability）","機密性（Confidentiality）","傳輸速度（Velocity）"], a:0, e:"完整性指確保信息真實無偏見，Cambridge Analytica 散播偏見與虛假信息屬信息污染，破壞完整性。" },
+      { id:246, m:"m4", q:"2022年2月及4月，分別遭到勒索軟件（LAPSUS$ Group等）攻擊並被索取贖金或導致30個政府機構服務中斷的目標是：", o:["Google 與 新加坡政府","Nvidia 與 哥斯達黎加政府","Apple 與 英國政府","Microsoft 與 斯里蘭卡政府"], a:1, e:"2022年2月 LAPSUS$ 入侵 Nvidia 勒索贖金；2022年4月哥斯達黎加政府30個機構遭駭客癱瘓，屬可用性攻擊。" },
+      { id:247, m:"m4", q:"2022年11月11日，香港哪一家連鎖攝影沖印公司發生資料庫遭駭客入侵勒索贖金案件，並向私隱公署報告？", o:["柯達（Kodak）","富士（Fujifilm）","快圖美（Fotomax）","百老匯（Broadway）"], a:2, e:"M4.1B第4頁提到2022年11月11日香港快圖美（Fotomax）資料庫勒索案件。" },
+      { id:248, m:"m4", q:"歐盟保護公民個人私隱的強大法規簡稱 GDPR（《通用數據保護條例》），而香港負責制定規例保護個人資料的政府機構是：", o:["香港金融管理局（HKMA）","香港證監會（SFC）","政府資訊科技總監辦公室（OGCIO）","個人資料私隱專員公署（PCPD）"], a:3, e:"香港個人資料私隱專員公署（PCPD）保護市民數據免遭未授權查閱，核心原則為「己所不欲，勿施於人」。" },
+      { id:249, m:"m4", q:"黃錦輝教授將人工智能四種核心技術比喻為能源開採：大數據是天然氣，5G是卡車，那麼「機器學習」與「雲計算」分別是：", o:["開發工具 與 能源開發的位置","能源開發的位置 與 開發工具","燃料油箱 與 司機","發電廠 與 電線"], a:0, e:"大數據＝天然氣（資源）；機器學習＝開採工具；雲計算＝開採地點；5G＝運輸卡車。" },
+      { id:250, m:"m4", q:"大數據的5V特徵中，前三個V（Volume、Variety、Velocity）偏向技術與工程層面，而從「商業角度」看重的最後兩個V是：", o:["Vision 與 Virtual","Valuable（價值）與 Veracity（真實性）","Vector 與 Version","Vital 與 Valid"], a:1, e:"商業機構關注數據是否有價值（Valuable）以及是否真實可靠（Veracity）。" },
+      { id:251, m:"m4", q:"在著作《Grown Up Digital》中創造「數字原住民（Digital natives）」一詞（指一出生就有電腦與互聯網的一代）的作者是：", o:["Jeffrey Frankel","Mark Tushnet","Don Tapscott","Harold Koh"], a:2, e:"Don Tapscott 指出隨數字原住民成為全球人口絕大多數，全世界100%人口都將面臨信息安全威脅。" },
+      { id:252, m:"m4", q:"根據M4.1B數據，在數據速度（Velocity）方面，社交平台 Twitter 全球每秒鐘大約有多少條消息在傳播？", o:["約100條","約1,000條","約100,000條","約10,000條"], a:3, e:"Twitter 每秒約有10,000條消息在全球傳播；加上「六度分隔理論」令社交關係極密切，謠言傳播極快。" },
+      { id:253, m:"m4", q:"黃錦輝教授舉麻省理工學院（MIT）機器學習課程為例，講師在結尾突然變成美國前總統奧巴馬在講課，這展示的是哪種技術？", o:["深偽（Deepfake）","雲計算（Cloud Computing）","區塊鏈（Blockchain）","虛擬實境（VR）"], a:0, e:"Deepfake 可模仿人臉與聲紋，若遭商業或惡意濫用將嚴重侵犯私隱權與知識產權（IPR）。" },
+      { id:254, m:"m4", q:"為何電子新聞時代假新聞與錯別字氾濫？黃錦輝教授指出實時競爭摧毀了傳統報業的「12小時編輯輪班制」，引發了哪兩大現象？", o:["高昂訂閱費與紙張短缺","「最低限度的編輯工作」與「去中心化的自行解讀」","政府全面審查與記者失業","人工智能完全取代讀者"], a:1, e:"新聞機構為追KPI即時發佈，缺乏核查令新聞淪為評論，解讀與過濾真偽的責任轉移至讀者身上。" },
+      { id:255, m:"m4", q:"香港商界逾90%為中小企業（SMEs），數據量遠遜科技巨頭；此外哪一類群體因缺乏龐大電子語料庫導致AI理解軟件落後，加劇「窮者愈窮」？", o:["英語國家","漢語社區","「低資源語言」社區（如藏語）","歐盟成員國"], a:2, e:"流行語言（英、漢、法）有海量文本，而藏語等「低資源語言」缺乏電子語料庫，影響文化傳承與商業競爭。" },
+      { id:256, m:"m4", q:"黃錦輝教授引用《谷歌流感的比喻：大數據分析的陷阱》一文，主要是為了說明機器學習中的哪一個經典問題？", o:["黑盒子問題","以偏概全問題","版權侵權問題","「垃圾進，垃圾出」（僅憑關鍵詞搜尋量預測失準）"], a:3, e:"搜尋「流感」的人可能是老師或醫生而非病人，輸入無代表性的錯誤數據必然輸出錯誤預測。" },
+      { id:257, m:"m4", q:"針對機器學習只給答案卻不知道推論過程的「黑盒子問題」，黃錦輝教授引用孔子哪一句名言勉勵大學生要追問「為什麼」？", o:["「學而不思則罔，思而不學則殆」","「己所不欲，勿施於人」","「人能弘道，非道弘人」","「道之以德，齊之以禮」"], a:0, e:"黃教授提醒學生機器學習只是工具，必須追根究柢找出原因，切記「學而不思則罔，思而不學則殆」。" },
+      { id:258, m:"m4", q:"在信息安全新興研發趨勢中，為解決中小企缺乏大數據（小數據集）而發展出的兩種降低訓練成本的技術是：", o:["勒索軟件與深偽技術","「預訓練模型」與「小樣本學習」","「六度分隔」與「足跡追蹤」","「最低限度編輯」與「去中心化」"], a:1, e:"預訓練模型（如先學兩輪車共性再學單車/摩托車）與小樣本學習有助打破科技巨頭壟斷。" },
+      { id:259, m:"m4", q:"M4.2江照信教授指出，中國在「十四五」規劃（2021–2025）中將國家安全納為基本國策，全文共提及「安全」與「國家安全」各多少次？", o:["50次；5次","100次；10次","185次；20次","300次；60次"], a:2, e:"「十四五」規劃全文提及「安全」185次，其中20次明確提及「國家安全」，並專設第15篇（52–55章）統籌發展和安全。" },
+      { id:260, m:"m4", q:"2015年7月1日第十二屆全國人大常委會通過中國首部框架性《中華人民共和國國家安全法》，該法共有幾章幾條？", o:["5章66條","6章100條","8章120條","7章84條"], a:3, e:"2015年《國家安全法》共7章84條，第2條定義國家安全包含「狀態」與「能力」，第3條確立總體國家安全觀。" },
+      { id:261, m:"m4", q:"2015年《中華人民共和國國家安全法》哪兩條條文，明確訂明港澳同胞的共同義務及香港、澳門特區應當履行維護國家安全的責任？", o:["第11條 與 第40條","第2條 與 第3條","第69條 與 第70條","第28條 與 第52條"], a:0, e:"第11條明訂維護主權統一是包括港澳台同胞在內全中國人民的共同義務；第40條訂明港澳特區應履行維護國安責任。" },
+      { id:262, m:"m4", q:"美國強化國家安全能力的總體途徑稱為「整體性政府進路（whole-of-government approach）」，該戰略最早在哪位美國總統2010年國安報告中以標題明確提出？", o:["布殊政府","奧巴馬政府","特朗普政府","拜登政府"], a:1, e:"美國自1987年起制定年度國安戰略，奧巴馬2010年報告明確以「加強國家能力：一種整體性政府的進路」為題。" },
+      { id:263, m:"m4", q:"2022年10月美國拜登政府發表的《國家安全戰略》報告稱其為「360度無所不至的戰略」，文中總共多少次提及中國並稱中國為最重大地緣政治挑戰？", o:["12次","25次","46次","100次"], a:2, e:"拜登2022年10月國安戰略報告46次提及中國，稱中國是唯一有意願且日益有能力重塑國際秩序的競爭者。" },
+      { id:264, m:"m4", q:"英國在2018年《國家安全能力評估》中提出支持「整體性政府」進路的新原則，該原則稱為：", o:["單一制原則（unitary doctrine）","相稱原則（proportionality doctrine）","司法謙抑原則（deference doctrine）","融合原則（fusion doctrine）"], a:3, e:"英國「融合原則（fusion doctrine）」旨在發揮集體效應，實現保護人民、擴展全球影響力、促進繁榮三重目標。" },
+      { id:265, m:"m4", q:"英國政府在2023年國家安全戰略評估報告（Integrated Review Refresh 2023）中，將中國定性為甚麼挑戰，並決定建立哪個機構加強國安教育？", o:["「劃時代的系統性挑戰」；建立國家安全學院（College for National Security）","「短期貿易摩擦」；建立自由貿易學院","「區域軍事威脅」；解散議會國安委","「友好戰略夥伴」；取消所有對華審查"], a:0, e:"英國2023報告稱中國為 epoch-defining and systemic challenge，並投資建立國家安全學院講授國安課程。" },
+      { id:266, m:"m4", q:"中國首次將「國家安全能力」概念納入國民經濟和社會發展規劃，是在哪一個五年規劃的第73章？", o:["「十二五」規劃（2011-2015）","「十三五」規劃（2016-2020）","「十四五」規劃（2021-2025）","「第一個五年計劃」（1953-1957）"], a:1, e:"「十三五」規劃（2016-2020）第73章具里程碑意義，首次將國家安全能力建設納入國家發展規劃。" },
+      { id:267, m:"m4", q:"從2005年《反分裂國家法》至2024年6月修訂《保守國家秘密法》，中國共制定與修訂了接近多少部與國家安全相關的法律？", o:["5部","12部","30部","100部"], a:2, e:"M4.2指出中國已制定修訂接近30部國安相關法律（如反外國制裁法、數據安全法、糧食安全保障法等），形成國安法治體系。" },
+      { id:268, m:"m4", q:"美國建國重要文獻《聯邦黨人文集》（The Federalist Papers）收錄的前36篇短文中，有多少篇以上談及「國家不安全（national insecurity）」？", o:["5篇","10篇","15篇","超過25篇"], a:3, e:"美國雖在二戰後才普及「國家安全」術語，但建國之初《聯邦黨人文集》前36篇已有逾25篇聚焦國家不安全問題。" },
+      { id:269, m:"m4", q:"根據學者研究統計，1987年（美國1947年國安法頒布40周年），美國聯邦政府有多大比例的員工和財政預算服務於國家安全政策？", o:["約三分之二員工、約40%財政預算","約十分之一員工、約5%財政預算","約三分之一員工、約15%財政預算","約九成員工、約80%財政預算"], a:0, e:"冷戰期間美國投入驚人資源，1987年聯邦約2/3員工及約40%財政預算均服務於國家安全政策。" },
+      { id:270, m:"m4", q:"1990年出版《國家安全憲法》（The National Security Constitution）一書、提出憲法內在包含一部國家安全憲法的耶魯大學法學院前院長是：", o:["馬克·圖什內特（Mark Tushnet）","高洪株（Harold Hong-ju Koh）","艾德蒙·馬斯基（Edmund Muskie）","羅伯特·達爾（Robert Dahl）"], a:1, e:"高洪株（1990）提出「國家安全憲法」概念，認為核心是國安領域的均衡制度參與及合作。" },
+      { id:271, m:"m4", q:"美國《國家安全法》（National Security Law）大學通用教材1990年首版，至2024年已出到第幾版（共8篇36章）？", o:["第3版","第5版","第8版","第12版"], a:2, e:"Stephen Dycus 等編著的《國家安全法》教材至2024年已出到第8版，顯示美國國安法學教育極為成熟。" },
+      { id:272, m:"m4", q:"江照信教授區分美國「大」國安法與「小」國安法，以下哪三部直接以國家安全為名的法律屬於美國的「小」國安法？", o:["《獨立宣言》、《權利法案》、《解放奴隸宣言》","《反托拉斯法》、《證券交易法》、《銀行法》","《愛國者法》、《外國情報監視法》、《出口管制法》","1947《國家安全法》、1950《國內安全法》、2002《國土安全法》"], a:3, e:"直接以國家安全為名的1947、1950、2002三部法律屬「小」國安法；美國法典第50編62類等總和屬「大」國安法。" },
+      { id:273, m:"m4", q:"根據《美國法典》第18篇，美國針對恐怖主義和叛國罪的聯邦刑事處罰最高可判處：", o:["死刑","監禁10年","終身監禁不得假釋","罰款100萬美元"], a:0, e:"《美國法典》第18篇對間諜、暴亂、恐怖主義及叛國罪規定嚴厲刑罰，叛國與恐怖主義最高可判處死刑。" },
+      { id:274, m:"m4", q:"學者朱國斌總結中國《憲法》在香港適用的四點原則，其中指出憲法中哪些條文「必須適用」於香港特區？", o:["關於社會主義公有制的條文","凡關於維護國家主權、統一和領土完整的規定","僅限於《憲法》序言第一段","關於服兵役與農村土地集體所有的條文"], a:1, e:"朱國斌四原則：整體適用、循一國兩制、主權統一領土完整條文必適用、社會主義制度政策條文不適用。" },
+      { id:275, m:"m4", q:"據學者統計，從1980年代至2020年1月1日，全國人大及其常委會共發表了45件涉港規範性文件，其中至少有多少份涉及國家憲法實施問題？", o:["10份","20份","33份","45份"], a:2, e:"45件涉港規範性文件中有至少33份涉及中國憲法在港實施，涵蓋批准聯合聲明、制訂基本法、政改、釋法、租管地五類。" },
+      { id:276, m:"m4", q:"江照信教授指出，中國《憲法》哪一條是「國家安全刑法條款」，明確鎮壓叛國及危害國安犯罪，為《基本法》第23條與《香港國安法》提供憲法正當性？", o:["第1條","第31條","第55條","第28條"], a:3, e:"《憲法》第28條規定「國家維護社會秩序，鎮壓叛國和其他危害國家安全的犯罪活動」。" },
+      { id:277, m:"m4", q:"中國《憲法》第51至55條規定公民國家安全義務，其中2020年全國人大授權制定《香港國安法》時僅援引了哪兩條「消極義務」，未將第55條服兵役義務加諸港人？", o:["第52條（維護國家統一）與 第54條（維護祖國安全、榮譽和利益）","第51條 與 第53條","第53條 與 第55條","第28條 與 第29條"], a:0, e:"香港國安法僅援引第52及54條消極義務，不要求港人承擔第55條服兵役等積極義務，體現嚴格信守「一國兩制」。" },
+      { id:278, m:"m4", q:"中國《憲法》第四章規定了國家象徵與標誌，其中第141條與第142條分別規定了：", o:["首都北京 與 國界線","國旗、國歌（第141條）與 國徽（第142條）","人民幣 與 普通話","解放軍軍旗 與 國慶日"], a:1, e:"第141條規定國旗五星紅旗、國歌《義勇軍進行曲》；第142條規定國徽（五星照耀天安門、周圍穀穗和齒輪）。" },
+      { id:279, m:"m4", q:"香港《國旗及國徽(修訂)條例》第7條訂明，任何人公開及故意以焚燒、毀損、塗劃等方式侮辱國旗或國徽，最高可處：", o:["第3級罰款及監禁6個月","第4級罰款及監禁1年","第5級罰款及監禁3年","第6級罰款及監禁7年"], a:2, e:"第7條訂明一經定罪可處第5級罰款及監禁3年。" },
+      { id:280, m:"m4", q:"2020年4月香港高等法院上訴法庭就哪一宗侮辱國旗案裁定答辯人須入獄20天，並重申禁止侮辱國旗屬對發表自由有限度且合憲的限制？", o:["吳嘉玲案","梁國雄案","吳恭劭案","律政司司長訴羅敏聰案"], a:3, e:"2020年4月「律政司司長訴羅敏聰」案判案書第30段總結了侮辱國旗罪的五層立法目的，重申其合憲性。" },
+      { id:281, m:"m4", q:"在「總體國家安全觀」（2015《國家安全法》第3條及十四五規劃第52章）中，作為「宗旨」、「根本」與「基礎」的分別是：", o:["人民安全（宗旨）、政治安全（根本）、經濟安全（基礎）","軍事安全（宗旨）、金融安全（根本）、文化安全（基礎）","政治安全（宗旨）、領土安全（根本）、科技安全（基礎）","國際安全（宗旨）、網絡安全（根本）、社會安全（基礎）"], a:0, e:"總體國家安全觀明確：以人民安全為宗旨，以政治安全為根本，以經濟安全為基礎，以軍事、科技、文化、社會安全為保障。" },
+      { id:282, m:"m4", q:"1990年美國國防大學出版社出版《憲法與國家安全：兩百年史鑒》，在導論中主張行政與立法在國安領域須齊心協力的前國務卿是：", o:["基辛格","艾德蒙·馬斯基（Edmund Muskie）","艾奇遜","麥克亞瑟"], a:1, e:"前參議員與國務卿艾德蒙·馬斯基指出，憲法制衡不是要陷入僵局，行政與立法在國安領域須分擔責任、齊心協力。" },
+      { id:283, m:"m4", q:"M4.1A指出，為遏止樓市投機避免重演1997-98年過熱危機，香港特區政府引入了多項印花稅，包括針對短期持有物業轉售的：", o:["買家印花稅","雙倍印花稅","特別印花稅","資本增值稅"], a:2, e:"港府引入非首次購房者印花稅、針對非永久居民的買家印花稅，以及針對短期持有期的特別印花稅。" },
+      { id:284, m:"m4", q:"在2022–23財政年度，雖然歷經新冠疫情大量紓困支出，香港特區政府的財政儲備仍處於適宜區間，金額略高於：", o:["2000億港元","4000億港元","6000億港元","8000億港元"], a:3, e:"M4.1A指出2022-23財年財政儲備略高於8000億港元，未來開支仍須按《基本法》第107條審慎量入為出。" },
+      { id:285, m:"m4", q:"香港成功經受住2008年由雷曼兄弟倒閉及次級按揭崩潰引發的全球金融危機，陳家樂教授歸因於香港金融體系：", o:["資產質量非常高及過去累積了雄厚財政儲備","當時實行了嚴格的外匯管制","當時完全沒有投資美國市場","由中央銀行直接接管所有本地銀行"], a:0, e:"強勁經濟增長累積的財政儲備與高資產質量，令香港安然度過2008年金融海嘯與新冠疫情衝擊。" },
+      { id:286, m:"m4", q:"在聯繫匯率制度的自我調節機制下，當有大量資金「流出」香港、市場拋售港元時，金管局會如何操作並引發什麼市場反應？", o:["向市場沽出港元→貨幣基礎擴大→利率下跌","從市場買入港元→貨幣基礎收縮→銀行同業流動資金減少→利率上升","印發更多港幣紙鈔→匯率自由浮動","宣佈暫停港幣兌換美元"], a:1, e:"資金流出時金管局買入港元令貨幣基礎收縮、拆息上升，從而緩和港元下行壓力，穩定匯率。" },
+      { id:287, m:"m4", q:"黃錦輝教授在M4.1B提到，人工智能進行「謠言檢測」模仿人類判斷，包含哪兩個階段的分析？", o:["速度分析 與 流量分析","編碼分析 與 解碼分析","客觀性分析（事實核查）與 主觀性分析（意見挖掘）","圖片分析 與 聲紋分析"], a:2, e:"第一階段先區分事實與觀點作客觀事實核查，第二階段抽出主觀句子進行意見挖掘以查明立場與真偽。" },
+      { id:288, m:"m4", q:"M4.1B提到，為保護不同機構與國家各自擁有的數據私隱（CIA），與其集中索取原始數據，不如讓數據在各自地方處理，這技術稱為：", o:["大數據集中化","深偽生成","關鍵詞爬蟲","分佈式數據處理"], a:3, e:"分佈式數據處理無須交出原始數據即可進行運算，有效維護數據機密性、完整性與可用性。" },
+      { id:289, m:"m4", q:"M4.1B列出全球數碼人口數據：全球78.3億人口中，活躍社交媒體用戶約有42億，而手機用戶大約有多少億？", o:["52.2億","25.0億","36.8億","70.5億"], a:0, e:"M4.1B第5頁列出：總人口78.3億、手機用戶52.2億、互聯網用戶46.6億、活躍社交媒體用戶42億。" },
+      { id:290, m:"m4", q:"在M4.1B舉出的航空數據洩露案例中，哪家航空公司的數據洩露事件被用來警示機上免費Wi-Fi可能帶來的飛行安全風險？", o:["國泰航空","Akasa Air","英國航空","新加坡航空"], a:1, e:"黃教授以 Akasa Air 數據洩露事件為例，警示若駭客或劫機者透過機上網絡干擾飛行信息將極度危險。" },
+      { id:291, m:"m4", q:"M4.2指出，全國人大常委會2022年工作報告強調「法律是國家安全的制度基礎」，並提及制定哪部法律以反制外國「長臂管轄」？", o:["《生物安全法》","《陸地國界法》","《反外國制裁法》","《檔案法》"], a:2, e:"2022年常委會工作報告重點提及制定《反外國制裁法》，健全反制裁、反干涉、反制長臂管轄的法律制度。" },
+      { id:292, m:"m4", q:"M4.2指出，中國「兩個一百年」奮鬥目標中，「第二個一百年」是指到哪一年建成富強民主文明和諧美麗的社會主義現代化強國？", o:["2025年","2035年","2045年","2049年（新中國成立100周年）"], a:3, e:"第一個一百年（1921-2021）全面建成小康社會；第二個一百年（1949-2049）建成社會主義現代化強國。" },
+      { id:293, m:"m4", q:"M4.2引用王紹光著作指出，2021年開始的新中國發展第四個階段，被學者概括為：", o:["「中國特色社會主義 4.0」階段","「改革開放 2.0」階段","「工業化起飛」階段","「後現代化」階段"], a:0, e:"2021年全面建成小康社會後開啟新征程，學者稱之為「中國特色社會主義 4.0」階段。" },
+      { id:294, m:"m4", q:"在《中華人民共和國憲法》中，哪一條屬於「國防條款」，規定武裝力量屬於人民、任務是鞏固國防與抵抗侵略？", o:["第28條","第29條","第31條","第52條"], a:1, e:"第28條為國安刑法條款，第29條為國防武裝力量條款。" },
+      { id:295, m:"m4", q:"M4.2指出，在基礎性國家能力的七大類中，中央政府得以制定「五年規劃」來確立國家發展與安全目標，所體現的是哪項能力？", o:["強制能力","濡化能力","統領能力（the capacity to steer）","再分配能力"], a:2, e:"統領能力（capacity to steer）使中央政府能制定長遠戰略意圖與行動綱領（如十四五規劃）。" },
+      { id:296, m:"m4", q:"M4.2比較中美香港國安立法時指出，2020年《香港國安法》與2024年《香港維護國家安全條例》在數量與分類上，其實：", o:["比美國的「大」國安法更龐大","與美國法典第50編62類法律規模相同","只適用於內地而不適用於香港","小於美國的「小」國安法"], a:3, e:"江照信指出無論數量或分類，香港兩部國安法例實際上小於美國直接以國安為名的「小」國安法。" },
+      { id:297, m:"m4", q:"M4.1B提到，當一個人在網上搜尋買書後不斷收到未授權的推銷廣告，是因為企業追蹤了大數據多樣性中的哪一種資訊？", o:["上網足跡（Footprint）","語音聲紋","公民身份證號","銀行結餘"], a:0, e:"網站訪問留下的「足跡」屬於私人信息，目前在追蹤監管上仍存在隱私挑戰。" },
+      { id:298, m:"m4", q:"M4.1B指出，當公司未經求職者同意，將其申請秘書職位提交的個人資料轉交銷售部作招聘聯絡，這直接違反了信息安全的：", o:["可用性（Availability）","機密性（Confidentiality）","完整性（Integrity）","可解釋性（Explainability）"], a:1, e:"未經授權將個人資料用於原定目的以外的用途，侵犯了個人資料私隱與機密性，市民有權向PCPD舉報。" },
+      { id:299, m:"m4", q:"M4.2引述2021年國務院前總理李克強的工作報告，表明中央對憲法與國安的基本態度是全面準確貫徹一國兩制，並堅決防範和遏制：", o:["香港發展國際金融業務","本地居民參與公共選舉","外部勢力干預香港事務","大灣區跨境人才流動"], a:2, e:"報告強調完善特區同憲法和基本法實施相關制度機制，堅決防範和遏制外部勢力干預香港事務。" },
+      { id:300, m:"m4", q:"綜合整個UGCP1002課程的核心主軸，中國《憲法》、《香港基本法》、《香港國安法》(2020)與《維護國家安全條例》(2024)共同建構了：", o:["西方式三權分立的聯邦體制","以金融自由為唯一目標的經濟特區","脫離中央管轄的獨立政治實體","以國家安全為前提的國家憲制秩序"], a:3, e:"M4.2結語總結，上述四部法律共同創造了以國家安全為前提的國家憲制秩序，將「一國兩制」與國家頂層設計緊密交織。" }
+    ];
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = "ugcp1002_quiz_300_v1";
+    const MOCK_DURATION_SEC = 45 * 60; // 45 minutes for 60 MC
+
+    let state = {
+      filter: "all",           // 'all' | 'm1' | 'm2a' | 'm2b' | 'm3' | 'm4' | 'mock60' | 'wrong'
+      gradingMode: "instant",  // 'instant' | 'exam'
+      answers: {},             // { [qId]: selectedDisplayOptionIndex (0..3) }
+      wrongIds: [],            // Array of qIds
+      mockIds: [],             // Array of 60 random qIds
+      optionOrders: {},        // { [qId]: [origIdx0, origIdx1, origIdx2, origIdx3] }
+      examSubmitted: false,
+      currentIndex: 0
+    };
+
+    let timerSec = MOCK_DURATION_SEC;
+    let timerRunning = false;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (err) {
+        console.error("Failed to load state:", err);
+      }
+      BASE_QUESTIONS.forEach(q => {
+        if (!state.optionOrders[q.id] || state.optionOrders[q.id].length !== 4) {
+          state.optionOrders[q.id] = [0, 1, 2, 3];
+        }
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error("Failed to save state:", err);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add("hidden"), 2400);
+    }
+
+    // =========================================================================
+    // 3. QUESTION & SHUFFLE HELPERS
+    // =========================================================================
+    function getResolvedQuestion(q) {
+      const order = state.optionOrders[q.id] || [0, 1, 2, 3];
+      const options = order.map(origIdx => q.o[origIdx]);
+      const correctIdx = order.indexOf(q.a);
+      return { ...q, o: options, a: correctIdx };
+    }
+
+    function shuffleAllOptions() {
+      state.answers = {};
+      state.wrongIds = [];
+      state.examSubmitted = false;
+      BASE_QUESTIONS.forEach(q => {
+        const arr = [0, 1, 2, 3];
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        state.optionOrders[q.id] = arr;
+      });
+      saveState();
+      renderAll();
+      showToast("已重新隨機洗牌全部 300 題選項順序！");
+    }
+
+    function generateMock60() {
+      const ids = BASE_QUESTIONS.map(q => q.id);
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+      state.mockIds = ids.slice(0, 60);
+    }
+
+    function getActiveQuestions() {
+      let baseList = BASE_QUESTIONS;
+      if (state.filter === "mock60") {
+        if (!state.mockIds || state.mockIds.length !== 60) generateMock60();
+        const map = new Map(BASE_QUESTIONS.map(q => [q.id, q]));
+        baseList = state.mockIds.map(id => map.get(id)).filter(Boolean);
+      } else if (state.filter === "wrong") {
+        const wrongSet = new Set(state.wrongIds);
+        baseList = BASE_QUESTIONS.filter(q => wrongSet.has(q.id));
+      } else if (state.filter !== "all") {
+        baseList = BASE_QUESTIONS.filter(q => q.m === state.filter);
+      }
+      return baseList.map(getResolvedQuestion);
+    }
+
+    function isQuestionGraded(qId) {
+      if (state.answers[qId] === undefined) return false;
+      if (state.gradingMode === "instant") return true;
+      return state.examSubmitted;
+    }
+
+    function updateWrongList(qId, selectedIdx) {
+      const baseQ = BASE_QUESTIONS.find(item => item.id === qId);
+      if (!baseQ) return;
+      const q = getResolvedQuestion(baseQ);
+      const idx = state.wrongIds.indexOf(qId);
+      if (selectedIdx !== q.a) {
+        if (idx === -1) state.wrongIds.push(qId);
+      } else {
+        if (idx !== -1) state.wrongIds.splice(idx, 1);
+      }
+    }
+
+    function computeAnswerDistribution() {
+      const counts = [0, 0, 0, 0];
+      BASE_QUESTIONS.forEach(baseQ => {
+        const q = getResolvedQuestion(baseQ);
+        counts[q.a]++;
+      });
+      return counts;
+    }
+
+    // =========================================================================
+    // 4. TIMER LOGIC (FOR MOCK 60)
+    // =========================================================================
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function updateTimerUI() {
+      const disp = document.getElementById("timer-display");
+      const btn = document.getElementById("btn-timer-toggle");
+      disp.textContent = formatTime(timerSec);
+      disp.className = timerSec <= 300
+        ? "font-mono text-base sm:text-lg text-rose-300 bg-rose-950/80 px-2.5 py-0.5 rounded-lg border border-rose-400/50"
+        : "font-mono text-base sm:text-lg text-white bg-slate-900/90 px-2.5 py-0.5 rounded-lg border border-amber-400/40";
+      btn.textContent = timerRunning ? "暫停" : "繼續";
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerRunning = true;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (!timerRunning) return;
+        if (timerSec > 0) {
+          timerSec--;
+          updateTimerUI();
+        } else {
+          timerRunning = false;
+          clearInterval(timerInterval);
+          updateTimerUI();
+          showToast("模擬考時間到！");
+          if (state.gradingMode === "exam" && !state.examSubmitted) {
+            submitAllExam();
+          }
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      timerRunning = false;
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      timerSec = MOCK_DURATION_SEC;
+      updateTimerUI();
+    }
+
+    // =========================================================================
+    // 5. RENDERING FUNCTIONS
+    // =========================================================================
+    const FILTERS = [
+      { key: "all", label: "全部 300 題" },
+      { key: "m1", label: "M1 基本概念 (45)" },
+      { key: "m2a", label: "M2.1–2.3 國家能力 (65)" },
+      { key: "m2b", label: "M2.4 國歌與史料 (40)" },
+      { key: "m3", label: "M3 憲法與基本法 (80)" },
+      { key: "m4", label: "M4 金融資訊國安 (70)" },
+      { key: "mock60", label: "🎲 隨機 60 題模擬考" },
+      { key: "wrong", label: "🔥 錯題重練" }
+    ];
+
+    function renderFilters() {
+      const bar = document.getElementById("filter-bar");
+      bar.innerHTML = "";
+      FILTERS.forEach(f => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isActive = state.filter === f.key;
+        const label = f.key === "wrong" ? `${f.label} (${state.wrongIds.length})` : f.label;
+        btn.textContent = label;
+        btn.className = isActive
+          ? "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 text-slate-950 shadow transition"
+          : "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/80 hover:bg-slate-700/90 text-slate-200 border border-slate-700/70 transition";
+        btn.addEventListener("click", () => {
+          if (f.key === "mock60") {
+            if (state.mockIds.length !== 60) generateMock60();
+            resetTimer();
+            startTimer();
+          } else {
+            stopTimer();
+          }
+          state.filter = f.key;
+          state.currentIndex = 0;
+          saveState();
+          renderAll();
+        });
+        bar.appendChild(btn);
+      });
+
+      const timerBanner = document.getElementById("timer-banner");
+      if (state.filter === "mock60") {
+        timerBanner.classList.remove("hidden");
+        timerBanner.classList.add("flex");
+      } else {
+        timerBanner.classList.add("hidden");
+        timerBanner.classList.remove("flex");
+      }
+
+      const btnInstant = document.getElementById("mode-instant");
+      const btnExam = document.getElementById("mode-exam");
+      const examBanner = document.getElementById("exam-banner");
+      const btnSubmitAll = document.getElementById("btn-submit-all");
+      const btnRetryExam = document.getElementById("btn-retry-exam");
+
+      if (state.gradingMode === "instant") {
+        btnInstant.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-500 text-white shadow transition";
+        btnExam.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition";
+        examBanner.classList.add("hidden");
+        examBanner.classList.remove("flex");
+      } else {
+        btnExam.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-amber-400 text-slate-950 shadow transition";
+        btnInstant.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition";
+        examBanner.classList.remove("hidden");
+        examBanner.classList.add("flex");
+        if (state.examSubmitted) {
+          btnSubmitAll.classList.add("hidden");
+          btnRetryExam.classList.remove("hidden");
+        } else {
+          btnSubmitAll.classList.remove("hidden");
+          btnRetryExam.classList.add("hidden");
+        }
+      }
+    }
+
+    function renderStats() {
+      const list = getActiveQuestions();
+      const total = list.length;
+      let answered = 0, graded = 0, correct = 0;
+
+      list.forEach(q => {
+        const ans = state.answers[q.id];
+        if (ans !== undefined) {
+          answered++;
+          if (isQuestionGraded(q.id)) {
+            graded++;
+            if (ans === q.a) correct++;
+          }
+        }
+      });
+
+      document.getElementById("stat-answered").textContent = `${answered}/${total}`;
+      document.getElementById("stat-correct").textContent = state.gradingMode === "exam" && !state.examSubmitted ? "—" : `${correct}`;
+      const acc = graded > 0 ? Math.round((correct / graded) * 100) : 0;
+      document.getElementById("stat-acc").textContent = state.gradingMode === "exam" && !state.examSubmitted ? "待交卷" : `${acc}%`;
+
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+
+      const dist = computeAnswerDistribution();
+      const letters = ["A", "B", "C", "D"];
+      const totalQ = BASE_QUESTIONS.length;
+      const distStr = dist.map((c, i) => `${letters[i]}: ${c}題 (${((c / totalQ) * 100).toFixed(1)}%)`).join(" ｜ ");
+      document.getElementById("footer-dist").textContent = `答案分佈驗證 → ${distStr}`;
+    }
+
+    function renderQuestion() {
+      const list = getActiveQuestions();
+      const emptyState = document.getElementById("empty-state");
+      const qContainer = document.getElementById("question-container");
+
+      if (list.length === 0) {
+        emptyState.classList.remove("hidden");
+        qContainer.classList.add("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      qContainer.classList.remove("hidden");
+
+      if (state.currentIndex >= list.length) state.currentIndex = list.length - 1;
+      if (state.currentIndex < 0) state.currentIndex = 0;
+
+      const q = list[state.currentIndex];
+      const userAns = state.answers[q.id];
+      const graded = isQuestionGraded(q.id);
+      const letters = ["A", "B", "C", "D"];
+
+      document.getElementById("q-module-badge").textContent = MODULE_NAMES[q.m];
+      document.getElementById("q-index-display").textContent = `${state.currentIndex + 1} / ${list.length}`;
+      document.getElementById("q-global-id").textContent = `題庫編號 #${q.id}`;
+      document.getElementById("q-text").textContent = q.q;
+
+      const optionsList = document.getElementById("options-list");
+      optionsList.innerHTML = "";
+
+      q.o.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let styleClasses = "opt-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 text-sm sm:text-base ";
+
+        if (graded) {
+          if (idx === q.a) {
+            styleClasses += "bg-emerald-500/20 border-emerald-400 text-emerald-100 font-medium";
+          } else if (idx === userAns && idx !== q.a) {
+            styleClasses += "bg-rose-500/20 border-rose-400 text-rose-100";
+          } else {
+            styleClasses += "bg-slate-900/50 border-slate-700/50 text-slate-400 opacity-75";
+          }
+        } else {
+          if (idx === userAns) {
+            styleClasses += "bg-blue-500/25 border-blue-400 text-white font-medium";
+          } else {
+            styleClasses += "bg-slate-900/65 border-slate-700/70 text-slate-100";
+          }
+        }
+
+        btn.className = styleClasses;
+        if (graded && state.gradingMode === "exam") btn.disabled = true;
+
+        const badge = document.createElement("span");
+        badge.className = "shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold " +
+          (graded && idx === q.a ? "bg-emerald-500 text-slate-950" :
+           graded && idx === userAns && idx !== q.a ? "bg-rose-500 text-white" :
+           !graded && idx === userAns ? "bg-blue-400 text-slate-950" :
+           "bg-slate-800 text-amber-300 border border-slate-600/70");
+        badge.textContent = letters[idx];
+
+        const spanText = document.createElement("span");
+        spanText.className = "pt-0.5 leading-relaxed";
+        spanText.textContent = optText;
+
+        btn.appendChild(badge);
+        btn.appendChild(spanText);
+        btn.addEventListener("click", () => selectOption(idx));
+        optionsList.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("explanation-box");
+      const expTitle = document.getElementById("exp-title");
+      const expText = document.getElementById("exp-text");
+
+      if (graded) {
+        expBox.classList.remove("hidden");
+        const isCorrect = userAns === q.a;
+        if (isCorrect) {
+          expBox.className = "rounded-xl p-4 border bg-emerald-950/55 border-emerald-500/45 text-sm leading-relaxed";
+          expTitle.className = "flex items-center gap-2 font-bold mb-1 text-emerald-300";
+          expTitle.textContent = `✓ 答對了！正確答案：${letters[q.a]}`;
+        } else {
+          expBox.className = "rounded-xl p-4 border bg-rose-950/55 border-rose-500/45 text-sm leading-relaxed";
+          expTitle.className = "flex items-center gap-2 font-bold mb-1 text-rose-300";
+          expTitle.textContent = `✕ 答錯了！你的選擇：${letters[userAns]} ｜ 正確答案：${letters[q.a]}`;
+        }
+        expText.textContent = `考點解析：${q.e}`;
+      } else {
+        expBox.classList.add("hidden");
+      }
+
+      document.getElementById("btn-prev").disabled = state.currentIndex === 0;
+      document.getElementById("btn-next").disabled = state.currentIndex === list.length - 1;
+    }
+
+    function renderNavigator() {
+      const list = getActiveQuestions();
+      const grid = document.getElementById("nav-grid");
+      grid.innerHTML = "";
+
+      list.forEach((q, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = i + 1;
+        const userAns = state.answers[q.id];
+        const graded = isQuestionGraded(q.id);
+        const isCurrent = i === state.currentIndex;
+
+        let cls = "h-8 rounded-lg text-xs font-semibold transition flex items-center justify-center ";
+        if (graded) {
+          cls += userAns === q.a
+            ? "bg-emerald-500/85 text-slate-950 hover:bg-emerald-400 "
+            : "bg-rose-500/85 text-white hover:bg-rose-400 ";
+        } else if (userAns !== undefined) {
+          cls += "bg-blue-500/80 text-white hover:bg-blue-400 ";
+        } else {
+          cls += "bg-slate-800/90 text-slate-300 hover:bg-slate-700 ";
+        }
+
+        if (isCurrent) {
+          cls += "ring-2 ring-amber-300 ring-offset-1 ring-offset-slate-950 scale-105";
+        }
+
+        btn.className = cls;
+        btn.addEventListener("click", () => {
+          state.currentIndex = i;
+          saveState();
+          renderQuestion();
+          renderNavigator();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderAll() {
+      renderFilters();
+      renderStats();
+      renderQuestion();
+      renderNavigator();
+    }
+
+    // =========================================================================
+    // 6. INTERACTIONS
+    // =========================================================================
+    function selectOption(optIdx) {
+      const list = getActiveQuestions();
+      if (list.length === 0) return;
+      const q = list[state.currentIndex];
+      if (state.gradingMode === "exam" && state.examSubmitted) return;
+
+      state.answers[q.id] = optIdx;
+      if (state.gradingMode === "instant") {
+        updateWrongList(q.id, optIdx);
+      }
+      saveState();
+      renderFilters();
+      renderStats();
+      renderQuestion();
+      renderNavigator();
+    }
+
+    function submitAllExam() {
+      const list = getActiveQuestions();
+      list.forEach(q => {
+        if (state.answers[q.id] !== undefined) {
+          updateWrongList(q.id, state.answers[q.id]);
+        }
+      });
+      state.examSubmitted = true;
+      stopTimer();
+      saveState();
+      renderAll();
+      openAnalytics();
+    }
+
+    function retryCurrentSet() {
+      const list = getActiveQuestions();
+      list.forEach(q => { delete state.answers[q.id]; });
+      state.examSubmitted = false;
+      state.currentIndex = 0;
+      if (state.filter === "mock60") {
+        resetTimer();
+        startTimer();
+      }
+      saveState();
+      renderAll();
+    }
+
+    function openAnalytics() {
+      let totalAns = 0, totalCorrect = 0;
+      BASE_QUESTIONS.forEach(baseQ => {
+        const q = getResolvedQuestion(baseQ);
+        if (state.answers[q.id] !== undefined && isQuestionGraded(q.id)) {
+          totalAns++;
+          if (state.answers[q.id] === q.a) totalCorrect++;
+        }
+      });
+      const overallAcc = totalAns > 0 ? Math.round((totalCorrect / totalAns) * 100) : 0;
+
+      document.getElementById("analytics-summary").innerHTML = `
+        <div class="rounded-xl bg-slate-900/80 border border-slate-700/70 p-3">
+          <div class="text-xs text-slate-400">累計已批改</div>
+          <div class="text-xl font-bold text-white mt-1">${totalAns} <span class="text-xs text-slate-400">/ ${BASE_QUESTIONS.length}</span></div>
+        </div>
+        <div class="rounded-xl bg-slate-900/80 border border-slate-700/70 p-3">
+          <div class="text-xs text-slate-400">累計答對</div>
+          <div class="text-xl font-bold text-emerald-400 mt-1">${totalCorrect}</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/80 border border-slate-700/70 p-3">
+          <div class="text-xs text-slate-400">總正確率</div>
+          <div class="text-xl font-bold text-amber-300 mt-1">${overallAcc}%</div>
+        </div>
+      `;
+
+      const modContainer = document.getElementById("analytics-modules");
+      modContainer.innerHTML = "";
+      MODULE_KEYS.forEach(mKey => {
+        const modQs = BASE_QUESTIONS.filter(q => q.m === mKey).map(getResolvedQuestion);
+        let mAns = 0, mCor = 0;
+        modQs.forEach(q => {
+          if (state.answers[q.id] !== undefined && isQuestionGraded(q.id)) {
+            mAns++;
+            if (state.answers[q.id] === q.a) mCor++;
+          }
+        });
+        const mAcc = mAns > 0 ? Math.round((mCor / mAns) * 100) : 0;
+        const barColor = mAns === 0 ? "bg-slate-600" : mAcc >= 80 ? "bg-emerald-400" : mAcc >= 60 ? "bg-amber-400" : "bg-rose-400";
+        const hint = mAns === 0 ? "尚未練習" : mAcc < 60 ? "建議急溫" : mAcc < 80 ? "可再鞏固" : "表現穩健";
+
+        const row = document.createElement("div");
+        row.className = "space-y-1.5";
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-xs sm:text-sm">
+            <span class="font-medium text-slate-200">${MODULE_NAMES[mKey]}</span>
+            <span class="text-slate-300">${mCor}/${mAns} 題答對（<strong class="text-amber-300">${mAcc}%</strong>・${hint}）</span>
+          </div>
+          <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full ${barColor} transition-all duration-300" style="width: ${mAcc}%"></div>
+          </div>
+        `;
+        modContainer.appendChild(row);
+      });
+
+      const dist = computeAnswerDistribution();
+      const letters = ["A", "B", "C", "D"];
+      const totalQ = BASE_QUESTIONS.length;
+      document.getElementById("dist-bars").innerHTML = dist.map((c, i) => `
+        <div class="rounded-lg bg-slate-800/90 border border-slate-700/70 py-2">
+          <div class="text-amber-300 font-bold text-sm">選項 ${letters[i]}</div>
+          <div class="text-white font-semibold mt-0.5">${c} 題</div>
+          <div class="text-slate-400 text-[11px]">${((c / totalQ) * 100).toFixed(1)}%</div>
+        </div>
+      `).join("");
+
+      document.getElementById("analytics-modal").classList.remove("hidden");
+    }
+
+    function initStars() {
+      const container = document.getElementById("starfield");
+      for (let i = 0; i < 65; i++) {
+        const star = document.createElement("span");
+        star.className = "star";
+        const size = (Math.random() * 2.2 + 1).toFixed(1);
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+        star.style.top = `${(Math.random() * 100).toFixed(2)}%`;
+        star.style.setProperty("--dur", `${(Math.random() * 3.5 + 2.5).toFixed(1)}s`);
+        star.style.setProperty("--delay", `${(Math.random() * 4).toFixed(1)}s`);
+        container.appendChild(star);
+      }
+    }
+
+    // =========================================================================
+    // 7. INITIALIZATION & EVENTS
+    // =========================================================================
+    window.onload = function () {
+      initStars();
+      loadState();
+      renderAll();
+
+      document.getElementById("btn-shuffle-opts").addEventListener("click", shuffleAllOptions);
+
+      document.getElementById("mode-instant").addEventListener("click", () => {
+        state.gradingMode = "instant";
+        Object.keys(state.answers).forEach(idStr => {
+          updateWrongList(Number(idStr), state.answers[idStr]);
+        });
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("mode-exam").addEventListener("click", () => {
+        state.gradingMode = "exam";
+        state.examSubmitted = false;
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("btn-submit-all").addEventListener("click", submitAllExam);
+      document.getElementById("btn-retry-exam").addEventListener("click", retryCurrentSet);
+
+      document.getElementById("btn-timer-toggle").addEventListener("click", () => {
+        if (timerRunning) stopTimer();
+        else startTimer();
+      });
+      document.getElementById("btn-timer-reset").addEventListener("click", () => {
+        resetTimer();
+        startTimer();
+      });
+      document.getElementById("btn-new-mock").addEventListener("click", () => {
+        generateMock60();
+        state.examSubmitted = false;
+        state.currentIndex = 0;
+        resetTimer();
+        startTimer();
+        saveState();
+        renderAll();
+        showToast("已重新抽取 60 題模擬考！");
+      });
+
+      document.getElementById("btn-prev").addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          saveState();
+          renderQuestion();
+          renderNavigator();
+        }
+      });
+
+      document.getElementById("btn-next").addEventListener("click", () => {
+        const list = getActiveQuestions();
+        if (state.currentIndex < list.length - 1) {
+          state.currentIndex++;
+          saveState();
+          renderQuestion();
+          renderNavigator();
+        }
+      });
+
+      document.getElementById("btn-back-all").addEventListener("click", () => {
+        state.filter = "all";
+        state.currentIndex = 0;
+        stopTimer();
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("btn-toggle-nav").addEventListener("click", () => {
+        document.getElementById("nav-grid-wrapper").classList.toggle("hidden");
+      });
+
+      document.getElementById("btn-analytics").addEventListener("click", openAnalytics);
+      const closeAnalytics = () => document.getElementById("analytics-modal").classList.add("hidden");
+      document.getElementById("btn-close-analytics").addEventListener("click", closeAnalytics);
+      document.getElementById("btn-close-analytics-2").addEventListener("click", closeAnalytics);
+      document.getElementById("btn-go-wrong").addEventListener("click", () => {
+        closeAnalytics();
+        state.filter = "wrong";
+        state.currentIndex = 0;
+        stopTimer();
+        saveState();
+        renderAll();
+      });
+
+      const resetModal = document.getElementById("reset-modal");
+      document.getElementById("btn-reset-open").addEventListener("click", () => resetModal.classList.remove("hidden"));
+      document.getElementById("btn-reset-cancel").addEventListener("click", () => resetModal.classList.add("hidden"));
+      document.getElementById("btn-reset-confirm").addEventListener("click", () => {
+        state.answers = {};
+        state.wrongIds = [];
+        state.examSubmitted = false;
+        state.currentIndex = 0;
+        BASE_QUESTIONS.forEach(q => { state.optionOrders[q.id] = [0, 1, 2, 3]; });
+        generateMock60();
+        stopTimer();
+        resetTimer();
+        saveState();
+        resetModal.classList.add("hidden");
+        renderAll();
+        showToast("已重設進度並恢復預設均分順序！");
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!document.getElementById("analytics-modal").classList.contains("hidden") ||
+            !document.getElementById("reset-modal").classList.contains("hidden")) {
+          if (e.key === "Escape") {
+            document.getElementById("analytics-modal").classList.add("hidden");
+            document.getElementById("reset-modal").classList.add("hidden");
+          }
+          return;
+        }
+        const key = e.key.toLowerCase();
+        if (e.key === "ArrowLeft") document.getElementById("btn-prev").click();
+        else if (e.key === "ArrowRight") document.getElementById("btn-next").click();
+        else if (["1", "2", "3", "4"].includes(key)) selectOption(Number(key) - 1);
+        else if (["a", "b", "c", "d"].includes(key)) selectOption(["a", "b", "c", "d"].indexOf(key));
+      });
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UGCP1002 國家憲制秩序與香港｜考前語音溫習 Podcast</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #040712;
+      --bg-mid: #0b1936;
+      --bg-glow: #102a54;
+      --glass-bg: rgba(15, 23, 42, 0.84);
+      --glass-border: rgba(148, 163, 184, 0.22);
+      --amber-accent: #f5c26b;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: linear-gradient(155deg, var(--bg-deep) 0%, var(--bg-mid) 52%, var(--bg-glow) 100%);
+      background-attachment: fixed;
+      color: #f1f5f9;
+      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    /* Animated Starry Sky Layer */
+    .starfield {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      border-radius: 9999px;
+      background: #ffffff;
+      opacity: 0.2;
+      animation: twinkle var(--dur, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.9); }
+      50% { opacity: 0.9; transform: scale(1.25); }
+    }
+
+    /* Dark Glass Card */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.55);
+    }
+
+    /* Custom Scrollbar */
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(245, 194, 107, 0.65); }
+
+    /* Animated Equalizer Bars */
+    .eq-bar {
+      width: 3px;
+      border-radius: 9999px;
+      background: #f5c26b;
+      height: 6px;
+      transition: height 0.2s ease;
+    }
+    .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite; }
+    .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.55s ease-in-out 0.15s infinite; }
+    .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.8s ease-in-out 0.3s infinite; }
+    .eq-playing .eq-bar:nth-child(4) { animation: eqBounce 0.6s ease-in-out 0.1s infinite; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 5px; }
+      50% { height: 18px; }
+    }
+
+    /* Transcript Segment Active State */
+    .seg-card {
+      transition: all 0.22s ease;
+    }
+    .seg-card:hover {
+      border-color: rgba(245, 194, 107, 0.45);
+      background: rgba(30, 41, 59, 0.78);
+    }
+    .seg-active {
+      background: rgba(30, 41, 59, 0.94) !important;
+      border-color: rgba(245, 194, 107, 0.55) !important;
+      border-left: 4px solid #f5c26b !important;
+      box-shadow: 0 0 24px rgba(245, 194, 107, 0.14);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-100 pb-24 lg:pb-10">
+  <!-- Starry Sky Background -->
+  <div id="starfield" class="starfield" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-24 lg:bottom-6 right-5 z-50 px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-semibold text-sm shadow-xl transition"></div>
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-700/50 bg-[#050b1c]/88 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400/25 to-blue-500/25 border border-amber-300/40 flex items-center justify-center text-amber-300 font-serif-tc font-bold text-lg shadow">
+            🎙️
+          </div>
+          <div>
+            <h1 class="font-serif-tc font-bold text-base sm:text-lg text-white tracking-wide leading-tight">
+              UGCP1002 國家憲制秩序與香港 <span class="text-amber-300">語音溫習 Podcast</span>
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-400">全 7 集考點精讀｜廣東話・普通話同步逐字稿</p>
+          </div>
+        </div>
+
+        <!-- Progress & Navigation -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 ml-auto">
+          <div class="flex items-center gap-2 text-xs sm:text-sm bg-slate-900/75 border border-slate-700/60 rounded-xl px-3 py-1.5">
+            <span class="text-slate-400">收聽進度</span>
+            <strong id="header-progress-text" class="text-emerald-400">0 / 7 集已聽完</strong>
+          </div>
+          <a href="./index.html" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-blue-500/20 hover:bg-blue-500/30 text-blue-200 border border-blue-400/35 transition inline-flex items-center gap-1.5">
+            📝 返回 300 題刷題系統
+          </a>
+        </div>
+      </div>
+
+      <!-- Overall Course Listening Progress Bar -->
+      <div class="mt-2.5 h-1.5 w-full bg-slate-800/90 rounded-full overflow-hidden">
+        <div id="overall-progress-bar" class="h-full bg-gradient-to-r from-blue-400 via-amber-300 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-5">
+    <!-- Voice Tip Banner -->
+    <div id="voice-tip-banner" class="glass-card rounded-2xl px-4 py-3 border-blue-400/30 flex items-start sm:items-center justify-between gap-3 text-xs sm:text-sm">
+      <div class="flex items-start sm:items-center gap-2.5 text-slate-200">
+        <span class="text-amber-300 text-base shrink-0">💡</span>
+        <p class="leading-relaxed">
+          <strong class="text-amber-200">最佳廣東話語音貼士：</strong>
+          推薦使用 <strong class="text-white">Microsoft Edge</strong>（內建自然廣東話女聲 HiuGaai / HiuMaan）、<strong class="text-white">iPhone / Mac Safari</strong>（內建 Sinji 廣東話）或 Chrome 瀏覽器收聽。若未見廣東話聲線，可切換至「普通話」或於系統設定下載香港粵語語音包。
+        </p>
+      </div>
+      <button id="btn-close-tip" type="button" class="text-slate-400 hover:text-white px-1.5 py-0.5 shrink-0" aria-label="關閉提示">✕</button>
+    </div>
+
+    <!-- 2-Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left Sidebar: Episode List -->
+      <aside class="lg:col-span-4 glass-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-700/50 pb-2.5">
+          <h2 class="font-serif-tc font-bold text-base text-amber-200">📻 節目列表（共 7 集）</h2>
+          <span class="text-[11px] text-slate-400">全課程約 48 分鐘</span>
+        </div>
+        <div id="episode-list" class="space-y-2 max-h-[420px] lg:max-h-[680px] overflow-y-auto custom-scroll pr-1"></div>
+      </aside>
+
+      <!-- Right Main Panel: Player + Synchronized Transcript -->
+      <section class="lg:col-span-8 space-y-5">
+        <!-- Active Episode Player Card -->
+        <div class="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
+          <!-- Episode Meta Header -->
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="ep-unit-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-200 border border-blue-400/35">單元一</span>
+                <span id="ep-duration-badge" class="text-xs text-slate-400">約 6 分鐘</span>
+                <span id="ep-status-badge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">✓ 已聽完</span>
+              </div>
+              <h2 id="ep-title" class="font-serif-tc text-xl sm:text-2xl font-bold text-white leading-snug">
+                載入中...
+              </h2>
+              <p id="ep-subtitle" class="text-xs sm:text-sm text-slate-400"></p>
+            </div>
+
+            <!-- Equalizer + Mark Complete Button -->
+            <div class="flex items-center gap-2.5">
+              <div id="equalizer" class="flex items-end gap-1 h-5 px-2" aria-hidden="true">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+              </div>
+              <button id="btn-toggle-complete" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/70 transition">
+                標記已聽完
+              </button>
+            </div>
+          </div>
+
+          <!-- Episode Segment Progress Bar -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span id="seg-progress-label">目前段落：第 1 / 1 段</span>
+              <span id="sleep-countdown" class="text-amber-300 font-mono hidden"></span>
+            </div>
+            <div class="h-2 w-full bg-slate-800/90 rounded-full overflow-hidden">
+              <div id="ep-progress-bar" class="h-full bg-gradient-to-r from-amber-400 to-blue-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Main Playback Controls -->
+          <div class="flex flex-wrap items-center justify-center sm:justify-between gap-3 pt-1">
+            <div class="flex items-center gap-2">
+              <button id="btn-prev-ep" type="button" title="上一集" class="px-2.5 py-2 rounded-xl text-xs sm:text-sm bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                ⏮ 上一集
+              </button>
+              <button id="btn-prev-seg" type="button" title="上一段" class="px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                ⏪ 上一段
+              </button>
+              <button id="btn-play-pause" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-400 to-amber-500 hover:brightness-110 text-slate-950 shadow-lg transition flex items-center gap-1.5">
+                ▶ 開始播放
+              </button>
+              <button id="btn-stop" type="button" title="停止播放" class="px-3 py-2 rounded-xl text-xs sm:text-sm bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/35 transition">
+                ⏹
+              </button>
+              <button id="btn-next-seg" type="button" title="下一段" class="px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                下一段 ⏩
+              </button>
+              <button id="btn-next-ep" type="button" title="下一集" class="px-2.5 py-2 rounded-xl text-xs sm:text-sm bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                下一集 ⏭
+              </button>
+            </div>
+          </div>
+
+          <!-- Voice, Speed, Sleep Timer & Auto-play Controls -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-slate-700/50 text-xs sm:text-sm">
+            <!-- Language & Voice Picker -->
+            <div class="space-y-2 bg-slate-900/60 border border-slate-700/60 rounded-xl p-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-400 font-medium">朗讀語言</span>
+                <div class="flex items-center gap-1.5">
+                  <button id="btn-lang-hk" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition">廣東話 (HK)</button>
+                  <button id="btn-lang-mandarin" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition">普通話</button>
+                </div>
+              </div>
+              <select id="voice-select" class="w-full bg-slate-800/90 border border-slate-600/70 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-amber-400">
+                <option value="">正在偵測裝置語音...</option>
+              </select>
+            </div>
+
+            <!-- Speed, Sleep Timer, Auto-play -->
+            <div class="space-y-2.5 bg-slate-900/60 border border-slate-700/60 rounded-xl p-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-400 font-medium">語速</span>
+                <div id="speed-pills" class="flex flex-wrap gap-1"></div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-slate-400">🌙 睡眠計時</span>
+                  <select id="sleep-select" class="bg-slate-800/90 border border-slate-600/70 rounded-lg px-2 py-1 text-xs text-slate-100 focus:outline-none focus:border-amber-400">
+                    <option value="0">關閉</option>
+                    <option value="10">10 分鐘</option>
+                    <option value="20">20 分鐘</option>
+                    <option value="30">30 分鐘</option>
+                  </select>
+                </div>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs text-slate-300">
+                  <input id="toggle-autoplay" type="checkbox" class="accent-amber-400 w-3.5 h-3.5 rounded" checked />
+                  <span>自動播下一集</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Keywords & Synchronized Transcript Card -->
+        <div class="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
+          <!-- Keywords -->
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-amber-300 tracking-wide">📌 本集必背關鍵詞</div>
+            <div id="ep-keywords" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Transcript Header -->
+          <div class="flex items-center justify-between pt-2 border-t border-slate-700/50">
+            <h3 class="font-serif-tc font-bold text-base text-white">📜 同步逐字稿（點擊任何段落即時跳播）</h3>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs text-slate-400">
+              <input id="toggle-autoscroll" type="checkbox" class="accent-amber-400 w-3.5 h-3.5 rounded" checked />
+              <span>自動捲動</span>
+            </label>
+          </div>
+
+          <!-- Transcript Segments -->
+          <div id="transcript-list" class="space-y-3"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Mobile Sticky Bottom Mini-Player Bar -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#050b1c]/95 backdrop-blur-md border-t border-slate-700/70 px-3 py-2.5 shadow-2xl">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
+      <div class="min-w-0 flex-1">
+        <div id="mini-ep-title" class="text-xs font-bold text-amber-300 truncate">EP 01</div>
+        <div id="mini-seg-title" class="text-[11px] text-slate-300 truncate">點擊播放開始溫習</div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="mini-prev" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-200 text-xs border border-slate-700">⏪</button>
+        <button id="mini-play" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs shadow">▶ 播放</button>
+        <button id="mini-next" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-200 text-xs border border-slate-700">⏩</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 7-EPISODE PODCAST SCRIPTS (UGCP1002)
+    // =========================================================================
+    const EPISODES = [
+      {
+        id: "ep1",
+        epNum: "EP 01",
+        unit: "單元一",
+        title: "憲制秩序、中華法系與基本法關係",
+        subtitle: "Mark Tushnet 定義、中華法系六大特點、吳嘉玲案與憲法基本法四大誤解",
+        duration: "約 6 分鐘",
+        keywords: ["憲制秩序", "Mark Tushnet", "威格摩爾 16 法系", "張晉藩六大特點", "蘇力構成論", "憲法第31條", "吳嘉玲案 FACV14/1998", "國安法66條"],
+        segments: [
+          {
+            heading: "開場：點解要學「憲制秩序」？",
+            text: "各位中大同學大家好，歡迎收聽 UGCP1002 考前語音溫習 Podcast 第一集！就算你之前一堂都未上過，唔使驚，我哋用最清晰嘅廣東話幫你逐個單元拆解哂必考重點。第一集我哋先搞清楚成個課程最核心嘅概念：乜嘢係「憲制秩序」。"
+          },
+          {
+            heading: "Mark Tushnet 定義與 2021 白皮書",
+            text: "記住呢位哈佛大學憲法學教授：Mark Tushnet，馬克·圖什內特。佢將「憲制秩序」定義為兩大層面嘅結合：第一係「相當穩定嘅機構與制度」，例如美國嘅高等法院、國會、總統同政黨；第二係指導作出基本決定嘅「基本原則」，例如憲法同法治原則。另外考試好鍾意考數據：2021年12月國務院發表嘅《「一國兩制」下香港的民主發展》白皮書，入面總共 10 次提及「憲制秩序」，強調維護國家安全係鞏固憲制秩序同民主發展嘅前提。"
+          },
+          {
+            heading: "中華法系與張晉藩六大特點",
+            text: "咁點解中國憲法同英美憲法咁唔同呢？我哋要由歷史睇起。美國法律學者威格摩爾（Wigmore）將世界古代法律制度分為 16 個法系，當中「中華法系」獨樹一幟，影響埋日本、朝鮮、安南、暹羅同緬甸。法制史學者張晉藩總結咗中華法系六大特點：第一，以儒家三綱（君臣、父子、夫妻）為指導，融合道家同佛教；第二，出禮入刑、禮刑結合，西周時期「不孝、不友」已經係罪大惡極；第三，家族本位倫理法；第四，立法同司法集權於中央，皇帝意志即法律；第五，民刑不分、諸法合體，而且古代行政法非常發達；第六，融合各民族智慧，例如隋唐吸收咗拓跋鮮卑族嘅《北齊律》，清朝更獨創《理藩院則例》管治外藩蒙古。"
+          },
+          {
+            heading: "單一制傳統、邊疆智慧與當代混合法系",
+            text: "喺國家結構上，秦始皇公元前 221 年廢分封、行郡縣，確立咗中國兩千幾年嘅「單一制」傳統。同時，古代對邊疆少數民族地區採取靈活治理，例如元代嘅「土司制」同清代蒙古嘅「盟旗制」，呢種因地制宜嘅憲制智慧，同今日嘅「一國兩制」一脈相承。去到近代，辛亥革命推翻帝制，傳統中華法系解體，國民政府轉向大陸法系（即羅馬法系，重法典化、唔承認法官造法）。而當代新中國嘅法制，學者李林等定性為「混合法系」，既有社會主義法系同大陸法系特點，又喺公司法、商標法等領域借鑒英美普通法。"
+          },
+          {
+            heading: "蘇力「構成」論與國家能力",
+            text: "北京大學法學院蘇力教授提醒我哋，英文「constitution」除咗指成文憲法，仲有「構成（constituting）」嘅意思。好多國家其實係先有政治共同體同「國家能力」，先至有憲制。1980年代中英談判香港前途，中國堅持唔承認三條不平等條約，正正係因為新中國已經建立起足夠嘅國家能力，先有底氣談成「一國兩制」。"
+          },
+          {
+            heading: "澄清《憲法》與《基本法》四大誤解",
+            text: "香港社會對《憲法》同《基本法》經常有四大誤解，例如以為有咗基本法，憲法就全部唔適用，或者以為只有憲法第 31 條適用。正確理解係：《憲法》同《基本法》共同構成香港特區嘅憲制基礎！《憲法》第 31 條係設立特區嘅依據，第 67 條第 4 項係全國人大常委會釋法嘅依據。仲有一點必考：千萬唔好稱《基本法》做「小憲法」或者「實際憲法」！美國各州嘅州憲先叫「小憲法」，對其他州無效；但《基本法》係全國性法律，全中國都要遵守，而且法律效力低於中國《憲法》。"
+          },
+          {
+            heading: "1999 吳嘉玲案與 2020《香港國安法》",
+            text: "最後記住兩個重要里程碑。第一係 1999 年吳嘉玲案，終審法院編號 FACV14/1998。當時終審法院一度聲稱有權審查全國人大及常委會嘅立法行為是否符合基本法並宣佈無效，引發憲制危機。經入境事務處於 2 月 24 日要求澄清，終審法院喺 2 月 26 日發表聲明，明確接受全國人大及常委會嘅權力係唔可以質疑嘅。第二係 2020 年 6 月 30 日頒布嘅《香港國安法》，全法共 66 條，依據《憲法》第 31 條、第 62 條及《基本法》第 18 條列入附件三，屬於揉合憲法、刑法、訴訟法、人權法於一身嘅「綜合性法律」，徹底結束香港國安「不設防」嘅歷史。第一集完！"
+          }
+        ]
+      },
+      {
+        id: "ep2",
+        epNum: "EP 02",
+        unit: "單元二（上）",
+        title: "大分流、國家能力與舊中國衰落",
+        subtitle: "王紹光核心理論、西方軍事財政革命、中日分流與 1840–1949 失敗國家",
+        duration: "約 8 分鐘",
+        keywords: ["大分流 1750–1840", "強制/汲取/濡化", "軍事革命", "戰爭財政國家", "中日分流", "釐金與廢藩置縣", "鄒讜全面危機", "失敗國家"],
+        segments: [
+          {
+            heading: "「大分流」問題：人類歷史嘅低收入陷阱",
+            text: "歡迎嚟到第二集，我哋進入王紹光教授嘅單元二上半部。王教授一開始提出「大分流（Great Divergence）」問題：人類歷史長達 300 萬年，但絕大部分時間經濟都無增長，人均預期壽命只有 35 歲左右。直到 1750 年至 1840 年前後，即係英國工業革命時期，西歐同北美先至突然起飛，同亞非拉拉開巨大差距。中國由公元 1 年到 1950 年，生活水準幾乎無變，1950 年嘅人均收入甚至比 1500 年仲低！"
+          },
+          {
+            heading: "拆解四大流行解釋嘅邏輯漏洞",
+            text: "點解會出現大分流？王教授逐一反駁西方流行解釋。第一係 19 世紀「白人的負擔」種族論，二戰納粹敗亡後已經破產。第二係戴蒙德《為什麼有的國家富裕，有的國家貧窮》嘅地理論，講緯度、山脈分裂同自然資源詛咒。王教授一針見血指出佢嘅邏輯漏洞：地理係唔變嘅「常量（constant variable）」，點可以用常量去解釋劇烈變化嘅「變量」呢？而且新加坡喺南半球一樣好富，中國珠三角喺南部反而最富。第三係英國學者 Niall Ferguson《文明》提出嘅 6 個 killer apps——競爭、法治、工作倫理、消費主義、科學、醫學，其實混淆咗因果，好多係大分流嘅結果而唔係原因。第四係《為什麼有些國家失敗》嘅包容性同榨取性制度，同樣解釋唔到點解偏偏喺 16 至 18 世紀先分流。"
+          },
+          {
+            heading: "核心論點：近代國家三大基礎能力",
+            text: "王紹光提出自己嘅核心答案：基礎性國家能力係經濟發展嘅先決條件！國家能力分七大類，頭三類係近代國家最基本嘅能力，記住佢嘅人體比喻：第一係「強制能力」，好似人體嘅骨骼，即係壟斷合法使用暴力嘅權利，對外禦敵、對內維持安寧；第二係「汲取能力」，好似血液同造血機制，即係透過稅收從社會汲取資源，例如北歐國家汲取率高達 50% 至 60%；第三係「濡化能力」，好似中樞神經，負責塑造「國家認同」同「核心價值體系」，防止國家分裂同社會失序。思想家霍布斯喺《利維坦》講過，無中央權威就會陷入「每個人對每個人嘅戰爭」，根本發展唔到經濟；連提倡自由市場嘅亞當·斯密喺《國富論》同 1763 年講演入面，都一樣強調國防、司法同稅收！"
+          },
+          {
+            heading: "西方崛起嘅秘密：軍事革命＋財政革命＋殖民掠奪",
+            text: "點解西方喺 16 至 18 世紀突然強大？因為嗰 200 年歐洲每年打仗嘅機率超過 90%！頻繁戰爭引發咗「軍事革命」（熱兵器、常備陸海軍、嚴密組織）同「財政革命」（稅收大增），兩者互為支撐，令大西洋沿岸歐洲國家得以推行長達 300 年嘅殖民主義同跨大西洋奴隸貿易。美洲原住民人口銳減 90% 至 95%，到 1900 年剩唔夠 30 萬人；非洲被運走 1,200 萬青壯年男性，人口佔全球比重由 1700 年 21% 跌到 1913 年 8%；比利時喺剛果更造成 1,000 至 1,300 萬人死亡。馬克思喺《資本論》指出，呢啲血腥掠奪正正係資本主義嘅「原始積累」第一桶金，財富總額超過 1800 年全歐洲蒸汽工業資本總和！"
+          },
+          {
+            heading: "西方學者印證與孫隆基「戰爭財政國家」",
+            text: "記住呢幾位學者名：Charles Tilly 寫咗條等式「軍事化等於文明」；Ian Morris 喺《文明的尺度》用「戰爭能力」對比東西方，指 1500 年後西方反超東方；Geoffrey Parker 同 Samuel Huntington 都直言，西方贏得世界唔係靠思想或宗教優越，而係靠「應用有組織暴力嘅優越性」。而華人學者孫隆基亦總結：中國近代落後，係因為未能變成一個「戰爭財政國家（fiscal-military state）」。"
+          },
+          {
+            heading: "中日分流：唔係始於 1868 明治維新！",
+            text: "接住睇舊中國點解衰落。好多書（例如《國家的啟蒙》）以為中日差距係 1868 年明治維新後先出現，錯！其實早喺 1850 年前，日本嘅人均收入同汲取能力已經超越中國。中國人均稅收由宋代一路跌，如果宋代係 100，清代中期跌到只剩 15；鴉片戰爭前清廷財政收入只佔國民收入約 2%，而日本高達 15%。更關鍵係 1850 年後兩國行咗完全相反嘅路：有集權傳統嘅中國走向「分權」——1851 太平天國起義，清廷畀曾國藩組建私人軍隊「湘軍」，後來袁世凱練「新軍」，部下「只知有袁宮保，不知有大清朝」；財權方面 1854 年允許地方自收「釐金」稅，一直到 1931 年先廢除。相反，有分權傳統嘅日本走向「集權」——1871 年「廢藩置縣」，1873 年頒布《徵兵法》建立統一常備軍，迅速鎮壓武士動亂。中國直到 1949 年先有全國統一軍隊，整整遲咗日本 75 年！"
+          },
+          {
+            heading: "舊中國「失敗國家」與鄒讜「全面危機」",
+            text: "1840 至 1949 年嘅舊中國，三大國家能力全面缺失，淪為「失敗國家（failed state）」。芝加哥大學教授鄒讜喺《危機中的中國》形容為「全面危機（Total Crisis）」，核心係全國無一個集中嘅權力中心。呢一百年分兩期：1840 至 1905 關鍵詞係「外侮」同「內亂」，包括 1860 英法聯軍火燒圓明園咸豐逃承德、1900 八國聯軍慈禧逃西安、實付賠款近 14 億兩白銀（等於清廷 20 年稅收）、簽訂逾 700 條不平等條約（連比利時都以剛果名義簽約），加上太平天國同丁戊奇荒令人口驟減逾億。1905 至 1949 關鍵詞係「革命、戰亂、國破」，軍閥時代出現 1,300 個軍閥、大戰 140 次，中央鹽稅歸零；南京政府所謂「黃金十年」實際控制範圍極細。後果極為慘烈：1931 年保守估計有 2,000 萬土匪（英文動詞 shanghai 就係綁架誘騙嘅意思）、87% 文盲、預期壽命僅 35 歲、現代經濟只佔 3.4%，到 1950 年中國人均收入甚至低過印度同絕大多數撒哈拉以南非洲國家。第二集完！"
+          }
+        ]
+      },
+      {
+        id: "ep3",
+        epNum: "EP 03",
+        unit: "單元二（下）",
+        title: "新中國崛起與《義勇軍進行曲》誕生",
+        subtitle: "新中國三大能力重建、前30年與後40年成就、聶耳田漢劉良模與國歌文化史",
+        duration: "約 7 分鐘",
+        keywords: ["解放三重含義", "朝鮮戰爭", "前30年8萬水庫", "阿馬蒂亞·森", "Robert Dahl回應性", "風雲兒女", "劉良模民眾歌詠會", "怒吼吧中國"],
+        segments: [
+          {
+            heading: "新中國極低起點與三大能力重建",
+            text: "歡迎收聽第三集！上集講到舊中國係「極度貧困」嘅失敗國家，咁 1949 年之後新中國點樣翻身呢？首先記住「解放」嘅三重含義：民族解放、政治解放、經濟社會解放。最早解放嘅省會係 1946 年哈爾濱，最後係 1951 年 10 月 16 日和平解放嘅西藏拉薩。1949 年建國起點極低，近 90% 係傳統農業，手工業佔工業 73%，民國時期全中國年均只申請 11 件專利，毛澤東 1954 年感嘆連汽車、飛機、坦克、拖拉機都造唔出，火柴叫「洋火」。但新中國極速重建三大國家能力：強制能力方面，打贏朝鮮戰爭（「打得一拳開，免得百拳來」，美國稱為 The Forgotten War），此後再無外敵入侵；1950 至 53 年剿滅 250 萬土匪根除千年匪患，犯罪率低至每 10 萬人 50 宗。汲取能力方面，財政收入佔國民收入比重 1953 年即升至 30%。濡化能力方面，1949 至 57 年係民族關係黃金時期。"
+          },
+          {
+            heading: "前 30 年奠基與後 40 年大國崛起",
+            text: "前 30 年（1949 至 1979）總方針係「以農業為基礎，工業為主導」。農業大興水利建咗超過 8 萬座水庫，徹底打破美國國務卿艾奇遜嘅預言；工業建成獨立完整嘅現代工業體系（獲 1980 年世界銀行考察團肯定）。年均增長近 8%，人均預期壽命由 35 歲飆升至 68 歲，並普及基礎教育。諾貝爾經濟學獎得主阿馬蒂亞·森（Amartya Sen）高度肯定中國改開前喺教育、保健同土改嘅成就，為改革開放打下堅實人力資本基礎。改革開放後 40 年，中國 2020 年徹底消除絕對貧困；製造業 2020 年佔全球 30%，2021 年超越 G7 總和；新能源車、造船、貿易、寧波港、專利申請（年逾 140 萬件）全部世界第一；人均預期壽命達 78 歲超越美國；單位 GDP 能耗大降三分之二，黃土高原變綠。"
+          },
+          {
+            heading: "制度基礎與中國崛起嘅六大世界意義",
+            text: "西方學者經常幫中國貼「威權主義（authoritarianism）」標籤，但又加上革命性、回應性、適應性、韌性等正面形容詞。王紹光引述耶魯民主理論大師 Robert Dahl 嘅名言：民主最關鍵嘅特徵係政府對公民偏好嘅「持續回應性（continuing responsiveness）」，由此證明中國體制係回應性、負責任嘅民主體制。中國崛起有六大世界意義：證明唔靠對外侵略殖民都可以崛起、東方儒家古國可以發展、世界最窮國家可以翻身、社會主義國家可以發展、超過 10 億人口大國可以持續高速增長，以及跨越「中等收入陷阱」。"
+          },
+          {
+            heading: "國歌誕生背景：一二八事變與《風雲兒女》",
+            text: "下半集我哋轉去唐小兵教授嘅《義勇軍進行曲》文化史，呢部分好多微觀細節，考前必聽！1932 年初上海爆發「一·二八事變」，日軍轟炸華界閘北民用目標，摧毀上海北站、商務印書館印刷廠同東方圖書館，開現代空襲平民先例；國民革命軍第十九路軍英勇抗敵，激發全民抗日決心。1935 年，堅持使用國產錄音設備嘅「電通影片公司」（1934 年 12 月成立，僅拍咗 4 部電影）推出由許幸之執導嘅有聲電影《風雲兒女》，製片人取嘅英文名係《A Poem of the Great Wall》（長城詩篇）。主題曲就係田漢作詞、聶耳作曲嘅《義勇軍進行曲》。可惜雲南籍天才作曲家聶耳（譽為「一個時代的歌手」）喺電影公映後僅兩個月，即 1935 年 7 月喺日本溺水身亡。"
+          },
+          {
+            heading: "劉良模、民眾歌詠會與香港歷史聯結",
+            text: "中國民間原本無公共大合唱傳統，齊聲合唱係 19 世紀由傳教士同基督教青年會（YMCA）引入。1935 年 2 月，畢業於滬江大學嘅上海 YMCA 幹事劉良模創辦「民眾歌詠會」，並藉收音機、電影、留聲機將《義勇軍進行曲》同《大路歌》推向全國，打破魯迅哀嘆嘅「無聲的中國」。記住兩個必考日子：1936 年 6 月 7 日，劉良模喺上海城南公共體育場指揮 700 名歌手同 150 人兒童銅管樂隊，面向三千至五千市民演出，仲轉身教全場用英文童謠《Row, Row, Row Your Boat》旋律唱《救中國》！兩星期後，即 6 月 20 日晚，香港男女青年會亦舉辦 3,000 人演唱會，港大中文系教授馬鑑發言支持——而佢當時 12 歲嘅仔馬臨，後來成為咗我哋香港中文大學第二任校長！"
+          },
+          {
+            heading: "版畫呼應、紀錄片與全球迴響",
+            text: "荷蘭導演尤里斯·伊文思同戰地攝影師羅伯特·卡帕 1938 年拍攝紀錄片《四萬萬》，見證當時《義勇軍進行曲》已經取代國民黨法定國歌《三民主義歌》，成為事實上嘅國歌。同期木刻版畫家亦將聲音視覺化，包括黃新波 1934 年《進行曲》同 1935 年《聶耳像》、胡一川《到前線去》、徐濂《吶喊》，以及最經典嘅李樺 1935 年《怒吼吧，中國！》（全身赤裸、雙眼被蒙嘅男子張口怒吼），直接呼應田漢歌詞最核心一句：「每個人被迫著發出最後的吼聲」。最後，1940 年劉良模訪美（被《基督教先驅報》譽為「教會中國唱歌的人」），1941 年 3 月 26 日喺紐約華爾道夫酒店籌款演唱，並同著名美國非裔男低音保羅·羅伯遜（Paul Robeson）為 Keynote Records 灌錄唱片《Chee Lai!》（起來：新中國之歌），令國歌響徹全球，1949 年正式定為中華人民共和國國歌。第三集完！"
+          }
+        ]
+      },
+      {
+        id: "ep4",
+        epNum: "EP 04",
+        unit: "單元三（上）",
+        title: "新中國憲制與「一國兩制」戰略原則",
+        subtitle: "1982 憲法演變與序言效力、單一制理論、劉兆佳論「國家優先」與五大核心原則",
+        duration: "約 7 分鐘",
+        keywords: ["憲法第64條修憲", "1949共同綱領", "1982憲法五次修正", "民主集中制", "序言法律效力", "長期打算充分利用", "國家優先", "愛國者治港"],
+        segments: [
+          {
+            heading: "憲法根本性與新中國憲法演變",
+            text: "歡迎嚟到第四集，進入單元三「一國兩制：過去與現在」嘅上半部。首先溫習新中國憲制。憲法係國家根本法，具最高法律效力。《憲法》第 64 條規定，修憲程序比普通法律嚴格：必須由全國人大常委會或者五分之一以上全國人大代表提議，並由全國人大以全體代表三分之二以上多數通過。新中國經歷咗一部臨時憲法同四部正式憲法：1949 年全國政協通過《共同綱領》（臨時憲法，共 60 條）；1954 年首部社會主義憲法（106 條）；1975 年文革後期憲法（屬法治倒退）；1978 年撥亂反正憲法；以及現行嘅 1982 年憲法（由葉劍英任主任委員起草，共 143 條）。1982 年憲法至今經 1988、1993、1999、2004、2018 五次修正，記住「國歌」係喺 2004 年修正案先正式寫入憲法第四章！"
+          },
+          {
+            heading: "1982《憲法》核心特點與序言法律效力",
+            text: "現行憲法有幾個必背特點：根本政治制度係人民代表大會制度，實行「民主集中制」（決策充分民主、執行體現集中，唔係西方三權分立）；結構上將「公民的基本權利和義務」放喺「國家機構」之前，體現對人權嘅重視；經濟上堅持公有制為主體、多種所有制共同發展；2018 年修正案加入「人類命運共同體」同五大文明協調發展。仲有考試必問：中國《憲法》序言有冇法律效力？答案係「有」！原因有三：第一，序言同正文嘅修改程序完全一樣（1993、1999、2004、2018 都有改序言，例如改為「長期處於社會主義初級階段」）；第二，政治性陳述規定指導思想同根本任務，具拘束力；第三，歷史性陳述規範行政行為同教科書，反對歷史虛無主義。"
+          },
+          {
+            heading: "單一制國家與憲法第 31 條",
+            text: "中國係單一制國家，現有 34 個省級行政區（23 省、5 自治區、4 直轄市、2 特區）。記住一個極重要嘅時間線：1982 年《憲法》第 31 條已經規定「國家在必要時得設立特別行政區」，比 1984 年簽署嘅《中英聯合聲明》仲要早兩年！清華大學王振民教授指出，單一制國家嘅地方自治權全部來自中央授權，係派生而非原始嘅，地方沒有自決權。英國其實都係單一制，佢對蘇格蘭、威爾士叫「權力下放（devolution）」，中央有權保留事項。"
+          },
+          {
+            heading: "劉兆佳論「一國兩制」歷史背景",
+            text: "跟住我哋聽劉兆佳教授拆解「一國兩制」嘅戰略目標。首先，點解 1949 年新中國成立後無即刻收回香港？劉教授強調，話當初係為咗經濟貢獻係「絕對錯誤」嘅，因為 1949 年香港經濟百廢待興，繁榮度連上海都唔如。真正原因純粹係政治、外交、軍事考量：唔想同英美爆發軍事衝突，並且想藉住英國去牽制美國嘅對華政策（英國亦承諾唔畀香港成為反共顛覆基地、唔搞港獨）。後來香港經濟騰飛幫國家突破封鎖同賺外匯，先形成「長期打算，充分利用」八字方針。到 1980 年代，因為新界 99 年租約 1997 年到期，英國提出續約，中國絕不可能答應，於是將原本 1979 年為台灣構想嘅「一國兩制」調整應用於香港。"
+          },
+          {
+            heading: "「一國兩制」三大戰略目標",
+            text: "劉兆佳明確列出「一國兩制」三大戰略目標：第一，佢係一個「國家優先」政策，而唔係「香港優先」政策！首要目標係以和平方式達成國家統一，並向台灣發揮示範作用；第二，保存香港回歸後對國家嘅經濟價值，延續「長期打算，充分利用」，用香港資本主義同國際接軌優勢協助國家現代化；第三，維護國家安全，確保香港絕不成為顛覆內地政權嘅基地。鄧小平一早講明，如果出現危害國安而特區處理唔到，中央非出手不可。"
+          },
+          {
+            heading: "「一國兩制」五大核心原則",
+            text: "最後記熟五大核心原則：第一，「五十年不變」唔係僵化到乜都唔准變，而係要向好方向變；而且 2022 年 7 月 1 日習近平主席明確宣佈「一國兩制」係好制度，必須「長期堅持」，已經無期限問題。第二，「港人治港」由始至終都係「愛國者治港」，鄧小平早提出三條標準：尊重民族、誠心擁護祖國恢復行使主權、唔損害香港繁榮穩定（唔要求贊成社會主義）；2021 年港澳辦主任夏寶龍再加四項更高要求：全面準確貫徹一國兩制、堅持原則敢於擔當、胸懷「國之大者」、精誠團結。第三，「高度自治」唔等於「完全自治」，中國係對香港「恢復行使主權」（唔係英國移交主權），中央保留全面管治權同監督權。第四，「行政主導」唔係「三權分立」，特首具雙重身份（特區首長＋行政機關首長），地位高於立法同司法，雖然權力比昔日港督細，但係中央任命同問責嘅唯一樞紐。第五，政制發展同民主係工具，唔係一國兩制嘅首要目標，必須服務於一國兩制框架。第四集完！"
+          }
+        ]
+      },
+      {
+        id: "ep5",
+        epNum: "EP 05",
+        unit: "單元三（下）",
+        title: "憲法、基本法與五次釋法全拆解",
+        subtitle: "譚惠珠親歷起草、母子法關係、無剩餘權力、變壓器機制、五次釋法與相稱原則",
+        duration: "約 8 分鐘",
+        keywords: ["母法與子法", "無剩餘權力", "基本法第20條", "第158條變壓器", "五次基本法釋法", "司法謙抑", "相稱原則", "完善選舉制度"],
+        segments: [
+          {
+            heading: "三條不平等條約與基本法誕生",
+            text: "歡迎收聽第五集，呢集係譚惠珠博士主講嘅《基本法》超級大考點！先記住涉及香港嘅三條不平等條約：1842 年《南京條約》割讓香港島；1860 年《北京條約》割讓九龍界限街以南；1898 年《展拓香港界址專條》強行租借新界 99 年。中國政府從來唔承認呢三條條約。1982 年《憲法》加入第 31 條後，1984 年 12 月 19 日中英經 22 輪會談簽署《中英聯合聲明》。1985 年起，59 人基本法起草委員會（當中 23 名港人）同 180 人諮詢委員會歷時 4 年 8 個月，終於喺 1990 年 4 月 4 日由全國人大通過共 160 條嘅《香港基本法》。"
+          },
+          {
+            heading: "母法與子法、法律階梯與「無剩餘權力」",
+            text: "譚惠珠用「母法」同「子法」形容《憲法》同《基本法》：《憲法》係媽媽，第 31 條係胚胎，生出《基本法》呢個小朋友。中國法律階梯係：《憲法》最高，其次係全國性法律（包括《基本法》同《香港國安法》），最底係香港本地法律。所以如果本地法律同《國安法》抵觸，一定以《國安法》為準！另外記住一個極高頻考點：香港嘅高度自治權完全來自中央授權，唔係刑事法嘅「法無禁止即可為」（所以基本法第 45 條無提「公民提名」，香港就唔可以自己搞），亦都冇美國聯邦制（如南北戰爭後）嘅「剩餘權力（residual power）」。如果需要新權力，可以按《基本法》第 20 條由中央額外授權，例如 2006 年深圳灣口岸就係直接授權；而西九龍高鐵站「一地兩檢」因為香港土地已歸特區管轄，就先由港粵協商，再由人大常委會援引第 118、119 條發展經濟運輸責任，決定安排唔違背基本法。"
+          },
+          {
+            heading: "第 17 條備案、第 158 條「變壓器」與第 159 條修改權",
+            text: "睇埋中央對香港立法同司法嘅監督。第 17 條規定香港立法須報全國人大常委會備案，若涉中央事權並抵觸基本法可發回失效（但唔會代改），回歸至今零發回。第 158 條解釋權屬全國人大常委會。當年點解咁設計？因為內地大陸法係「立法解釋」，香港普通法係「司法解釋」，好似 110V 同 220V 電壓相撞，於是草委會借鑒咗歐盟《羅馬條約》交由盧森堡歐盟法庭解釋嘅「變壓器」機制：高度自治條文香港法院自己釋，涉中央事權或中央地方關係且影響終局判決時，終審法院須提請常委會釋法，完全無拿走香港嘅終審權。至於第 159 條修改權，提案權嚴格限於三方：全國人大常委會、國務院、香港特區（港區提案須獲港區人大代表三分二、立法會議員三分二同特首「三合一」同意）。"
+          },
+          {
+            heading: "一氣呵成背哂 5 次《基本法》釋法＋1 次《國安法》釋法",
+            text: "考試必考釋法清單，跟我背一次！第一次 1999 年：吳嘉玲案居港權，終院用普通法「四角規則」單睇第 24 條，人大釋法釐清第 22 條管住第 24 條，內地子女須領單程證並守每日 150 名額。第二次 2004 年：政制發展確立「五部曲」（2021 年已修改）。第三次 2005 年：董建華辭職，釋法明確補選特首曾蔭權係完成上一任餘下任期，唔係重新計五年。第四次 2011 年：剛果(金)案，美國禿鷹公司追討中鐵款項，釋法明確香港須跟隨中國外交政策實行「絕對豁免」，唔係港英年代嘅有限豁免。第五次 2016 年：游蕙禎、梁頌恆宣誓風波，解釋第 104 條公職人員必須真誠莊重宣誓否則喪失資格。加多一次 2022 年 12 月 30 日《香港國安法》釋法：針對海外律師參與國安案，解釋第 14 同 47 條，涉國安認定須向特首取證明書，否則交國安委處理，且國安委決定不受司法覆核！"
+          },
+          {
+            heading: "行政主導實例、司法謙抑與完善選舉制度",
+            text: "《基本法》點樣體現「行政主導」？睇四條條文：第 43 條特首雙重負責；第 64 條「冒號故事」（當年周南向英方查證，對立法會負責僅限冒號後嘅施政報告、預算同立法）；第 72 條第 2 款政府議案優先；第 74 條限制議員私人提案（譚惠珠提出涉政策須獲特首書面同意）；仲有附件二採納羅康瑞建議，政府提案「簡單多數」，私人提案要「分組計票」。香港法院判詞有時提到「三權分立」，譚惠珠提醒其實係指英國嘅「司法謙抑（judicial deference）」，即係法院尊重行政政策判斷同立法會內部運作（如吳亮星財委會案），並唔代表香港憲制係三權分立。另外，2021 年 3 月 11 日全國人大通過完善選舉制度決定，設立 1,500 人選委會同「資格審查委員會」，全面落實愛國者治港。"
+          },
+          {
+            heading: "舉世無雙嘅高度自治、違法不能達義與相稱原則",
+            text: "香港嘅高度自治權高過內地自治區，甚至高過加拿大卑詩省：自己發鈔、一分稅都唔使上繳中央、獨立關稅區、參與 206 項國際協議、特區護照獲 170 多國承認，仲有 1996 年《國籍法》第 9 條彈性解釋照顧香港「城市遊牧民族」。不過記住《基本法》第 5 條保嘅係資本主義制度，唔係「積極不干預」政策，政府要「有為」。喺人權方面，權利自由唔係絕對，亦唔可以「違法達義」——英國 Chandler v DPP 案確立「動機不是自辯」原則。法院會用源於德國行政法嘅四步「相稱原則（Proportionality）」（英國 Bank Mellat 案四標準：目標重要性、合理聯繫、最少干涉性、利益平衡）去審查限制係咪合理，例如 1998 年吳恭劭焚燒國旗案，李國能首席法官就裁定禁止侮辱國旗係合法而且相稱嘅限制。第五集完！"
+          }
+        ]
+      },
+      {
+        id: "ep6",
+        epNum: "EP 06",
+        unit: "單元四",
+        title: "金融安全、資訊安全與憲法下的國家安全",
+        subtitle: "聯繫匯率與 98 打大鱷、CIA 與大數據 5V、英美中三國國安戰略與憲法國安條款",
+        duration: "約 7 分鐘",
+        keywords: ["聯繫匯率 7.8", "雙邊操控與盈富基金", "CAMEL框架", "資訊安全 CIA", "大數據 5V", "總體國家安全觀", "整體性政府與融合原則", "憲法第28/51-55條"],
+        segments: [
+          {
+            heading: "金融安全：斯里蘭卡、英國卓慧思與香港開放經濟",
+            text: "歡迎收聽第六集，涵蓋成個單元四！第一部分係陳家樂教授講「金融安全」。金融穩定一旦失守後果極嚴重，兩個 2022 年反面教材必記：第一係斯里蘭卡，長期貿易逆差加 2019 年大幅減稅耗盡外匯，通脹飆過 50%，總統逃亡新加坡；第二係英國前首相卓慧思（Liz Truss），推出借貸減稅同 450 億英鎊支出嘅「迷你預算案」，引發英債拋售同英鎊暴跌近 1 兌 1 美元，上任僅 45 日就辭職。香港係高度開放經濟體，《基本法》第 111 條保障港元 100% 儲備支持，第 112 條保障資本自由流動，第 107 條規定財政「量入為出」。香港跨境資本極大（股票市值佔 GDP 高達 1700%、銀行資產 920%），所以防禦機制至關重要。"
+          },
+          {
+            heading: "聯繫匯率、1998 入市打大鱷與 CAMEL 框架",
+            text: "香港歷史上經歷過兩次重大金融危機。第一次係 1983 年中英談判危機，港元由 6.5 暴跌至 9.6 兌 1 美元，港府遂於 1983 年 10 月 17 日確立「聯繫匯率制度」（即貨幣發行局制度），以 7.8 港元固定掛鉤美元，基礎貨幣（流通貨幣＋總結餘＋外匯基金票據債券）由 100% 外匯儲備支持，透過息口升降自動調節。第二次係 1997 至 98 年亞洲金融危機，炒家採取「雙邊操控（Double Play）」同時沽空港元同期指，令 HIBOR 拆息飆升近 300%。1998 年 8 月港府果斷斥資 1,180 億港元入市買入 33 隻藍籌股擊退炒家，1999 年推出「盈富基金」退市，事後引入 7.75 強方至 7.85 弱方兌換保證。此外，金管局亦以國際「CAMEL 框架」（資本充足、資產質素、管理、盈利、流動資金）監管銀行，配合樓市印花稅同按揭上限，正如財政司司長陳茂波講：安全同發展係相互依存嘅。"
+          },
+          {
+            heading: "資訊安全 CIA、AI 四支柱與大數據 5V",
+            text: "第二部分係黃錦輝教授講「資訊安全」。廣義國家安全包括技術安全（如默克爾手機 IC 後門被竊聽）、糧食安全（俄烏戰爭）同資訊安全（如國際欖球賽播錯國歌損國家聲譽）。記熟資訊安全三要素 CIA：C 係機密性（Confidentiality），歐盟有 GDPR、香港有個人資料私隱專員公署 PCPD（原則：己所不欲，勿施於人）；I 係完整性（Integrity），防範假新聞同數據污染，如美國大選 Cambridge Analytica 案；A 係可用性（Availability），防範勒索軟件癱瘓伺服器，如 2022 年 LAPSUS$ 攻擊 Nvidia、哥斯達黎加 30 個政府機構遭駭、香港快圖美勒索案。AI 由四大技術組成：大數據係天然氣、機器學習係開採工具、雲計算係地點、5G 係運輸卡車。大數據有 5V：技術面係量（Volume）、多樣性（Variety，含六度分隔關係同上網足跡）、速度（Velocity）；商業面係價值（Value）同真實性（Veracity）。"
+          },
+          {
+            heading: "數字原住民、深偽與機器學習三大陷阱",
+            text: "Don Tapscott 喺《Grown Up Digital》創造「數字原住民（Digital natives）」一詞。電子新聞實時競爭摧毀傳統 12 小時編輯制，引發「最低限度編輯」與「去中心化自行解讀」；MIT 課程示範嘅「深偽（Deepfake）」引發私隱與版權危機；大數據亦造成中小企同藏語等「低資源語言」處於劣勢。最後記住機器學習三大陷阱：第一，瞎子摸象（以偏概全）；第二，垃圾進、垃圾出（如《谷歌流感的比喻》只憑搜尋量預測流感失準）；第三，黑盒子問題（缺乏可解釋性），黃教授引孔子「學而不思則罔」提醒同學必須獨立思考。"
+          },
+          {
+            heading: "憲法與國家安全：英美中比較與總體國家安全觀",
+            text: "第三部分係江照信教授講「憲法與國家安全」。國家安全唔只係刑事法，而係基本國策：「十三五」規劃第 73 章首次納入國安能力，「十四五」規劃第 15 篇「統籌發展和安全」全文提「安全」185 次。2015 年中國通過首部框架性《國家安全法》（7 章 84 條），第 2 條定義國安包含「狀態」同「能力」，第 3 條確立「總體國家安全觀」（人民安全為宗旨、政治安全為根本、經濟安全為基礎），第 11 同 40 條明訂港澳同胞同特區嘅國安責任。睇吓英美點做：美國採取「整體性政府進路（whole-of-government）」，耶魯前院長高洪株 1990 年提出「國家安全憲法」，美國有「大」國安法（法典第 50 編逾 60 類法律，第 18 編叛國罪最高死刑）同「小」國安法（1947 國家安全法、1950 國內安全法、2002 國土安全法）；英國則採取「融合原則（fusion doctrine）」並建立國家安全學院。可見透過立法維護國安係全球大趨勢，香港國安法例嘅規模甚至細過美國嘅「小」國安法。"
+          },
+          {
+            heading: "中國《憲法》喺香港適用原則與國安關鍵條文",
+            text: "最後背熟學者朱國斌總結嘅《憲法》在港適用四原則：整體適用、遵循一國兩制、凡關主權統一領土完整嘅條文必須適用、社會主義制度政策條文不適用。中國《憲法》直接關乎國家安全嘅條文有四組：第一，第 29 條國防條款；第二，第 28 條「國家安全刑法條款」（鎮壓叛國及危害國安犯罪），係《基本法》第 23 條同《香港國安法》嘅直接憲法依據；第三，第 51 至 55 條公民國安義務——當中第 51 至 54 條係「消極義務」，第 55 條（依法服兵役）係「積極義務」。2020 年全國人大授權制定《香港國安法》時，僅援引第 52 條（維護國家統一）同第 54 條（維護祖國安全榮譽利益）兩條消極義務，並無將服兵役加諸港人，充分體現嚴格信守一國兩制！第四，第四章第 141 同 142 條規定國旗、國歌、國徽；香港《國旗及國徽條例》第 7 條最高可判監 3 年（如 2020 年律政司司長訴羅敏聰案）。第六集完！"
+          }
+        ]
+      },
+      {
+        id: "ep7",
+        epNum: "EP 07",
+        unit: "終極衝刺",
+        title: "考前 5 分鐘：必背人名、法條與年份快問快答",
+        subtitle: "入考場前最後一聽！高頻學者、憲法基本法條文編號與關鍵時間軸總複習",
+        duration: "約 5 分鐘",
+        keywords: ["15位高頻學者", "憲法必背條文", "基本法必背條文", "關鍵年份時間軸", "終極考前快測"],
+        segments: [
+          {
+            heading: "第一關：高頻人名與核心理論速配（上）",
+            text: "歡迎嚟到最後一集考前 5 分鐘終極衝刺！我哋用快問快答節奏幫你做最後記憶鞏固。先考人名配對！講「憲制秩序」等於機構制度加原則？係哈佛 Mark Tushnet。將世界古代法系分 16 個？威格摩爾。歸納中華法系六大特點？張晉藩。講「地理論」解釋大分流但被批用常量解釋變量？戴蒙德。講西方 6 個 killer apps？Niall Ferguson。講無政府狀態係「每個人對每個人嘅戰爭」？霍布斯《利維坦》。講「軍事化等於文明」？Charles Tilly。喺《文明的尺度》對比東西方戰爭能力？Ian Morris。講中國落後因為未能變成「戰爭財政國家」？孫隆基！"
+          },
+          {
+            heading: "第一關：高頻人名與核心理論速配（下）",
+            text: "繼續人名速配！講舊中國處於「全面危機（Total Crisis）」？芝加哥大學鄒讜。肯定中國前 30 年教育保健為改開奠基嘅諾獎得主？阿馬蒂亞·森。講民主核心係政府「持續回應性」？Robert Dahl。國歌《義勇軍進行曲》組合：聶耳作曲、田漢作詞、許幸之導演《風雲兒女》、劉良模創民眾歌詠會、保羅·羅伯遜喺美國錄《Chee Lai!》、李樺刻《怒吼吧，中國！》。講中國單一制地方無自決權？清華王振民。講憲法「構成」論同秦郡縣制？北大蘇力。提出「愛國者治港」三標準係鄧小平，2021 年提「胸懷國之大者」等四要求係夏寶龍。提出「數字原住民」係 Don Tapscott；提出「國家安全憲法」係高洪株；總結憲法在港適用四原則係朱國斌！"
+          },
+          {
+            heading: "第二關：《中華人民共和國憲法》必背條文編號",
+            text: "跟住衝刺《憲法》條文編號，選擇題超常考！第 1 條：國家性質與共產黨領導。第 3 條：人民代表大會制度與民主集中制。第 28 條：鎮壓危害國安犯罪（刑法條款）。第 29 條：國防武裝力量條款。第 31 條：設立特別行政區（1982 年已有，早於聯合聲明）。第 51 至 54 條：公民國安消極義務（香港國安法僅援引第 52 同 54 條）；第 55 條：服兵役積極義務（不強加於港人）。第 64 條：修憲須常委會或五分之一代表提議、全國人大三分二通過。第 67 條第 4 項：全國人大常委會解釋法律權。第 141 至 142 條：國旗、國歌（2004 加入）、國徽！"
+          },
+          {
+            heading: "第三關：《香港基本法》必背條文編號",
+            text: "再嚟衝刺《基本法》條文！第 5 條：保持資本主義制度 50 年不變。第 11 條：特區制度政策以基本法為依據。第 12 條：高度自治地方行政區域，直轄中央人民政府。第 17 條：香港立法報人大常委會備案。第 20 條：中央額外授權（深圳灣口岸）。第 22 與 24 條：1999 吳嘉玲案首次釋法。第 23 條：特區自行立法禁七類危害國安罪行。第 43 條：特首雙重負責。第 45 與 68 條：特首（須提名委員會提名）與立法會循序漸進達普選。第 64、72(2)、74 條：行政主導核心條文。第 104 條：公職人員宣誓（2016 第五次釋法）。第 107、111、112 條：量入為出、港元 100% 儲備、資本自由流動。第 118、119 條：發展經濟運輸（西九龍一地兩檢援引）。第 158 條：解釋權屬人大常委會（歐盟變壓器機制）。第 159 條：修改提案權限三方！"
+          },
+          {
+            heading: "第四關：高頻年份時間軸與考前祝福",
+            text: "最後掃一次年份時間軸：1750–1840 工業革命與大分流；1842 南京條約、1860 北京條約、1898 展拓香港界址專條；1854 晚清釐金（1931 廢除）、1871 日本廢藩置縣；1932 一二八事變、1935《風雲兒女》與《義勇軍進行曲》、1936 年 6 月 7 日上海與 6 月 20 日香港民眾歌詠會；1949 新中國成立與《共同綱領》、1954 首部社會主義憲法；1982 現行憲法（含第 31 條）、1983 年 10 月 17 日香港聯繫匯率、1984 年 12 月 19 日《中英聯合聲明》；1990 年 4 月 4 日通過《基本法》、1997 回歸、1998 港府 1,180 億入市；2015 中國《國家安全法》、2020《香港國安法》與消除絕對貧困、2021 完善香港選舉制度、2022 習近平七一講話宣佈「一國兩制」長期堅持。恭喜你聽完哂全 7 集 UGCP1002 溫習 Podcast！快啲返去刷多兩輪 300 題測驗，祝你考試大捷、靚 Grade 過關！"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "ugcp1002_podcast_state_v1";
+    const SPEEDS = [0.85, 1.0, 1.25, 1.5, 1.75, 2.0];
+
+    let state = {
+      currentEpIdx: 0,
+      currentSegIdx: 0,
+      completedEps: [],
+      langPref: "hk",       // 'hk' | 'mandarin'
+      selectedVoiceURI: "",
+      rate: 1.0,
+      autoPlayNext: true,
+      autoScroll: true
+    };
+
+    let isPlaying = false;
+    let isPaused = false;
+    let playSessionId = 0; // Guards against stale onend callbacks after cancel()
+    let availableVoices = [];
+    let sleepRemainingSec = 0;
+    let sleepInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.error("Failed to load podcast state:", e);
+      }
+      if (state.currentEpIdx >= EPISODES.length || state.currentEpIdx < 0) state.currentEpIdx = 0;
+      const segLen = EPISODES[state.currentEpIdx].segments.length;
+      if (state.currentSegIdx >= segLen || state.currentSegIdx < 0) state.currentSegIdx = 0;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error("Failed to save podcast state:", e);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    // =========================================================================
+    // 3. WEB SPEECH API VOICE ENGINE
+    // =========================================================================
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const all = window.speechSynthesis.getVoices();
+      // Filter Chinese voices first; fallback to all if none detected yet
+      const zhVoices = all.filter(v => /zh|yue|cmn|chinese|cantonese|hong kong|taiwan/i.test(v.lang + " " + v.name));
+      availableVoices = zhVoices.length > 0 ? zhVoices : all;
+      populateVoiceSelect();
+    }
+
+    function pickBestVoiceForLang(pref) {
+      if (availableVoices.length === 0) return null;
+      if (pref === "hk") {
+        // Priority: zh-HK / yue / Hong Kong / HiuGaai / HiuMaan / Sinji
+        let v = availableVoices.find(x => /zh[-_]hk|yue/i.test(x.lang) && /natural|online|hiugaai|hiumaan|sinji|wanlung/i.test(x.name));
+        if (!v) v = availableVoices.find(x => /zh[-_]hk|yue/i.test(x.lang) || /cantonese|hong kong|粵|廣東/i.test(x.name));
+        if (!v) v = availableVoices.find(x => /zh[-_]tw/i.test(x.lang));
+        return v || availableVoices[0];
+      } else {
+        // Priority: zh-CN / zh-TW Mandarin
+        let v = availableVoices.find(x => /zh[-_]cn/i.test(x.lang) && /natural|online|xiaoxiao|yunxi/i.test(x.name));
+        if (!v) v = availableVoices.find(x => /zh[-_]cn|zh[-_]tw/i.test(x.lang));
+        return v || availableVoices[0];
+      }
+    }
+
+    function populateVoiceSelect() {
+      const sel = document.getElementById("voice-select");
+      sel.innerHTML = "";
+
+      if (availableVoices.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "系統預設語音（尚未偵測到額外中文聲線）";
+        sel.appendChild(opt);
+        return;
+      }
+
+      availableVoices.forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name} (${v.lang})`;
+        sel.appendChild(opt);
+      });
+
+      // Validate saved voiceURI or auto-pick best voice
+      const exists = availableVoices.some(v => v.voiceURI === state.selectedVoiceURI);
+      if (!exists) {
+        const best = pickBestVoiceForLang(state.langPref);
+        if (best) state.selectedVoiceURI = best.voiceURI;
+      }
+      sel.value = state.selectedVoiceURI;
+    }
+
+    function getActiveVoice() {
+      if (availableVoices.length === 0) return null;
+      return availableVoices.find(v => v.voiceURI === state.selectedVoiceURI) || pickBestVoiceForLang(state.langPref);
+    }
+
+    function stopSpeech(resetUI = true) {
+      playSessionId++;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      isPlaying = false;
+      isPaused = false;
+      if (resetUI) updatePlaybackUI();
+    }
+
+    function speakCurrentSegment() {
+      if (!("speechSynthesis" in window)) {
+        showToast("你的瀏覽器不支援網頁語音朗讀，建議使用 Chrome、Edge 或 Safari。");
+        return;
+      }
+
+      const ep = EPISODES[state.currentEpIdx];
+      const seg = ep.segments[state.currentSegIdx];
+      if (!seg) return;
+
+      // Cancel any ongoing speech and bump session ID
+      playSessionId++;
+      const mySession = playSessionId;
+      window.speechSynthesis.cancel();
+
+      const utter = new SpeechSynthesisUtterance(seg.text);
+      const voice = getActiveVoice();
+      if (voice) {
+        utter.voice = voice;
+        utter.lang = voice.lang;
+      } else {
+        utter.lang = state.langPref === "hk" ? "zh-HK" : "zh-CN";
+      }
+      utter.rate = state.rate;
+      utter.pitch = 1.0;
+
+      utter.onstart = () => {
+        if (mySession !== playSessionId) return;
+        isPlaying = true;
+        isPaused = false;
+        updatePlaybackUI();
+        highlightActiveSegment();
+      };
+
+      utter.onend = () => {
+        if (mySession !== playSessionId) return;
+        // Advance to next segment or next episode
+        if (state.currentSegIdx < ep.segments.length - 1) {
+          state.currentSegIdx++;
+          saveState();
+          speakCurrentSegment();
+        } else {
+          // Episode finished!
+          markEpisodeCompleted(ep.id, true);
+          if (state.autoPlayNext && state.currentEpIdx < EPISODES.length - 1) {
+            state.currentEpIdx++;
+            state.currentSegIdx = 0;
+            saveState();
+            renderAll();
+            showToast(`即將自動播放 ${EPISODES[state.currentEpIdx].epNum}`);
+            setTimeout(() => {
+              if (mySession === playSessionId) speakCurrentSegment();
+            }, 600);
+          } else {
+            isPlaying = false;
+            isPaused = false;
+            updatePlaybackUI();
+            showToast(`🎉 已完成 ${ep.epNum}！`);
+          }
+        }
+      };
+
+      utter.onerror = (e) => {
+        if (mySession !== playSessionId) return;
+        // Ignore 'interrupted' or 'canceled' errors from normal navigation
+        if (e.error === "interrupted" || e.error === "canceled") return;
+        console.error("SpeechSynthesis error:", e);
+        isPlaying = false;
+        isPaused = false;
+        updatePlaybackUI();
+        showToast("語音播放發生錯誤，請嘗試切換其他聲線或重新點擊播放。");
+      };
+
+      isPlaying = true;
+      isPaused = false;
+      updatePlaybackUI();
+      highlightActiveSegment();
+
+      // Small delay after cancel() improves reliability in Chrome/Safari
+      setTimeout(() => {
+        if (mySession !== playSessionId) return;
+        window.speechSynthesis.speak(utter);
+      }, 60);
+    }
+
+    function togglePlayPause() {
+      if (!("speechSynthesis" in window)) {
+        showToast("瀏覽器不支援語音朗讀功能。");
+        return;
+      }
+      if (isPlaying && !isPaused) {
+        window.speechSynthesis.pause();
+        isPaused = true;
+        updatePlaybackUI();
+      } else if (isPlaying && isPaused) {
+        window.speechSynthesis.resume();
+        isPaused = false;
+        updatePlaybackUI();
+      } else {
+        speakCurrentSegment();
+      }
+    }
+
+    // =========================================================================
+    // 4. SLEEP TIMER
+    // =========================================================================
+    function setSleepTimer(minutes) {
+      if (sleepInterval) clearInterval(sleepInterval);
+      sleepRemainingSec = minutes * 60;
+      const disp = document.getElementById("sleep-countdown");
+
+      if (minutes <= 0) {
+        disp.classList.add("hidden");
+        return;
+      }
+
+      disp.classList.remove("hidden");
+      updateSleepDisplay();
+      showToast(`🌙 已設定 ${minutes} 分鐘後自動停止播放`);
+
+      sleepInterval = setInterval(() => {
+        if (sleepRemainingSec > 0) {
+          sleepRemainingSec--;
+          updateSleepDisplay();
+        } else {
+          clearInterval(sleepInterval);
+          disp.classList.add("hidden");
+          document.getElementById("sleep-select").value = "0";
+          stopSpeech(true);
+          showToast("🌙 睡眠計時結束，已自動暫停播放。");
+        }
+      }, 1000);
+    }
+
+    function updateSleepDisplay() {
+      const m = String(Math.floor(sleepRemainingSec / 60)).padStart(2, "0");
+      const s = String(sleepRemainingSec % 60).padStart(2, "0");
+      document.getElementById("sleep-countdown").textContent = `🌙 倒數 ${m}:${s}`;
+    }
+
+    // =========================================================================
+    // 5. UI RENDERING
+    // =========================================================================
+    function markEpisodeCompleted(epId, forceComplete = null) {
+      const idx = state.completedEps.indexOf(epId);
+      if (forceComplete === true) {
+        if (idx === -1) state.completedEps.push(epId);
+      } else if (forceComplete === false) {
+        if (idx !== -1) state.completedEps.splice(idx, 1);
+      } else {
+        if (idx === -1) state.completedEps.push(epId);
+        else state.completedEps.splice(idx, 1);
+      }
+      saveState();
+      renderHeaderProgress();
+      renderEpisodeList();
+      updateCompleteButton();
+    }
+
+    function renderHeaderProgress() {
+      const done = state.completedEps.length;
+      const total = EPISODES.length;
+      document.getElementById("header-progress-text").textContent = `${done} / ${total} 集已聽完`;
+      document.getElementById("overall-progress-bar").style.width = `${Math.round((done / total) * 100)}%`;
+    }
+
+    function renderEpisodeList() {
+      const container = document.getElementById("episode-list");
+      container.innerHTML = "";
+
+      EPISODES.forEach((ep, idx) => {
+        const isCurrent = idx === state.currentEpIdx;
+        const isDone = state.completedEps.includes(ep.id);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "w-full text-left p-3 rounded-xl border transition flex items-start justify-between gap-2 " +
+          (isCurrent
+            ? "bg-amber-400/15 border-amber-400/60 shadow"
+            : "bg-slate-900/60 border-slate-700/60 hover:bg-slate-800/80 hover:border-slate-500/60");
+
+        btn.innerHTML = `
+          <div class="min-w-0 space-y-1">
+            <div class="flex items-center gap-1.5 text-[11px]">
+              <span class="font-bold ${isCurrent ? "text-amber-300" : "text-blue-300"}">${ep.epNum}</span>
+              <span class="text-slate-500">•</span>
+              <span class="text-slate-400">${ep.unit}</span>
+              <span class="text-slate-500">•</span>
+              <span class="text-slate-400">${ep.duration}</span>
+            </div>
+            <div class="font-serif-tc font-bold text-sm leading-snug ${isCurrent ? "text-white" : "text-slate-200"}">${ep.title}</div>
+          </div>
+          <span class="shrink-0 mt-0.5 text-xs font-semibold ${isDone ? "text-emerald-400" : "text-slate-600"}">
+            ${isDone ? "✓" : isCurrent ? "▶" : "○"}
+          </span>
+        `;
+
+        btn.addEventListener("click", () => {
+          const wasPlaying = isPlaying && !isPaused;
+          stopSpeech(false);
+          state.currentEpIdx = idx;
+          state.currentSegIdx = 0;
+          saveState();
+          renderAll();
+          if (wasPlaying) speakCurrentSegment();
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    function updateCompleteButton() {
+      const ep = EPISODES[state.currentEpIdx];
+      const isDone = state.completedEps.includes(ep.id);
+      const badge = document.getElementById("ep-status-badge");
+      const btn = document.getElementById("btn-toggle-complete");
+
+      if (isDone) {
+        badge.classList.remove("hidden");
+        btn.textContent = "取消已聽完";
+        btn.className = "px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 transition";
+      } else {
+        badge.classList.add("hidden");
+        btn.textContent = "標記已聽完";
+        btn.className = "px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/70 transition";
+      }
+    }
+
+    function renderActiveEpisode() {
+      const ep = EPISODES[state.currentEpIdx];
+      document.getElementById("ep-unit-badge").textContent = `${ep.epNum}｜${ep.unit}`;
+      document.getElementById("ep-duration-badge").textContent = `${ep.duration}（共 ${ep.segments.length} 段）`;
+      document.getElementById("ep-title").textContent = ep.title;
+      document.getElementById("ep-subtitle").textContent = ep.subtitle;
+      updateCompleteButton();
+
+      // Render Keywords
+      const kwContainer = document.getElementById("ep-keywords");
+      kwContainer.innerHTML = ep.keywords.map(k =>
+        `<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-400/12 text-amber-200 border border-amber-300/30">${k}</span>`
+      ).join("");
+
+      // Render Transcript Segments
+      const list = document.getElementById("transcript-list");
+      list.innerHTML = "";
+      ep.segments.forEach((seg, idx) => {
+        const card = document.createElement("div");
+        card.id = `seg-card-${idx}`;
+        card.className = "seg-card cursor-pointer rounded-xl p-4 bg-slate-900/65 border border-slate-700/60 space-y-1.5";
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-amber-300">第 ${idx + 1} 段｜${seg.heading}</span>
+            <span class="text-[11px] text-slate-400">點擊跳播 ▶</span>
+          </div>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">${seg.text}</p>
+        `;
+        card.addEventListener("click", () => {
+          state.currentSegIdx = idx;
+          saveState();
+          speakCurrentSegment();
+        });
+        list.appendChild(card);
+      });
+
+      highlightActiveSegment(false);
+    }
+
+    function highlightActiveSegment(shouldScroll = true) {
+      const ep = EPISODES[state.currentEpIdx];
+      const total = ep.segments.length;
+      const idx = state.currentSegIdx;
+
+      document.getElementById("seg-progress-label").textContent = `目前段落：第 ${idx + 1} / ${total} 段`;
+      document.getElementById("ep-progress-bar").style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
+
+      // Update mini-player text
+      document.getElementById("mini-ep-title").textContent = `${ep.epNum}｜${ep.title}`;
+      document.getElementById("mini-seg-title").textContent = `第 ${idx + 1}/${total} 段：${ep.segments[idx].heading}`;
+
+      ep.segments.forEach((_, i) => {
+        const el = document.getElementById(`seg-card-${i}`);
+        if (!el) return;
+        if (i === idx) {
+          el.classList.add("seg-active");
+          if (shouldScroll && state.autoScroll) {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        } else {
+          el.classList.remove("seg-active");
+        }
+      });
+    }
+
+    function updatePlaybackUI() {
+      const mainBtn = document.getElementById("btn-play-pause");
+      const miniBtn = document.getElementById("mini-play");
+      const eq = document.getElementById("equalizer");
+
+      if (isPlaying && !isPaused) {
+        mainBtn.textContent = "⏸ 暫停播放";
+        miniBtn.textContent = "⏸ 暫停";
+        eq.classList.add("eq-playing");
+      } else if (isPlaying && isPaused) {
+        mainBtn.textContent = "▶ 繼續播放";
+        miniBtn.textContent = "▶ 繼續";
+        eq.classList.remove("eq-playing");
+      } else {
+        mainBtn.textContent = "▶ 開始播放";
+        miniBtn.textContent = "▶ 播放";
+        eq.classList.remove("eq-playing");
+      }
+    }
+
+    function renderLanguageAndSpeedControls() {
+      // Language toggle buttons
+      const btnHK = document.getElementById("btn-lang-hk");
+      const btnMan = document.getElementById("btn-lang-mandarin");
+      if (state.langPref === "hk") {
+        btnHK.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-400 text-slate-950 shadow transition";
+        btnMan.className = "px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:text-white transition";
+      } else {
+        btnMan.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-400 text-slate-950 shadow transition";
+        btnHK.className = "px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:text-white transition";
+      }
+
+      // Speed pills
+      const speedWrap = document.getElementById("speed-pills");
+      speedWrap.innerHTML = "";
+      SPEEDS.forEach(sp => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = `${sp}x`;
+        b.className = state.rate === sp
+          ? "px-2 py-0.5 rounded-md text-xs font-bold bg-blue-500 text-white shadow transition"
+          : "px-2 py-0.5 rounded-md text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition";
+        b.addEventListener("click", () => {
+          state.rate = sp;
+          saveState();
+          renderLanguageAndSpeedControls();
+          if (isPlaying && !isPaused) speakCurrentSegment();
+        });
+        speedWrap.appendChild(b);
+      });
+
+      document.getElementById("toggle-autoplay").checked = state.autoPlayNext;
+      document.getElementById("toggle-autoscroll").checked = state.autoScroll;
+    }
+
+    function renderAll() {
+      renderHeaderProgress();
+      renderEpisodeList();
+      renderActiveEpisode();
+      renderLanguageAndSpeedControls();
+      updatePlaybackUI();
+    }
+
+    // =========================================================================
+    // 6. STARFIELD & INITIALIZATION
+    // =========================================================================
+    function initStars() {
+      const container = document.getElementById("starfield");
+      for (let i = 0; i < 65; i++) {
+        const star = document.createElement("span");
+        star.className = "star";
+        const size = (Math.random() * 2.2 + 1).toFixed(1);
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+        star.style.top = `${(Math.random() * 100).toFixed(2)}%`;
+        star.style.setProperty("--dur", `${(Math.random() * 3.5 + 2.5).toFixed(1)}s`);
+        star.style.setProperty("--delay", `${(Math.random() * 4).toFixed(1)}s`);
+        container.appendChild(star);
+      }
+    }
+
+    window.onload = function () {
+      initStars();
+      loadState();
+      renderAll();
+
+      if ("speechSynthesis" in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+
+      // Main playback buttons
+      document.getElementById("btn-play-pause").addEventListener("click", togglePlayPause);
+      document.getElementById("mini-play").addEventListener("click", togglePlayPause);
+      document.getElementById("btn-stop").addEventListener("click", () => stopSpeech(true));
+
+      const goPrevSeg = () => {
+        if (state.currentSegIdx > 0) {
+          state.currentSegIdx--;
+          saveState();
+          if (isPlaying) speakCurrentSegment();
+          else highlightActiveSegment();
+        }
+      };
+      const goNextSeg = () => {
+        const ep = EPISODES[state.currentEpIdx];
+        if (state.currentSegIdx < ep.segments.length - 1) {
+          state.currentSegIdx++;
+          saveState();
+          if (isPlaying) speakCurrentSegment();
+          else highlightActiveSegment();
+        }
+      };
+
+      document.getElementById("btn-prev-seg").addEventListener("click", goPrevSeg);
+      document.getElementById("mini-prev").addEventListener("click", goPrevSeg);
+      document.getElementById("btn-next-seg").addEventListener("click", goNextSeg);
+      document.getElementById("mini-next").addEventListener("click", goNextSeg);
+
+      document.getElementById("btn-prev-ep").addEventListener("click", () => {
+        if (state.currentEpIdx > 0) {
+          const wasPlaying = isPlaying && !isPaused;
+          stopSpeech(false);
+          state.currentEpIdx--;
+          state.currentSegIdx = 0;
+          saveState();
+          renderAll();
+          if (wasPlaying) speakCurrentSegment();
+        }
+      });
+
+      document.getElementById("btn-next-ep").addEventListener("click", () => {
+        if (state.currentEpIdx < EPISODES.length - 1) {
+          const wasPlaying = isPlaying && !isPaused;
+          stopSpeech(false);
+          state.currentEpIdx++;
+          state.currentSegIdx = 0;
+          saveState();
+          renderAll();
+          if (wasPlaying) speakCurrentSegment();
+        }
+      });
+
+      // Language & Voice
+      document.getElementById("btn-lang-hk").addEventListener("click", () => {
+        state.langPref = "hk";
+        const best = pickBestVoiceForLang("hk");
+        if (best) state.selectedVoiceURI = best.voiceURI;
+        saveState();
+        populateVoiceSelect();
+        renderLanguageAndSpeedControls();
+        if (isPlaying && !isPaused) speakCurrentSegment();
+        showToast("已切換為廣東話（香港）聲線");
+      });
+
+      document.getElementById("btn-lang-mandarin").addEventListener("click", () => {
+        state.langPref = "mandarin";
+        const best = pickBestVoiceForLang("mandarin");
+        if (best) state.selectedVoiceURI = best.voiceURI;
+        saveState();
+        populateVoiceSelect();
+        renderLanguageAndSpeedControls();
+        if (isPlaying && !isPaused) speakCurrentSegment();
+        showToast("已切換為普通話聲線");
+      });
+
+      document.getElementById("voice-select").addEventListener("change", (e) => {
+        state.selectedVoiceURI = e.target.value;
+        saveState();
+        if (isPlaying && !isPaused) speakCurrentSegment();
+      });
+
+      // Sleep timer & toggles
+      document.getElementById("sleep-select").addEventListener("change", (e) => {
+        setSleepTimer(Number(e.target.value));
+      });
+
+      document.getElementById("toggle-autoplay").addEventListener("change", (e) => {
+        state.autoPlayNext = e.target.checked;
+        saveState();
+      });
+
+      document.getElementById("toggle-autoscroll").addEventListener("change", (e) => {
+        state.autoScroll = e.target.checked;
+        saveState();
+      });
+
+      document.getElementById("btn-toggle-complete").addEventListener("click", () => {
+        markEpisodeCompleted(EPISODES[state.currentEpIdx].id);
+      });
+
+      document.getElementById("btn-close-tip").addEventListener("click", () => {
+        document.getElementById("voice-tip-banner").classList.add("hidden");
+      });
+
+      // Clean up speech on page unload
+      window.addEventListener("beforeunload", () => {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      });
+    };
+  </script>
+</body>
+</html>
